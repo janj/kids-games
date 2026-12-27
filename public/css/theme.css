@@ -1,0 +1,97 @@
+/* The look of every game: colors, type and corners. Change it here, nowhere else.
+   The pages use these as var(--name). The pictures and canvases read the same names through js/theme.js,
+   so colors they use must be plain #rrggbb. A picture's own colors (an orange goldfish) stay with the picture. */
+:root {
+  /* Type */
+  --font: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --display: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+
+  /* Corners */
+  --r-s: 10px;
+  --r-m: 14px;
+  --r-l: 20px;
+
+  /* Buttons, panels and words */
+  --ink: #17293a;
+  --muted: #4c5e6c;
+  --paper: #e4ebe4;
+  --paper-bright: #f8faf5;
+  --paper-dim: #cbd7cf;
+  --accent: #f7b23b;
+  --go: #1c6f5e;
+  --danger: #b23a2a;
+  --alert: #96371f;
+  --good: #1c6f5e;
+
+  /* Behind each game */
+  --dusk-top: #16304a;
+  --dusk-mid: #44607c;
+  --dusk-low: #ec9a5e;
+  --ridge-1: #54708a;
+  --ridge-2: #2f5268;
+  --ridge-3: #1b3d4a;
+  --draw-bg: #3a3158;
+  --match-bg: #17455c;
+  --card-back: #0f3142;
+  --catch-sky: #2f5676;
+  --catch-glow: #f3a765;
+  --catch-sun: #ffdc9a;
+
+  /* Things in the pictures */
+  --wood-dark: #523626;
+  --wood: #7d5130;
+  --wood-mid: #b57c45;
+  --wood-light: #d39c5f;
+  --trunk: #684833;
+  --leaf: #3f8250;
+  --gold: #f7b93b;
+  --gold-dark: #c78522;
+  --orange: #ef8a35;
+  --red: #d2452f;
+  --crimson: #b8323a;
+  --pink: #dd7f9f;
+  --purple: #6f4fa8;
+  --blue: #245a92;
+  --blue-mid: #3a7db5;
+  --blue-light: #74a9d0;
+  --pane: #b5d9e4;
+  --linen: #f7f1e3;
+  --plaster: #e9dcc2;
+  --lamplight: #ffdc8c;
+  --trousers: #34475a;
+
+  /* Jackets, in the order the picker shows them */
+  --jacket-1: #c9432f;
+  --jacket-2: #dd8130;
+  --jacket-3: #e3b432;
+  --jacket-4: #2f7a57;
+  --jacket-5: #2e74a8;
+  --jacket-6: #6f4fa8;
+
+  /* Stack's pieces */
+  --piece-bar: #ef8a35;
+  --piece-block: #74a9d0;
+  --piece-tee: #f7cf5a;
+  --piece-ess: #dd7f9f;
+  --piece-zed: #4fa583;
+  --piece-jay: #cf4a35;
+  --piece-ell: #8f78cf;
+
+  /* The island */
+  --sea: #1f7596;
+  --shallows: #3a96b2;
+  --surf: #a5dbe0;
+  --sand: #e8cf9b;
+  --bank: #cdb583;
+  --trail: #d8bf8c;
+  --trail-winter: #c3c6c2;
+  --deep-shadow: #0b3247;
+  --night: #0e1c4a;
+  --room: #1c2b3d;
+  --spring-grass: #8dc06c;  --spring-tuft: #76aa58;  --spring-leaf: #5fa656;  --spring-leaf-2: #7dbd69;  --blossom: #f7c6d6;
+  --summer-grass: #6cad5a;  --summer-tuft: #589648;  --summer-leaf: #347a48;  --summer-leaf-2: #4d9457;
+  --fall-grass: #bba850;    --fall-tuft: #a28f40;    --fall-leaf: #c2571f;    --fall-leaf-2: #e08a34;
+  --winter-grass: #e4edf1;  --winter-tuft: #c9d8df;  --winter-leaf: #7f9ea6;  --winter-leaf-2: #f4f9fa;
+  --pine: #236048;
+  --pine-winter: #33665b;
+}

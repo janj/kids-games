@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catch</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Slide the basket to catch falling fruit. Take it slow, or go fast and dodge the old boots for a high score.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids’ Games">
+<meta property="og:url" content="https://kids-games.pagespots.app/catch/">
+<meta property="og:title" content="Catch: fruit in, boots out">
+<meta property="og:description" content="Slide the basket to catch falling fruit. Take it slow, or go fast and dodge the old boots for a high score.">
+<meta property="og:image" content="https://kids-games.pagespots.app/share/catch.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fruit falling toward a basket at sunset">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Games">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/games.css">
+<script type="module" src="/js/players.js"></script>
+<script type="module" src="/js/catch.js"></script>
+</head>
+<body class="catch">
+<canvas id="field" aria-label="Move the basket to catch the fruit"></canvas>
+<header class="bar">
+  <a class="round" href="/" aria-label="Back to games" data-art="home"></a>
+  <div class="score" id="score" hidden><span data-art="apple"></span><b id="count">0</b><span class="hearts" id="hearts"></span></div>
+  <button class="round" id="sound" type="button" aria-label="Sound"></button>
+</header>
+<div class="overlay" id="menu">
+  <div class="panel">
+    <div class="parade" id="parade"></div>
+    <h1 id="title">Catch the fruit</h1>
+    <p id="result">Slide your finger to move the basket.</p>
+    <div class="modes">
+      <button type="button" data-mode="easy"><span data-art="snail"></span>Slow</button>
+      <button type="button" data-mode="fast"><span data-art="rocket"></span>Fast</button>
+    </div>
+    <div data-who></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,2 @@
+import {open,begin,wait} from './lib.mjs'; const [,,port,m,h,w,ht,n]=process.argv; const b=await open(+port,+w,+ht); try{await begin(b,`/island/?month=${m}&hour=${h}`);await b.click('Move in!');await wait(900);await b.shot(n);
+ const f=await b.run("new Promise(r=>{let n=0,t=performance.now();const k=()=>{n++;performance.now()-t<1500?requestAnimationFrame(k):r(Math.round(n/1.5))};k()})"); console.log(n,'fps',f)}finally{b.close()}

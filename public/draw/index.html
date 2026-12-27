@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Draw</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Paint with a finger in ten colors and three brush sizes, or stamp planets, rockets and skateboards onto the page.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids’ Games">
+<meta property="og:url" content="https://kids-games.pagespots.app/draw/">
+<meta property="og:title" content="Draw: a sketchpad with stamps">
+<meta property="og:description" content="Paint with a finger in ten colors and three brush sizes, or stamp planets, rockets and skateboards onto the page.">
+<meta property="og:image" content="https://kids-games.pagespots.app/share/draw.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pencil drawing three wavy lines in gold, blue and pink">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Games">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/games.css">
+<script type="module" src="/js/draw.js"></script>
+</head>
+<body class="draw">
+<div class="rail" role="toolbar" aria-label="Drawing tools">
+  <a class="round" href="/" aria-label="Back to games" data-art="home"></a>
+  <button class="round size" type="button" data-size="6" aria-label="Thin line"><i class="dot dot-s"></i></button>
+  <button class="round size" type="button" data-size="16" aria-label="Medium line"><i class="dot dot-m"></i></button>
+  <button class="round size" type="button" data-size="38" aria-label="Thick line"><i class="dot dot-l"></i></button>
+  <button class="round" type="button" id="eraser" aria-label="Eraser" data-art="eraser"></button>
+  <button class="round" type="button" id="stamp" aria-label="Picture stamps" aria-expanded="false" data-art="star"></button>
+  <button class="round" type="button" id="undo" aria-label="Undo" data-art="undo"></button>
+  <button class="round" type="button" id="page" aria-label="New page" data-art="page"></button>
+</div>
+<canvas id="paper" aria-label="Drawing paper"></canvas>
+<div class="stamps" id="stamps" hidden></div>
+<div class="paints" id="paints" role="toolbar" aria-label="Colors"></div>
+</body>
+</html>

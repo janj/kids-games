@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stack</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Turn and drop the falling pieces to fill whole rows. Play it relaxed, or let it speed up and chase the leaderboard.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids’ Games">
+<meta property="og:url" content="https://kids-games.pagespots.app/stack/">
+<meta property="og:title" content="Stack: a falling-block game">
+<meta property="og:description" content="Turn and drop the falling pieces to fill whole rows. Play it relaxed, or let it speed up and chase the leaderboard.">
+<meta property="og:image" content="https://kids-games.pagespots.app/share/stack.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colorful blocks piled up while a yellow piece falls toward them">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Games">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/games.css">
+<script type="module" src="/js/players.js"></script>
+<script type="module" src="/js/stack.js"></script>
+<script type="module" src="/js/scenes.js"></script>
+</head>
+<body class="stack">
+<div class="backdrop" data-scene="home"></div>
+<aside class="side">
+  <a class="round" href="/" aria-label="Back to games" data-art="home"></a>
+  <button class="slate" type="button" data-act="hold" aria-label="Keep this piece for later"><span>Keep</span><canvas id="held"></canvas></button>
+  <dl class="slate"><dt>Score</dt><dd id="score">0</dd><dt>Lines</dt><dd id="lines">0</dd><dt>Level</dt><dd id="level">1</dd></dl>
+  <div class="keys">
+    <button class="round" type="button" data-act="left" aria-label="Move left" data-art="left"></button>
+    <button class="round" type="button" data-act="right" aria-label="Move right" data-art="right"></button>
+  </div>
+</aside>
+<canvas id="board" aria-label="The stack"></canvas>
+<aside class="side side-right">
+  <div class="keys">
+    <button class="round" id="pause" type="button" aria-label="Pause" data-art="pause"></button>
+    <button class="round" id="sound" type="button" aria-label="Sound"></button>
+  </div>
+  <div class="slate"><span>Next</span><canvas id="next"></canvas></div>
+  <div class="keys">
+    <button class="round" type="button" data-act="turn" aria-label="Turn" data-art="turn"></button>
+    <button class="round" type="button" data-act="drop" aria-label="Drop" data-art="drop"></button>
+  </div>
+</aside>
+<div class="overlay" id="menu">
+  <div class="panel">
+    <h1 id="title">Stack</h1>
+    <p id="result">Fill a whole row to clear it. Drag to slide, tap to turn, flick down to drop.</p>
+    <button class="btn" id="resume" type="button" hidden>Keep playing</button>
+    <div class="modes" id="modes">
+      <button type="button" data-mode="easy"><span data-art="boat"></span>Relaxed</button>
+      <button type="button" data-mode="fast"><span data-art="rocket"></span>Speeds up</button>
+    </div>
+    <div data-who></div>
+  </div>
+</div>
+</body>
+</html>

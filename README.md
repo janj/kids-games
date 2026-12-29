@@ -1,13 +1,13 @@
 # Kids' games
 
-Six web games for an iPad: **Petaluma**, **Stack**, **Draw**, **Match**, **Catch** and **Sudoku**. Plain HTML, CSS and JavaScript,
+Seven web games for an iPad: **Petaluma**, **Stack**, **Draw**, **Match**, **Catch**, **Sudoku** and **Eggsweeper**. Plain HTML, CSS and JavaScript,
 no build step, nothing loaded from other sites. Made to be hosted on PageSpots.
 
 ## Each game's notes
 
 Read the one for the game you're working on. It says how the game works, what to keep, what breaks easily, and what's next.
 
-[Petaluma](docs/petaluma.md) · [Stack](docs/stack.md) · [Draw](docs/draw.md) · [Match](docs/match.md) · [Catch](docs/catch.md) · [Sudoku](docs/sudoku.md)
+[Petaluma](docs/petaluma.md) · [Stack](docs/stack.md) · [Draw](docs/draw.md) · [Match](docs/match.md) · [Catch](docs/catch.md) · [Sudoku](docs/sudoku.md) · [Eggsweeper](docs/eggsweeper.md)
 
 Keep them up to date with the game. They stay out of `public/`, because everything in there is published.
 
@@ -29,7 +29,7 @@ Keep them up to date with the game. They stay out of `public/`, because everythi
   is removed and added again, so back up Petaluma houses before doing that.
 - `public/sw.js` keeps a copy for offline play. Add any new file to its list.
 - `js/update.js` checks for a newer version when a page loads and whenever the app is opened again. The home page then reloads by itself;
-  a game shows an Update button, because Stack, Match and Catch don't save a game in progress. The version is in `js/version.js`,
+  a game shows an Update button, because Stack, Match, Catch and Eggsweeper don't save a game in progress. The version is in `js/version.js`,
   written by `node scripts/version.mjs`, and shown in the bottom corner of the home page.
 
 ## Trying and testing

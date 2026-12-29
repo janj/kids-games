@@ -79,11 +79,11 @@ export function openScores(board = 'stack-fast') {
       nameOf(r.p) ? [badge(r.p), el('b', {}, nameOf(r.p))] : button('Add a name', () => openPicker((id) => { claim(board, r, id); openScores(board); }), 'link'),
       `${r.s.toLocaleString('en-US')} ${BOARDS[board].unit[r.s === 1 ? 0 : 1]}`, r === fresh ? { className: 'fresh' } : {}));
   }
-  const none = { Stack: 'Finish a game of Stack to get on the board.', Catch: 'Play Catch on Fast to get on the board.', Match: 'Find every pair to get on the board.', Petaluma: 'Move into a house in Petaluma to get on the board.' }[game];
+  const none = { Stack: 'Finish a game of Stack to get on the board.', Catch: 'Play Catch on Fast to get on the board.', Match: 'Find every pair to get on the board.', Eggsweeper: 'Find every rotten egg to get on the board.', Petaluma: 'Move into a house in Petaluma to get on the board.' }[game];
   show('Leaderboard', el('div', {},
     el('div', { className: 'tabs' }, GAMES.map((g) => tab(g, g === game, () => openScores(Object.keys(BOARDS).find((id) => BOARDS[id].game === g) ?? 'island')))),
     boards.length > 1 && el('div', { className: 'tabs small' }, boards.map((id) => tab(BOARDS[id].name, id === board, () => openScores(id)))),
-    BOARDS[board]?.low && el('p', { className: 'note' }, 'Fewest turns wins.'),
+    BOARDS[board]?.note && el('p', { className: 'note' }, BOARDS[board].note),
     rows.length ? el('ol', { className: 'ranks' }, rows) : el('p', { className: 'empty' }, none)), { high: true });
 }
 

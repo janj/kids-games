@@ -53,6 +53,15 @@ export const ART = {
     + line('M52 36h12M52 48h12', '#f3dfbd', 4),
   basket: line('M16 42C20 0 80 0 84 42', '$wood', 7) + '<path d="M10 46h80l-9 42c-1 5-4 7-9 7H28c-5 0-8-2-9-7z" fill="$wood-mid"/>'
     + line('M32 58l4 26M50 58v26M68 58l-4 26M18 70h64', '$wood', 4) + '<rect x="4" y="38" width="92" height="14" rx="7" fill="$wood-light"/>',
+  straw: line('M18 34l30 10M58 22l24 14M30 70l26-14M66 74l18-12', '$hay-dark', 6) + line('M22 54l20 4M64 48l20 2M44 80l12 4', '$linen', 4),
+  rotten: line('M30 22c-6-6 4-10-2-18M50 16c-6-6 4-8-2-14M70 22c-6-6 4-10-2-18', '$leaf', 5)
+    + '<path d="M50 22c16 0 30 24 30 44 0 18-13 30-30 30S20 84 20 66c0-20 14-44 30-44z" fill="#a9b86a"/><path d="M72 40c5 8 8 18 8 26 0 18-13 30-30 30-10 0-19-4-24-12 26 6 48-10 46-44z" fill="#87974c"/>'
+    + '<circle cx="40" cy="50" r="6" fill="#66753a"/><circle cx="59" cy="66" r="7" fill="#66753a"/><circle cx="38" cy="76" r="5" fill="#66753a"/><circle cx="56" cy="42" r="3.5" fill="#66753a"/>',
+  broken: '<path d="M8 82c0-10 12-8 18-14s14-4 24-4 20 0 26 6 18 4 18 13-20 13-44 13S8 92 8 82z" fill="#b9cf5c"/><ellipse cx="52" cy="76" rx="17" ry="10" fill="#7d8f2f"/>'
+    + '<path d="M10 58c-4-20 4-38 18-46l4 14 10 4-4 14 10 8-10 14C28 72 14 70 10 58z" fill="#a9b86a"/><path d="M90 58c4-20-4-38-18-46l-6 12-8 6 6 12-10 10 10 14c8 6 22 4 26-8z" fill="#a9b86a"/>'
+    + '<circle cx="22" cy="46" r="5" fill="#66753a"/><circle cx="78" cy="44" r="5" fill="#66753a"/><circle cx="74" cy="60" r="3.5" fill="#66753a"/>',
+  broom: line('M86 12L52 50', '$wood', 9) + '<path d="M40 42l20 20-16 30C28 92 12 78 8 60z" fill="$gold-dark"/>' + line('M42 60L24 74M50 66L36 84', '$wood-dark', 4) + line('M40 42l20 20', '$ink', 8),
+  flag: '<path d="M34 12l50 20-50 20z" fill="$red"/>' + line('M32 10v80M18 90h30', '$ink', 8),
   heart: '<path d="M50 90C20 68 8 52 8 34 8 12 38 6 50 28 62 6 92 12 92 34c0 18-12 34-42 56z" fill="$red"/>',
   pencil: '<path d="M14 86l6-24 18 18z" fill="#f7d9b0"/><path d="M14 86l3-11 8 8z" fill="$ink"/><path d="M20 62l44-44 18 18-44 44z" fill="$gold"/><path d="M64 18l6-6c5-5 23 13 18 18l-6 6z" fill="$pink"/>',
   eraser: '<path d="M8 62l36-36 32 32-26 26H30z" fill="$pink"/><path d="M44 26l12-12c4-4 8-4 12 0l20 20c4 4 4 8 0 12L76 58z" fill="$blue"/>' + line('M22 90h62', '$ink', 5),

@@ -28,7 +28,19 @@ const sudokuCell = (c, r) => {
     + (c === 5 && r === 2 ? [[4, 0, 1], [8, 1, 2]].map(([n, x, y]) => `<text x="${c * 50 + 11 + x * 14}" y="${r * 50 + 15 + y * 14}" font-size="13" text-anchor="middle" fill="$ink">${n}</text>`).join('') : '');
 };
 
+// Part of an Eggsweeper board, with one egg drawn big enough to see. The numbers are counted from EGGS, so they are true.
+const EGGS = ['3,1', '4,2', '5,1', '1,2', '5,4', '2,4', '7,0', '7,3'];
+const FLAGS = ['5,1', '1,2'];
+const yardCell = (c, r) => {
+  const hay = EGGS.includes(`${c},${r}`) || c < 1 || c > 6 || r > 3 || ((c === 3 || c === 4) && (r === 1 || r === 2));
+  const touching = EGGS.filter((e) => { const [x, y] = e.split(','); return Math.abs(x - c) < 2 && Math.abs(y - r) < 2; }).length;
+  const x = c * 54 + 1, y = r * 54 + 1;
+  if (hay) return box(x, y, 52, 52, '$hay') + box(x, y + 47, 52, 5, '$hay-dark') + item(FLAGS.includes(`${c},${r}`) ? 'flag' : 'straw', x + 26, y + 25, 44);
+  return box(x, y, 52, 52, '$paper-bright') + (touching ? `<text x="${x + 26}" y="${y + 39}" font-size="38" text-anchor="middle" fill="${['$blue', '$go', '$danger', '$purple'][touching - 1]}">${touching}</text>` : '');
+};
+
 const SCENES = {
+  eggsweeper: all('$ink') + `<g transform="translate(-16 -24)">${[...Array(8).keys()].flatMap((c) => [...Array(5).keys()].map((r) => yardCell(c, r))).join('')}</g>` + item('rotten', 200, 84, 150),
   sudoku: all('$ink') + `<g transform="translate(-24 -20)">${[...Array(10).keys()].flatMap((c) => [...Array(6).keys()].map((r) => sudokuCell(c, r))).join('')}${line('M150-50v400M300-50v400M450-50v400M-50 150h600', '$ink', 6)}</g>`,
   stack: all('$ink') + sky('stackdusk', [0, '$ridge-3'], [1, '$ridge-2'])
     + [...Array(16).keys()].flatMap((c) => [0, 1, 2].map((r) => brick(-8 + c * 26, 220 - (r + 1) * 26, ['jay', 'ell', 'bar', 'zed', 'block', 'tee', 'ess'][(((c + r) >> 1) * 3 + r * 2) % 7])).filter((_, r) => r < 2 || (c * 5) % 7 > 2)).join('')

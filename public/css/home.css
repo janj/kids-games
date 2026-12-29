@@ -7,14 +7,16 @@
 .home .update { top: auto; bottom: calc(var(--bottom) + 20px); }
 #version { position: absolute; right: calc(var(--right) + 1vmin); bottom: 3px; font-size: 11px; line-height: 14px; color: var(--paper-bright); opacity: .7; }
 .corner-right { position: absolute; z-index: 1; top: var(--top); right: var(--right); display: flex; gap: 10px; }
-.tiles { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); gap: 2.2vmin; padding: 0 1vmin; }
-.tile { position: relative; min-height: 0; overflow: hidden; border-radius: var(--r-l); transition: transform .15s; grid-column: span 2; }
+.tiles { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr)); gap: 2.2vmin; padding: 0 1vmin; }
+.tile { position: relative; min-height: 0; overflow: hidden; border-radius: var(--r-l); transition: transform .15s; grid-column: span 3; }
+.tile:nth-child(n+5) { grid-column: span 4; }
 .tile:active { transform: scale(.97); }
 .tile [data-scene] { position: absolute; inset: 0; }
 .name { position: absolute; left: 0; bottom: 0; padding: 10px 26px 8px 20px; border-top-right-radius: var(--r-l); background: var(--ink); color: var(--paper-bright); font-size: clamp(28px, 5.4vmin, 50px); }
 @media (orientation: portrait) {
-  .tiles { grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
-  .tile { grid-column: span 1; }
+  .tiles { grid-template: repeat(4, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .tile, .tile:nth-child(n+5) { grid-column: span 1; }
+  .tile:first-child { grid-column: span 2; }
 }
 
 @media (max-width: 480px), (max-height: 480px) {

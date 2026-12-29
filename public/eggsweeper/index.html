@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eggsweeper</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Rotten eggs are hiding in the hay. Use the numbers to work out where, and clear the rest. Three sizes, and you never have to guess.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids’ Games">
+<meta property="og:url" content="https://kids-games.pagespots.app/eggsweeper/">
+<meta property="og:title" content="Eggsweeper: find the rotten eggs">
+<meta property="og:description" content="Rotten eggs are hiding in the hay. Use the numbers to work out where, and clear the rest. Three sizes, and you never have to guess.">
+<meta property="og:image" content="https://kids-games.pagespots.app/share/eggsweeper.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A big rotten egg on squares of hay, with numbers and flags around it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Games">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="/css/eggsweeper.css">
+<script type="module" src="/js/players.js"></script>
+<script type="module" src="/js/games/eggsweeper.js"></script>
+</head>
+<body class="eggsweeper">
+<header class="bar">
+  <a class="round" href="/" aria-label="Back to games" data-art="home"></a>
+  <div class="levels" role="group" aria-label="How hard">
+    <button type="button" data-level="easy">Easy</button>
+    <button type="button" data-level="medium">Medium</button>
+    <button type="button" data-level="hard">Hard</button>
+  </div>
+  <button class="round" id="sound" type="button" aria-label="Sound"></button>
+</header>
+<main class="yard">
+  <div id="field"><div id="board" role="group" aria-label="Hay with rotten eggs hidden in it"></div></div>
+  <div class="side">
+    <div class="facts">
+      <p role="group" aria-label="Rotten eggs left to flag"><span data-art="rotten"></span><b id="left"></b></p>
+      <p role="group" aria-label="Time"><b id="time"></b></p>
+    </div>
+    <div class="tools" role="group" aria-label="What a tap does">
+      <button type="button" id="dig"><span data-art="broom"></span>Sweep</button>
+      <button type="button" id="flag"><span data-art="flag"></span>Flag</button>
+    </div>
+    <button type="button" id="new">New</button>
+    <p class="tip">A number says how many rotten eggs touch it. Hold a square to flag it.</p>
+  </div>
+</main>
+<div class="overlay" id="panel" hidden>
+  <div class="panel" role="dialog" aria-labelledby="title">
+    <div id="picture"></div>
+    <h1 id="title"></h1>
+    <p id="result"></p>
+    <div class="choices">
+      <button class="btn plain" id="stay" type="button">Look at the board</button>
+      <button class="btn" id="again" type="button">Play again</button>
+    </div>
+    <div data-who></div>
+  </div>
+</div>
+</body>
+</html>

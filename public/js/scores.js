@@ -6,9 +6,12 @@ export const BOARDS = {
   'stack-fast': { game: 'Stack', name: 'Speeds up', unit: ['point', 'points'], before: 'stack-best' },
   'stack-relaxed': { game: 'Stack', name: 'Relaxed', unit: ['point', 'points'], before: 'stack-best-relaxed' },
   'catch-fast': { game: 'Catch', name: 'Fast', unit: ['caught', 'caught'], before: 'catch-best' },
-  'match-3': { game: 'Match', name: '6 cards', unit: ['turn', 'turns'], low: true, before: 'match-best-3' },
-  'match-6': { game: 'Match', name: '12 cards', unit: ['turn', 'turns'], low: true, before: 'match-best-6' },
-  'match-10': { game: 'Match', name: '20 cards', unit: ['turn', 'turns'], low: true, before: 'match-best-10' },
+  'match-3': { game: 'Match', name: '6 cards', unit: ['turn', 'turns'], low: true, note: 'Fewest turns wins.', before: 'match-best-3' },
+  'match-6': { game: 'Match', name: '12 cards', unit: ['turn', 'turns'], low: true, note: 'Fewest turns wins.', before: 'match-best-6' },
+  'match-10': { game: 'Match', name: '20 cards', unit: ['turn', 'turns'], low: true, note: 'Fewest turns wins.', before: 'match-best-10' },
+  'eggsweeper-easy': { game: 'Eggsweeper', name: 'Easy', unit: ['second', 'seconds'], low: true, note: 'Fastest time wins.' },
+  'eggsweeper-medium': { game: 'Eggsweeper', name: 'Medium', unit: ['second', 'seconds'], low: true, note: 'Fastest time wins.' },
+  'eggsweeper-hard': { game: 'Eggsweeper', name: 'Hard', unit: ['second', 'seconds'], low: true, note: 'Fastest time wins.' },
 };
 export const SHOWN = 10;
 export const MAX_PLAYERS = 6;
@@ -28,7 +31,7 @@ export function read() {
   const raw = load('scores', null);
   scores = {};
   for (const id of Object.keys(BOARDS)) {
-    const old = load(BOARDS[id].before, null);
+    const old = BOARDS[id].before ? load(BOARDS[id].before, null) : null;
     // Best scores from before there were names join the board without one.
     const rows = raw ? raw[id] : [{ p: null, s: old, t: 0 }];
     scores[id] = (Array.isArray(rows) ? rows : []).filter((r) => Number.isFinite(r?.s) && r.s > 0).map((r) => ({ p: known(r.p) ? r.p : null, s: Math.floor(r.s), t: Number(r.t) || 0 }));

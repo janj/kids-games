@@ -1,6 +1,6 @@
 # Kids' games
 
-Six web games for an iPad: **Island**, **Stack**, **Draw**, **Match**, **Catch** and **Sudoku**. Plain HTML, CSS and JavaScript,
+Six web games for an iPad: **Petaluma**, **Stack**, **Draw**, **Match**, **Catch** and **Sudoku**. Plain HTML, CSS and JavaScript,
 no build step, nothing loaded from other sites. Made to be hosted on PageSpots.
 
 - `public/` is the site. Each game's code is in `js/games/`; what the games share is in `js/`. `js/art.js` holds every picture, `js/common.js` the sounds, saving and shared buttons.
@@ -16,12 +16,15 @@ no build step, nothing loaded from other sites. Made to be hosted on PageSpots.
   Each level keeps its own unfinished puzzle. It isn't on the leaderboard.
 - `css/games.css` is what every page shares; each page's own styles are in a file with its name, such as `css/sudoku.css`.
   A page loads only its own, so two games can use the same class name without upsetting each other.
-- Island is split up, all in `js/games/`. On localhost, `/island/?month=7&hour=20` tries another season or time.
-  - `island-data.js`: creatures, furniture, neighbors and what they say. The file to edit for new ideas.
+- Petaluma is a small downtown to live in: the train depot, Quickly, the Phoenix and the river. It used to be called Island, so its
+  address, files and saves still are; `RENAMED` in `island-data.js` turns finds in old saves into the new ones.
+  It is split up, all in `js/games/`. On localhost, `/island/?month=7&hour=20` tries another season or time, and `?skate` makes the Phoenix always have a skate night.
+  - `island-data.js`: finds, furniture, neighbors and what they say, drinks and train stops. The file to edit for new ideas.
   - `island-state.js`: `game`, everything going on right now, which the other files read and change.
   - `island-play.js`: new days, fish and bugs, walking up to things, and time passing.
   - `island-menus.js`: talking, the shop, the bag and the book. `island-room.js`: the house.
-  - `island-title.js`: the first page, new islands and backups. `island-ui.js`: buttons, dialogs and messages.
+  - `island-places.js`: Quickly and the depot. `island-show.js`: playing a show at the Phoenix, and its songs. `island-skate.js`: skate nights there.
+  - `island-title.js`: the first page, new houses and backups. `island-ui.js`: buttons, dialogs and messages.
   - `island-draw.js`: paints the canvas. `island-art.js`: the pictures. `island-world.js`: the map.
   - `island-save.js`: saves and backup codes. `island.js`: starts it all, and listens for touches.
 - Pictures, scores and settings are saved only on the device.
@@ -37,7 +40,7 @@ Run the tests (about half a minute; they need Google Chrome and Node 24, and sta
     node scripts/test.mjs             # all of them
     node scripts/test.mjs play saves  # only some
 
-`tests/files.mjs` fails if a file is missing from the list in `sw.js`. To see Island at a chosen month, hour and size,
+`tests/files.mjs` fails if a file is missing from the list in `sw.js`. To see Petaluma at a chosen month, hour and size,
 with `serve.py` running: `node tests/looks.mjs 9395 7 20 1180 820 july` (port, month, hour, width, height, name).
 
 ## Publishing

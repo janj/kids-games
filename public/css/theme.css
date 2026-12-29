@@ -80,21 +80,35 @@
   --piece-jay: #cf4a35;
   --piece-ell: #8f78cf;
 
-  /* The island */
-  --sea: #1f7596;
-  --shallows: #3a96b2;
-  --surf: #a5dbe0;
-  --sand: #e8cf9b;
-  --bank: #cdb583;
-  --trail: #d8bf8c;
-  --trail-winter: #c3c6c2;
-  --deep-shadow: #0b3247;
-  --night: #0e1c4a;
+  /* Petaluma */
+  --river: #3d7480;
+  --shallows: #5b919a;
+  --surf: #8fb7b8;
+  --sand: #c9b48c;
+  --bank: #a8946c;
+  --walk: #cfcabd;
+  --walk-line: #b9b3a4;
+  --road: #6b7078;
+  --road-line: #e6d9a8;
+  --deck: #a98a66;
+  --ballast: #9b9184;
+  --rail: #4b4a4c;
+  --deep-shadow: #0b2d36;
+  --night: #101c42;
   --room: #1c2b3d;
-  --spring-grass: #8dc06c;  --spring-tuft: #76aa58;  --spring-leaf: #5fa656;  --spring-leaf-2: #7dbd69;  --blossom: #f7c6d6;
-  --summer-grass: #6cad5a;  --summer-tuft: #589648;  --summer-leaf: #347a48;  --summer-leaf-2: #4d9457;
-  --fall-grass: #bba850;    --fall-tuft: #a28f40;    --fall-leaf: #c2571f;    --fall-leaf-2: #e08a34;
-  --winter-grass: #e4edf1;  --winter-tuft: #c9d8df;  --winter-leaf: #7f9ea6;  --winter-leaf-2: #f4f9fa;
-  --pine: #236048;
-  --pine-winter: #33665b;
+  --rain: #dbe7ee;
+  --stucco: #dfb45f;
+  --stucco-dark: #c4964a;
+  --tile: #a9502f;
+  --brick: #96503f;
+  --slate: #56698a;
+  --train: #1f7f58;
+  --steel: #c9d0d4;
+  --glass: #22303f;
+  /* The hills are green after the rains and gold by summer. */
+  --spring-grass: #86ad62;  --spring-tuft: #6f964e;  --spring-leaf: #568f4e;  --spring-leaf-2: #74a861;  --blossom: #efc3d0;
+  --summer-grass: #cdb36c;  --summer-tuft: #b29751;  --summer-leaf: #4b7a45;  --summer-leaf-2: #668f54;
+  --fall-grass: #bd9f5d;    --fall-tuft: #a18446;    --fall-leaf: #b0562a;    --fall-leaf-2: #cf8238;
+  --winter-grass: #7a9f63;  --winter-tuft: #638850;  --winter-leaf: #7b8a62;  --winter-leaf-2: #94a175;
+  --pine: #2c5a45;
 }

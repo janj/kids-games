@@ -18,4 +18,4 @@ export async function open(port,w=1180,h=820){
  const until=async(e,ms=9000,maybe=false)=>{const t=Date.now();while(Date.now()-t<ms){const v=await run(e);if(v)return v;await wait(40)}maybe||bad('TIMEOUT',e);return null};
  return {send,run,tap,mouse,click,shot,until,go:async u=>{await send('Page.navigate',{url:'http://localhost:8123'+u});await wait(1100)},close:()=>{ws.close();chrome.kill()}};
 }
-export async function begin(b,url,name='Robin',isle='Pebble'){await b.go(url);await b.click('New island');await b.run(`document.querySelector('#me-name').value=${JSON.stringify(name)};document.querySelector('#isle-name').value=${JSON.stringify(isle)}`);return b}
+export async function begin(b,url,name='Robin',isle='Pebble'){await b.go(url);await b.click('New house');await b.run(`document.querySelector('#me-name').value=${JSON.stringify(name)};document.querySelector('#isle-name').value=${JSON.stringify(isle)}`);return b}

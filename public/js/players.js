@@ -63,23 +63,23 @@ function openRemove(id) {
     el('div', { className: 'row' }, button('Keep', () => openName(id), 'btn plain'), button('Remove', () => { removePlayer(id); if (everyone().length) openPicker(); else close(); }, 'btn danger'))));
 }
 
-const GAMES = [...new Set(Object.values(BOARDS).map((b) => b.game)), 'Island'];
+const GAMES = [...new Set(Object.values(BOARDS).map((b) => b.game)), 'Petaluma'];
 export function openScores(board = 'stack-fast') {
-  const game = BOARDS[board]?.game ?? 'Island';
+  const game = BOARDS[board]?.game ?? 'Petaluma';
   const tab = (label, on, go) => { const b = button(label, go, 'tab'); b.setAttribute('aria-pressed', on); return b; };
   const boards = Object.keys(BOARDS).filter((id) => BOARDS[id].game === game);
   const fresh = standing()?.row;
   const line = (place, who, value, more = {}) => el('li', more, el('span', { className: 'place' }, String(place)), who, el('span', { className: 'value' }, value));
   let rows;
-  if (game === 'Island') {
+  if (game === 'Petaluma') {
     rows = [1, 2].map(readSlot).filter(Boolean).map((s) => [s, Object.keys(s.book).length]).sort((a, b) => b[1] - a[1])
-      .map(([s, n], i, all) => line(all.findIndex((x) => x[1] === n) + 1, el('b', {}, `${s.name}, ${s.island} Island`), `${n} of ${Object.keys(ITEMS).length} found`));
+      .map(([s, n], i, all) => line(all.findIndex((x) => x[1] === n) + 1, el('b', {}, `${s.name}, ${s.island} House`), `${n} of ${Object.keys(ITEMS).length} found`));
   } else {
     rows = top(board).map((r, i) => line(i + 1,
       nameOf(r.p) ? [badge(r.p), el('b', {}, nameOf(r.p))] : button('Add a name', () => openPicker((id) => { claim(board, r, id); openScores(board); }), 'link'),
       `${r.s.toLocaleString('en-US')} ${BOARDS[board].unit[r.s === 1 ? 0 : 1]}`, r === fresh ? { className: 'fresh' } : {}));
   }
-  const none = { Stack: 'Finish a game of Stack to get on the board.', Catch: 'Play Catch on Fast to get on the board.', Match: 'Find every pair to get on the board.', Island: 'Start an island to get on the board.' }[game];
+  const none = { Stack: 'Finish a game of Stack to get on the board.', Catch: 'Play Catch on Fast to get on the board.', Match: 'Find every pair to get on the board.', Petaluma: 'Move into a house in Petaluma to get on the board.' }[game];
   show('Leaderboard', el('div', {},
     el('div', { className: 'tabs' }, GAMES.map((g) => tab(g, g === game, () => openScores(Object.keys(BOARDS).find((id) => BOARDS[id].game === g) ?? 'island')))),
     boards.length > 1 && el('div', { className: 'tabs small' }, boards.map((id) => tab(BOARDS[id].name, id === board, () => openScores(id)))),

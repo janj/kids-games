@@ -43,6 +43,9 @@ function note(from, to, start, length, type = 'sine', volume = 0.2) {
   osc.stop(at + length + 0.02);
 }
 export const sounds = {
+  tone: (hz, type = 'triangle') => note(hz, hz, 0, 0.26, type, 0.16),
+  drum: () => note(150, 45, 0, 0.16, 'sine', 0.45),
+  horn: () => { note(311, 311, 0, 0.7, 'triangle', 0.09); note(370, 370, 0, 0.7, 'triangle', 0.09); note(466, 466, 0, 0.7, 'triangle', 0.09); },
   tap: () => note(420, 620, 0, 0.09),
   pop: () => note(500, 1100, 0, 0.11),
   match: () => { note(660, 660, 0, 0.14, 'triangle'); note(990, 990, 0.1, 0.22, 'triangle'); },

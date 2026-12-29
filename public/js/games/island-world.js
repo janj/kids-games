@@ -1,36 +1,47 @@
-// The island's shape, what stands on it, and finding a way around it.
+// Downtown Petaluma, squeezed into 40 by 28 squares, what stands on it, and finding a way around it.
+// Up is northeast, so the river and the tracks run across, and Washington and D Streets run up and down.
 export const W = 40;
 export const H = 28;
 
+// Buildings face down, and their door is the square below the middle.
 const BUILDINGS = [
-  { kind: 'home', x: 18, y: 8, w: 3, h: 2 }, { kind: 'shop', x: 23, y: 11, w: 4, h: 2 },
-  { kind: 'house', who: 'juniper', x: 11, y: 8, w: 3, h: 2 }, { kind: 'house', who: 'biscuit', x: 9, y: 15, w: 3, h: 2 },
-  { kind: 'house', who: 'moss', x: 29, y: 9, w: 3, h: 2 }, { kind: 'house', who: 'zuzu', x: 18, y: 19, w: 3, h: 2 },
+  { kind: 'home', x: 21, y: 17, w: 3, h: 2 }, { kind: 'shop', x: 15, y: 17, w: 4, h: 2 },
+  { kind: 'depot', x: 14, y: 4, w: 7, h: 2 }, { kind: 'quickly', x: 10, y: 17, w: 4, h: 2 }, { kind: 'phoenix', x: 10, y: 23, w: 5, h: 2 },
+  { kind: 'house', who: 'juniper', x: 2, y: 4, w: 3, h: 2 }, { kind: 'house', who: 'zuzu', x: 26, y: 4, w: 3, h: 2 },
+  { kind: 'house', who: 'moss', x: 26, y: 17, w: 3, h: 2 }, { kind: 'house', who: 'biscuit', x: 35, y: 17, w: 3, h: 2 },
 ];
-const TREES = [[15, 6, 'apple'], [24, 6], [27, 7, 'pear'], [8, 11, 'apple'], [15, 11], [6, 14], [14, 15, 'pear'], [21, 15, 'apple'], [13, 19],
-  [16, 21], [24, 21], [23, 18, 'pear'], [32, 13], [33, 16, 'apple'], [30, 20], [27, 21]];
-const PINES = [[13, 5], [21, 5], [30, 7], [34, 12], [7, 18], [10, 20], [32, 19], [25, 22]];
+const TREES = [[10, 5, 'apple'], [23, 5, 'pear'], [37, 5, 'apple'], [2, 16, 'apple'], [4, 18], [2, 24, 'pear'], [4, 26], [19, 24, 'apple'],
+  [22, 26, 'pear'], [30, 25, 'apple'], [36, 24, 'pear'], [30, 17], [1, 18, 'pear']];
+const REDWOODS = [[12, 4], [31, 4], [6, 5], [4, 23], [22, 23], [38, 25], [29, 23], [35, 26]];
+export const LAMPS = [[9, 9], [16, 9], [24, 9], [31, 9], [9, 22], [16, 22], [24, 22], [31, 22], [19, 16], [25, 16]];
+export const BOATS = [[20.5, 12.6], [24.5, 13.2]];
 
-// The second player's island is the mirror image of the first.
-export function makeWorld(flip) {
-  const fx = (x) => (flip ? W - 1 - x : x);
-  const kind = []; // 'sea', 'sand', 'grass' or 'pond', by square
-  for (let y = 0; y < H; y++) {
-    for (let i = 0; i < W; i++) {
-      const x = fx(i);
-      const d = ((x - 20) / 17) ** 2 + ((y - 13.5) / 11.5) ** 2 + 0.06 * Math.sin(x * 0.9) + 0.05 * Math.cos(y * 1.1 + x * 0.3);
-      const pond = ((x - 28) / 3.3) ** 2 + ((y - 16.5) / 2.1) ** 2 < 1;
-      kind.push(d >= 1 ? 'sea' : pond ? 'pond' : d > 0.7 ? 'sand' : 'grass');
-    }
+// The first line that fits a square says what is there.
+const inside = (x, y, x1, y1, x2, y2) => x >= x1 && x <= x2 && y >= y1 && y <= y2;
+function kindAt(x, y) {
+  if (y < 2) return 'hill';
+  if (y < 4) return 'rail';
+  const river = y >= 10 && y <= (x >= 17 && x <= 26 ? 14 : 13); // wider at the Turning Basin
+  if (river) return [7, 8, 13, 32, 33].includes(x) ? 'bridge' : 'river';
+  if (((x - 26) / 3.1) ** 2 + ((y - 24.5) / 2.1) ** 2 < 1) return 'pond'; // in the park
+  if (y === 7 || y === 8 || y === 20 || y === 21 || [7, 8, 32, 33].includes(x)) return 'road';
+  if (y === 6 || y === 19 || y === 22 || [6, 9, 31, 34].includes(x) || inside(x, y, 13, 4, 21, 6) || inside(x, y, 9, 23, 16, 26) || inside(x, y, 10, 15, 24, 18)) {
+    if (!(y <= 5 && !inside(x, y, 13, 4, 21, 6))) return y === (x >= 17 && x <= 26 ? 15 : 14) ? 'sand' : 'walk';
   }
-  const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 'sea' : kind[y * W + x]);
-  const buildings = BUILDINGS.map((b) => ({ ...b, x: flip ? W - b.x - b.w : b.x }));
-  const trees = [...TREES.map(([x, y, fruit]) => ({ x: fx(x), y, fruit })), ...PINES.map(([x, y]) => ({ x: fx(x), y, pine: true }))]
+  return y === 9 || y === 14 || (y === 15 && x >= 17 && x <= 26) ? 'sand' : 'grass';
+}
+
+export function makeWorld() {
+  const kind = Array.from({ length: W * H }, (_, i) => kindAt(i % W, Math.floor(i / W)));
+  const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 'hill' : kind[y * W + x]);
+  const buildings = BUILDINGS.map((b) => ({ ...b }));
+  const trees = [...TREES.map(([x, y, fruit]) => ({ x, y, fruit })), ...REDWOODS.map(([x, y]) => ({ x, y, redwood: true }))]
     .filter((t) => at(t.x, t.y) === 'grass');
   const solid = new Set(trees.map((t) => t.y * W + t.x));
   for (const b of buildings) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) solid.add(y * W + x);
-  const water = (x, y) => at(x, y) === 'sea' || at(x, y) === 'pond';
-  const walkable = (x, y) => !water(x, y) && !solid.has(y * W + x);
+  const water = (x, y) => at(x, y) === 'river' || at(x, y) === 'pond';
+  // The outermost squares stay empty, so nothing is ever half off the screen.
+  const walkable = (x, y) => x > 0 && x < W - 1 && y < H - 1 && !water(x, y) && !['hill', 'rail'].includes(at(x, y)) && !solid.has(y * W + x);
   const door = (b) => [b.x + Math.floor(b.w / 2), b.y + b.h];
   const doors = new Set(buildings.map((b) => { const [x, y] = door(b); return y * W + x; }));
 
@@ -68,7 +79,7 @@ export function makeWorld(flip) {
   const fishing = []; // water close enough to cast into
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
-      if (!water(x, y)) continue;
+      if (!water(x, y) || x < 1 || x > W - 2 || BOATS.some(([a, b]) => Math.hypot(a - x - 0.5, b - y - 0.5) < 1.6)) continue;
       const near = Math.min(...land.map(([a, b]) => Math.hypot(a - x, b - y)));
       if (near >= 1.4 && near <= 2.4) fishing.push([x, y, at(x, y)]);
     }

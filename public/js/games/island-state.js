@@ -5,10 +5,10 @@ export const game = {
   slot: 0,
   save: null, // the save
   world: null,
-  ground: null, // the painted island
+  ground: null, // the painted map
   season: 'spring',
   night: false,
-  scene: 'title', // 'title', 'island' or 'room'
+  scene: 'title', // 'title', 'island' (outdoors) or 'room'
   me: null,
   neighbors: [],
   fish: [],
@@ -17,6 +17,11 @@ export const game = {
   casting: null,
   netting: null,
   marker: null,
+  train: null, // the train while it is in town
+  nextTrain: 20, // seconds until it comes
+  trip: null, // what to do when the train brings you back
+  away: false, // on the train
+  rainy: false,
   time: 0,
   width: 0,
   height: 0,
@@ -31,8 +36,8 @@ export const rand = (a, b) => a + Math.random() * (b - a);
 export const any = (list) => list[Math.floor(Math.random() * list.length)];
 export const some = (list, n) => { const from = [...list]; const out = []; while (out.length < n && from.length) out.push(from.splice(Math.floor(Math.random() * from.length), 1)[0]); return out; };
 
-// On this Mac only, ?hour=20&month=7 tries out another time of day or year.
-const pretend = new URLSearchParams(location.hostname === 'localhost' ? location.search : '');
+// On this Mac only, ?hour=20&month=7 tries out another time of day or year, and ?skate makes every night a skate night.
+export const pretend = new URLSearchParams(location.hostname === 'localhost' ? location.search : '');
 export function clock() {
   const d = new Date();
   if (pretend.has('month')) d.setMonth(pretend.get('month') - 1, 15);

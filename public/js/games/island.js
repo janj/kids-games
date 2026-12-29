@@ -1,10 +1,12 @@
-// Starts Island, runs every frame and listens for touches. README.md lists the other island files.
+// Starts Petaluma, runs every frame and listens for touches. README.md lists the other files, all named island- from when it was one.
 import { sounds } from '../common.js';
 import { markup } from './island-art.js';
 import { RING, canvas, draw, fit, ringSize } from './island-draw.js';
 import { openBag, openBook } from './island-menus.js';
 import { step, stopCast, stopNet, stroll, tapDown } from './island-play.js';
 import { room, roomDown, roomMove, roomUp } from './island-room.js';
+import { show } from './island-show.js';
+import { press, roll, skate } from './island-skate.js';
 import { $, game, saveNow } from './island-state.js';
 import { leave, titlePage } from './island-title.js';
 import { sheet } from './island-ui.js';
@@ -21,7 +23,7 @@ function frame(now) {
 let holding = 0;
 let nextStroll = 0;
 canvas.addEventListener('pointerdown', (e) => {
-  if (!sheet.hidden || game.scene === 'title' || !e.isPrimary) return;
+  if (!sheet.hidden || game.scene === 'title' || !e.isPrimary || game.trip) return;
   e.preventDefault();
   if (game.scene === 'room') {
     try { canvas.setPointerCapture(e.pointerId); } catch { /* already lifted */ }
@@ -44,7 +46,7 @@ document.addEventListener('visibilitychange', () => { game.last = 0; if (documen
 $('bag').innerHTML = markup('bag');
 $('book').innerHTML = markup('book');
 $('coin-pic').innerHTML = markup('coin');
-const quiet = () => !game.casting && !game.netting && sheet.hidden;
+const quiet = () => !game.trip && !game.casting && !game.netting && sheet.hidden;
 $('bag').addEventListener('click', () => { if (quiet()) { sounds.tap(); openBag(leave); } });
 $('book').addEventListener('click', () => { if (quiet()) { sounds.tap(); openBook(); } });
 titlePage();
@@ -55,7 +57,7 @@ requestAnimationFrame(frame);
 if (location.hostname === 'localhost') {
   window.island = {
     get s() { return game.save; }, get world() { return game.world; }, get me() { return game.me; }, get fish() { return game.fish; }, get bugs() { return game.bugs; }, get neighbors() { return game.neighbors; },
-    get casting() { return game.casting; }, get netting() { return game.netting; }, get scene() { return game.scene; }, ringSize, RING, room, step,
+    get casting() { return game.casting; }, get netting() { return game.netting; }, get train() { return game.train; }, get away() { return game.away; }, get show() { return show; }, get skate() { return skate; }, press, roll, get scene() { return game.scene; }, ringSize, RING, room, step,
     screen: (x, y) => [(x - game.cam.x) * game.unit + game.width / 2, (y - game.cam.y) * game.unit + game.height / 2],
   };
 }

@@ -1,4 +1,4 @@
-// The big pictures on the home page and behind Island's title, 400 x 220 and cropped to fit.
+// The big pictures on the home page and behind Petaluma's title, 400 x 220 and cropped to fit.
 import { ART } from './art.js';
 import { picture } from './games/island-art.js';
 import { paint } from './theme.js';
@@ -10,6 +10,7 @@ const put = (body, x, y, scale, turn = 0) => `<g transform="translate(${x} ${y})
 const item = (name, x, y, size, turn = 0) => put(put(ART[name], -50, -50, 1), x, y, size / 100, turn);
 const stands = (id, x, foot, scale) => { const [w, h, body] = picture(id); return put(body, x - (w * scale) / 2, foot - h * scale, scale); };
 const sky = (id, ...stops) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([at, c]) => `<stop offset="${at}" stop-color="${c}"/>`).join('')}</linearGradient></defs><path d="M-400 0h1200v220H-400z" fill="url(#${id})"/>`;
+const box = (x, y, w, h, color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}"/>`;
 const stars = [[30, 22], [74, 48], [118, 16], [160, 40], [214, 18], [262, 44], [308, 14], [352, 36], [386, 20], [12, 60]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 0.9 : 1.4}" fill="$linen"/>`).join('');
 
 const card = (x, y, name) => `<g transform="translate(${x} ${y})"><rect width="66" height="66" rx="9" fill="${name ? '$paper-bright' : '$card-back'}"/>`
@@ -47,10 +48,12 @@ const SCENES = {
     + shape('M-400 160L0 150c60-34 120-30 190-6s140 16 210-14l400 0v200H-400z', '$ridge-1') + shape('M-400 190L0 176c70 8 120-20 200-8s130 24 200 6l400 0v200H-400z', '$ridge-3')
     + line('M112 6v26M102 14v12M186-10v40M176 4v18M268 4v22', '$linen', 2.5)
     + item('strawberry', 107, 62, 44, -14) + item('apple', 182, 62, 52, 12) + item('pear', 262, 54, 48, -10) + item('basket', 190, 158, 104),
-  island: all('$sea') + sky('seaside', [0, '$dusk-top'], [0.5, '$dusk-mid'], [0.72, '$dusk-low']) + stars + '<circle cx="318" cy="46" r="17" fill="$lamplight"/>'
-    + '<path d="M-400 150h1200v500H-400z" fill="$sea"/>' + line('M20 176h34M330 170h40M300 206h30M56 210h26M352 192h18', '$shallows', 3)
-    + shape('M48 184c10-22 60-34 152-34s142 12 152 34c-40 22-264 22-304 0z', '$surf') + shape('M62 180c14-20 60-30 138-30s124 10 138 30c-40 18-236 18-276 0z', '$sand') + shape('M84 172c18-20 60-28 116-28s98 8 116 28c-40 14-192 14-232 0z', '$summer-grass')
-    + stands('pine:summer', 116, 168, 0.62) + stands('pine:summer', 150, 160, 0.72) + stands('house:me:summer', 208, 168, 0.56) + stands('tree:summer:apple', 268, 172, 0.58) + stands('pine:summer', 298, 172, 0.46),
+  // The depot, with the train behind it and the river in front.
+  island: all('$river') + sky('evening-town', [0, '$dusk-top'], [0.5, '$dusk-mid'], [0.78, '$dusk-low']) + stars + '<circle cx="318" cy="40" r="15" fill="$lamplight"/>'
+    + shape('M-400 128L-40 112C10 92 50 104 92 96s70-26 122-14 74 24 118 12 60-10 100 4l400 20v80H-400z', '$ridge-1') + shape('M-400 150L0 128c60-18 110 2 170-6s120-12 230 6l400 20v40H-400z', '$ridge-2')
+    + stands('redwood', 48, 164, 0.62) + stands('redwood', 78, 164, 0.46) + stands('redwood', 372, 164, 0.6)
+    + box(-400, 160, 1200, 26, '$walk') + stands('train', 120, 163, 0.62) + stands('depot', 222, 178, 0.62) + stands('lamp-post', 92, 182, 0.42) + stands('lamp-post', 350, 182, 0.42)
+    + box(-400, 186, 1200, 300, '$river') + box(-400, 184, 1200, 5, '$bank') + line('M20 200h34M330 198h40M300 212h30M96 210h26M190 202h40', '$shallows', 3),
 };
 
 for (const el of document.querySelectorAll('[data-scene]')) {

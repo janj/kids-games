@@ -64,7 +64,7 @@ export function openShop(tab) {
       saveSoon(); hud(); sounds.match(); openShop('sell');
     };
     body = [grid(ids.map((id) => el('button', { type: 'button', className: 'cell', ariaLabel: `Sell one ${ITEMS[id].name}`, on: () => sell([[id, 1]]) },
-      pic(id), el('b', {}, ITEMS[id].name), el('span', { className: 'count' }, `×${game.save.bag[id]}`), price(ITEMS[id].price), wanted.has(id) && el('em', {}, 'A neighbor wants this'))), 'Your bag is empty. Go and find something!'),
+      pic(id), el('b', {}, ITEMS[id].name), el('span', { className: 'count' }, `×${game.save.bag[id]}`), price(ITEMS[id].price), wanted.has(id) && el('em', {}, 'A neighbor wants this'))), 'Your bag is empty. Olive only buys what you can carry in.'),
     ids.length > 0 && el('div', { className: 'row' }, el('span', { className: 'note' }, 'Tap one to sell it.'), button(`Sell everything for ${worth}`, () => sell(ids.map((id) => [id, game.save.bag[id]])))),
     ];
   } else {
@@ -80,16 +80,16 @@ export function openShop(tab) {
       const cell = el('button', { type: 'button', className: 'cell', disabled: mine.includes(id), on: () => buy(cost, () => { mine.push(id); toast(`${name}: change it in your house`); }) }, swatch, el('b', {}, name), mine.includes(id) ? el('span', { className: 'note' }, 'Yours') : price(cost));
       forSale.push(cell);
     }
-    body = [grid(forSale, ''), el('p', { className: 'note' }, 'New things arrive every day.')];
+    body = [grid(forSale, ''), el('p', { className: 'note' }, 'Olive finds new old things every day.')];
   }
-  openSheet(el('div', {}, el('h2', {}, pic('animal:owl:#e4472e', 'pic keeper'), 'Olive’s Shop', el('span', { className: 'purse' }, price(game.save.coins))), tabs(tab, [['sell', 'Sell'], ['buy', 'Buy']], openShop), body), { className: 'tall' });
+  openSheet(el('div', {}, el('h2', {}, pic('animal:owl:#e4472e', 'pic keeper'), 'Olive’s Antiques', el('span', { className: 'purse' }, price(game.save.coins))), tabs(tab, [['sell', 'Sell'], ['buy', 'Buy']], openShop), body), { className: 'tall' });
 }
 
 export function openBag(leave) {
   const ids = byKind(Object.keys(game.save.bag));
-  openSheet(el('div', {}, el('h2', {}, 'Your bag'), grid(ids.map((id) => el('div', { className: 'cell' }, pic(id), el('b', {}, ITEMS[id].name), el('span', { className: 'count' }, `×${game.save.bag[id]}`))), 'Nothing yet. Try the beach!'),
+  openSheet(el('div', {}, el('h2', {}, 'Your bag'), grid(ids.map((id) => el('div', { className: 'cell' }, pic(id), el('b', {}, ITEMS[id].name), el('span', { className: 'count' }, `×${game.save.bag[id]}`))), 'Nothing yet. Try along the river.'),
     el('h2', {}, 'Neighbors want'), el('ul', { className: 'wants' }, Object.entries(game.save.friends).map(([id, f]) => el('li', {}, pic(portrait(id), 'pic small'), f.done ? `${NEIGHBORS[id].name} is happy today` : `${NEIGHBORS[id].name}: ${a(ITEMS[f.ask].name)}`))),
-    el('div', { className: 'row' }, button('Leave the island', leave, 'btn plain'))), { className: 'tall' });
+    el('div', { className: 'row' }, button('Leave town', leave, 'btn plain'))), { className: 'tall' });
 }
 const WHEN = { day: 'Daytime', night: 'After 6 at night', any: 'Any time' };
 export function openBook(kind = 'fish') {
@@ -99,7 +99,7 @@ export function openBook(kind = 'fish') {
     const it = ITEMS[id];
     const known = game.save.book[id] > 0;
     openSheet(el('div', { className: 'card-find' }, pic(id, known ? 'pic huge' : 'pic huge unknown'), el('h2', {}, known ? it.name : 'Not found yet'),
-      el('p', {}, `${it.seasons.length === 4 ? 'All year' : it.seasons.map((s) => s[0].toUpperCase() + s.slice(1)).join(', ')} · ${WHEN[it.time]}${it.water ? ` · ${it.water === 'sea' ? 'Sea' : 'Pond'}` : ''}`),
+      el('p', {}, `${it.seasons.length === 4 ? 'All year' : it.seasons.map((s) => s[0].toUpperCase() + s.slice(1)).join(', ')} · ${WHEN[it.time]}${it.water ? ` · ${it.water === 'river' ? 'River' : 'Park pond'}` : ''}`),
       known && el('p', {}, it.fact), known && el('p', { className: 'note' }, `Found ${game.save.book[id]}`), button('Back', () => openBook(kind))), { close: false });
   };
   openSheet(el('div', {}, el('h2', {}, `Collection: ${have} of ${Object.keys(ITEMS).length}`), tabs(kind, KINDS, openBook),

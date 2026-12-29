@@ -34,7 +34,7 @@ h1, h2, .name { font-family: var(--display); font-weight: 800; line-height: 1.05
 
 .btn { min-height: 52px; padding: 10px 22px; border-radius: var(--r-m); background: var(--go); color: #fff; font-size: 20px; font-weight: 800; }
 
-/* Dialogs, in Island and the leaderboard */
+/* Dialogs, in Petaluma and the leaderboard */
 input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; font: inherit; color: inherit; }
 .btn.plain { background: var(--paper-dim); color: var(--ink); }
 .btn.danger { background: var(--danger); }

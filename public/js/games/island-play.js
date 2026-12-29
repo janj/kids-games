@@ -2,10 +2,13 @@
 import { sounds } from '../common.js';
 import { portrait } from './island-art.js';
 import { FLOORS, FURNITURE, ITEMS, NEIGHBORS, WALLS, available, dayKey, isNight, seasonOf } from './island-data.js';
-import { RING, paintGround, ringSize } from './island-draw.js';
+import { RING, keepCam, paintGround, ringSize } from './island-draw.js';
 import { openShop, talk } from './island-menus.js';
+import { openDepot, openQuickly } from './island-places.js';
 import { enterRoom } from './island-room.js';
+import { openPhoenix } from './island-show.js';
 import { $, any, calm, clock, game, rand, saveSoon, some } from './island-state.js';
+import { W } from './island-world.js';
 import { a, button, closeSheet, el, goal, hud, openSheet, pic, toast } from './island-ui.js';
 
 let nextShell = 60;
@@ -16,6 +19,7 @@ export function newDay() {
   const was = [game.season, game.night].join();
   game.season = seasonOf(now);
   game.night = isNight(now);
+  game.rainy = now.getDate() % 2 === 1;
   const today = dayKey(now);
   if (game.save.day !== today) {
     game.save.day = today;
@@ -25,7 +29,7 @@ export function newDay() {
       const from = ids.filter((id) => ITEMS[id].kind === kind);
       for (const [x, y] of from.length ? some(squares.filter(([x, y]) => !game.save.ground.some((g) => g.x === x && g.y === y)), n) : []) game.save.ground.push({ i: any(from), x, y });
     };
-    lay('shore', game.world.sand, 8);
+    lay('find', game.world.sand, 9);
     lay('flower', game.world.grass, 9);
     lay('forage', game.world.grass, 4);
     game.save.fruit = game.world.trees.map((t) => (t.fruit ? 3 : 0));
@@ -42,7 +46,7 @@ export function newDay() {
 
 const rarely = (ids) => any(ids.flatMap((id) => Array(4 - (ITEMS[id].rare ?? 1)).fill(id)));
 export function spawnFish() {
-  for (const [water, most] of [['sea', 7], ['pond', 3]]) {
+  for (const [water, most] of [['river', 7], ['pond', 3]]) {
     const ids = Object.keys(ITEMS).filter((id) => ITEMS[id].water === water && available(id, game.season, game.night));
     const spots = game.world.fishing.filter((s) => s[2] === water);
     for (let tries = 0; game.fish.filter((f) => f.water === water).length < most && tries < 30; tries++) {
@@ -52,7 +56,7 @@ export function spawnFish() {
     }
   }
 }
-const FLYING = new Set(['whitebutterfly', 'monarch', 'mourningcloak', 'wintermoth', 'lunamoth', 'honeybee', 'dragonfly', 'firefly']);
+const FLYING = new Set(['whitebutterfly', 'monarch', 'mourningcloak', 'wintermoth', 'silkmoth', 'honeybee', 'dragonfly']);
 export function spawnBugs() {
   const ids = Object.keys(ITEMS).filter((id) => ITEMS[id].kind === 'bug' && available(id, game.season, game.night));
   for (let tries = 0; game.bugs.length < 6 && tries < 30; tries++) {
@@ -63,7 +67,7 @@ export function spawnBugs() {
   }
 }
 
-function found(id, how) {
+export function found(id, how) {
   const first = !game.save.book[id];
   game.save.bag[id] = (game.save.bag[id] ?? 0) + 1;
   game.save.book[id] = (game.save.book[id] ?? 0) + 1;
@@ -110,7 +114,7 @@ function shake(tree, i) {
     sounds.pop();
     hud();
     saveSoon();
-  } else toast(tree.fruit ? 'No more fruit here until tomorrow.' : any(['Just leaves.', 'Nothing but a tickled tree.', 'A leaf landed on your nose.']));
+  } else toast(tree.fruit ? 'No more fruit here until tomorrow.' : any(['Just leaves.', 'A squirrel gives you a look.', 'One leaf. Not worth much.']));
 }
 
 function cast(f) {
@@ -139,6 +143,7 @@ export function stopNet(message) {
 }
 
 export function tapDown(px, py) {
+  if (game.trip) return;
   if (game.casting) {
     const { phase, f } = game.casting;
     if (phase === 'bite') { stopCast(); goal('fish'); found(f.id, 'You caught'); } else stopCast('Too soon! It swam away.');
@@ -188,12 +193,15 @@ function chase(b, tries) {
 function pickUp(g) {
   if (!game.save.ground.includes(g)) return;
   game.save.ground = game.save.ground.filter((o) => o !== g);
-  if (ITEMS[g.i].kind === 'shore') goal('pick');
+  if (ITEMS[g.i].kind === 'find') goal('pick');
   found(g.i);
 }
 function enter(b) {
   if (b.kind === 'home') { enterRoom(); return; }
   if (b.kind === 'shop') { openShop('sell'); return; }
+  if (b.kind === 'quickly') { openQuickly(); return; }
+  if (b.kind === 'depot') { openDepot(); return; }
+  if (b.kind === 'phoenix') { openPhoenix(); return; }
   const n = game.neighbors.find((o) => o.id === b.who);
   toast(`${NEIGHBORS[b.who].name} is out for a walk.`, portrait(b.who));
   if (n && Math.hypot(n.x - game.me.x, n.y - game.me.y) < 3) { n.hold = 6; n.path = []; }
@@ -208,17 +216,41 @@ function follow(o, speed, dt) {
     if (d <= left) { o.x = tx; o.y = ty; o.path.shift(); left -= d; } else { o.x += ((tx - o.x) / d) * left; o.y += ((ty - o.y) / d) * left; left = 0; }
   }
 }
+// The train rolls in behind the depot, waits, and leaves the way it was going.
+const STOP = 17.5;
+function runTrain(dt) {
+  if (!game.train) {
+    if ((game.nextTrain -= dt) > 0) return;
+    game.train = { x: -8, wait: 4, speed: 0 };
+  }
+  const t = game.train;
+  if (t.x < STOP) { t.x = Math.min(STOP, t.x + Math.min(9, (STOP - t.x) * 1.1 + 0.3) * dt); return; }
+  if ((t.wait -= dt) > 0) return;
+  if (game.trip) { game.away = true; $('hint').hidden = true; }
+  t.speed = Math.min(10, t.speed + dt * 3);
+  t.x += t.speed * dt;
+  if (t.x < W + 8) return;
+  game.train = null;
+  game.nextTrain = rand(45, 80);
+  const back = game.trip;
+  game.trip = null;
+  game.away = false;
+  if (back) back();
+}
+
 export function step(dt) {
   game.time += dt;
   if ((nextCheck -= dt) <= 0) { nextCheck = 5; newDay(); hud(); }
   if ((nextShell -= dt) <= 0) {
     nextShell = 60;
-    if (game.save.ground.filter((g) => ITEMS[g.i].kind === 'shore').length < 6) {
+    if (game.save.ground.filter((g) => ITEMS[g.i].kind === 'find').length < 6) {
       const spot = any(game.world.sand.filter(([x, y]) => Math.hypot(x - game.me.x, y - game.me.y) > 5 && !game.save.ground.some((g) => g.x === x && g.y === y)));
-      if (spot) game.save.ground.push({ i: any(Object.keys(ITEMS).filter((id) => ITEMS[id].kind === 'shore')), x: spot[0], y: spot[1] });
+      if (spot) game.save.ground.push({ i: any(Object.keys(ITEMS).filter((id) => ITEMS[id].kind === 'find')), x: spot[0], y: spot[1] });
     }
   }
-  if (game.me.path.length) follow(game.me, 4.6, dt);
+  if (game.me.path.length) follow(game.me, game.me.boost > 0 ? 6.6 : 4.6, dt);
+  if (game.me.boost > 0) game.me.boost -= dt;
+  runTrain(dt);
   if (!game.me.path.length && game.me.then) { const go = game.me.then; game.me.then = null; go(); }
   if (game.marker && (game.marker.t += dt) > 0.7) game.marker = null;
 
@@ -265,4 +297,5 @@ export function step(dt) {
   const ease = calm ? 1 : 1 - Math.exp(-dt * 5);
   game.cam.x += (game.me.x - game.cam.x) * ease;
   game.cam.y += (game.me.y - 0.4 - game.cam.y) * ease;
+  keepCam();
 }

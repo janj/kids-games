@@ -40,7 +40,7 @@ function roomTray() {
     chosen && button('Flip', () => { chosen.flip = !chosen.flip; saveSoon(); }, 'btn plain'),
     chosen && button('Put away', () => { game.save.room.items = game.save.room.items.filter((i) => i !== chosen); chosen = null; saveSoon(); roomTray(); }, 'btn plain'),
     ...(chosen ? [] : [swatches(game.save.walls, WALLS, game.save.room.wall, (id) => { game.save.room.wall = id; }), swatches(game.save.floors, FLOORS, game.save.room.floor, (id) => { game.save.room.floor = id; })].flat()),
-    el('div', { className: 'spare' }, spare.length ? spare.map(([id, n]) => el('button', { type: 'button', className: 'cell', ariaLabel: `Place ${FURNITURE[id].name}`, on: () => place(id) }, pic(id), n > 1 && el('span', { className: 'count' }, `×${n}`))) : el('p', { className: 'note' }, 'Drag furniture to move it. Buy more at the shop.')),
+    el('div', { className: 'spare' }, spare.length ? spare.map(([id, n]) => el('button', { type: 'button', className: 'cell', ariaLabel: `Place ${FURNITURE[id].name}`, on: () => place(id) }, pic(id), n > 1 && el('span', { className: 'count' }, `×${n}`))) : el('p', { className: 'note' }, 'Drag furniture to move it. Buy more at Olive’s.')),
   ].filter(Boolean));
 }
 export function roomBox(o, x = o.x, y = o.y) {

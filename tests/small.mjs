@@ -1,3 +1,3 @@
-import {open,begin,wait} from './lib.mjs'; const b=await open(9393,390,780); const {run,click,shot}=b;
-try{ await begin(b,'/island/?month=12&hour=14'); await shot('q4'); await click('Move in!'); await wait(400); console.log('phone overflow',await run("document.documentElement.scrollWidth")); 
- for(const [u,q] of [['/draw/','.paint'],['/match/','.card'],['/catch/','#parade svg'],['/stack/','#modes button'],['/sudoku/','.cell']]){await b.go(u);console.log(u,await run(`document.querySelectorAll('${q}').length`))}}finally{b.close()}
+import { ok } from './check.mjs'; import {open,begin,wait} from './lib.mjs'; const b=await open(9393,390,780); const {run,click,shot}=b;
+try{ await begin(b,'/island/?month=12&hour=14'); await shot('q4'); await click('Move in!'); await wait(400); const wide=await run("document.documentElement.scrollWidth"); ok('Island fits a phone',wide===390,`${wide} wide`);
+ for(const [u,q,n] of [['/draw/','.paint',10],['/match/','.card',12],['/catch/','#parade svg',3],['/stack/','#modes button',2],['/sudoku/','.cell',81]]){await b.go(u);const got=await run(`document.querySelectorAll('${q}').length`); ok(`${u} opens`,got===n,`${got} of ${n}`)}}finally{b.close()}

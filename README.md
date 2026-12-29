@@ -14,9 +14,16 @@ no build step, nothing loaded from other sites. Made to be hosted on PageSpots.
 - Stack, the falling-block game, keeps its rules in `js/games/stack-rules.js` and its drawing and touches in `stack.js`.
 - Sudoku makes and grades its puzzles in `js/games/sudoku-rules.js` (`LEVELS` sets how hard each level is); `sudoku.js` is the page.
   Each level keeps its own unfinished puzzle. It isn't on the leaderboard.
-- Island is split up, all in `js/games/`: `island-data.js` (creatures, furniture, neighbors and what they say: the file to edit for
-  new ideas), `island-art.js` (pictures), `island-world.js` (map), `island-save.js` (saves and backup codes),
-  `island.js` (the game). On localhost, `/island/?month=7&hour=20` tries another season or time.
+- `css/games.css` is what every page shares; each page's own styles are in a file with its name, such as `css/sudoku.css`.
+  A page loads only its own, so two games can use the same class name without upsetting each other.
+- Island is split up, all in `js/games/`. On localhost, `/island/?month=7&hour=20` tries another season or time.
+  - `island-data.js`: creatures, furniture, neighbors and what they say. The file to edit for new ideas.
+  - `island-state.js`: `game`, everything going on right now, which the other files read and change.
+  - `island-play.js`: new days, fish and bugs, walking up to things, and time passing.
+  - `island-menus.js`: talking, the shop, the bag and the book. `island-room.js`: the house.
+  - `island-title.js`: the first page, new islands and backups. `island-ui.js`: buttons, dialogs and messages.
+  - `island-draw.js`: paints the canvas. `island-art.js`: the pictures. `island-world.js`: the map.
+  - `island-save.js`: saves and backup codes. `island.js`: starts it all, and listens for touches.
 - Pictures, scores and settings are saved only on the device.
 - `public/sw.js` keeps a copy for offline play. Add any new file to its list.
 
@@ -25,9 +32,20 @@ Try it (sends PageSpots' security policy, so anything it would block fails here 
     python3 scripts/serve.py          # http://localhost:8123
     python3 scripts/serve.py --lan    # also reachable from an iPad on the same wifi
 
-Check and zip for upload:
+Run the tests (about half a minute; they need Google Chrome and Node 24, and start their own server):
 
-    python3 ~/src/pagespots/scripts/check-site.py public
-    (cd public && zip -r -X ../kids-games.zip . -x '.*')
+    node scripts/test.mjs             # all of them
+    node scripts/test.mjs play saves  # only some
 
-See NOTES.md for what is live, what is untested and what might come next, and how to publish and run the tests.
+`tests/files.mjs` fails if a file is missing from the list in `sw.js`. To see Island at a chosen month, hour and size,
+with `serve.py` running: `node tests/looks.mjs 9395 7 20 1180 820 july` (port, month, hour, width, height, name).
+
+## Publishing
+
+1. If the look changed, run `node scripts/share.mjs` for new link previews (with `serve.py` running).
+2. Run the tests, delete the old `kids-games.zip` (or removed files stay in it), then check and zip:
+
+        python3 ~/src/pagespots/scripts/check-site.py public
+        (cd public && zip -r -X ../kids-games.zip . -x '.*')
+
+3. Upload the zip on the site's page at https://pagespots.app.

@@ -1,6 +1,6 @@
 // Sudoku: the puzzle maker first, then real taps on the page (needs scripts/serve.py running).
 import { LEVELS, PEERS, makePuzzle, solve } from '../public/js/games/sudoku-rules.js';
-const ok = (name, pass, more = '') => { console.log(pass ? 'ok  ' : 'FAIL', name, more); if (!pass) process.exitCode = 1; };
+import { ok } from './check.mjs';
 
 // Counts answers by trying everything, sharing no code with the puzzle maker's own solver.
 function answers(puzzle, limit = 2) {
@@ -63,6 +63,7 @@ try {
     const lap = await run("(()=>{const r=(q)=>document.querySelector(q).getBoundingClientRect(),g=r('#board'),p=r('.pad'),bar=r('.bar');return (g.right>p.left&&g.bottom>p.top)||bar.bottom>Math.min(g.top,p.top)})()");
     const small = await run("Math.round(document.querySelector('.cell').getBoundingClientRect().width)");
     ok(`fits ${n}`, !out.length && !lap, `${JSON.stringify(out)} overlap ${lap} square ${small}px`);
+    const [bw, bh] = await run("(({ width, height }) => [width, height])(document.querySelector('.grid').getBoundingClientRect())"); ok(`the board is square on ${n}`, Math.abs(bw - bh) < 2, `${Math.round(bw)} by ${Math.round(bh)}`);
   }
   // Fill everything in with the first square still wrong, then fix it.
   for (const [k, d] of await run('sudoku.game.solution.map((d,k)=>[k,d]).filter(([k])=>!sudoku.game.grid[k])')) { await cell(k); await click(String(d)); }

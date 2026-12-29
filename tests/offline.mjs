@@ -1,4 +1,5 @@
 import { spawn } from 'child_process';
+import { ok } from './check.mjs';
 import { mkdtempSync } from 'fs';
 import { tmpdir } from 'os';
 const dir = mkdtempSync(tmpdir() + '/kids-games-');
@@ -12,19 +13,21 @@ try {
   await new Promise((r) => { ws.onopen = r; });
   let id = 0; const waiting = new Map();
   ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) waiting.get(d.id)(d.result ?? d.error);
-    if (d.method === 'Log.entryAdded') console.log('LOG', d.params.entry.text); };
+    if (d.method === 'Log.entryAdded') ok('no errors on the page', false, d.params.entry.text); };
   const send = (method, params = {}) => new Promise((r) => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
   const run = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }); return r.result?.value ?? JSON.stringify(r); };
   await send('Page.enable'); await send('Log.enable');
   const base = 'http://localhost:8123';
   await send('Page.navigate', { url: base + '/' }); await wait(1500);
-  console.log('registered:', await run(`navigator.serviceWorker.ready.then(async r => r.active.state + ', cached ' + (await (await caches.open('kids-games')).keys()).length)`));
+  const ready = await run(`navigator.serviceWorker.ready.then(async r => r.active.state + ', cached ' + (await (await caches.open('kids-games')).keys()).length)`);
+  ok('keeps a copy of the site', /^activated, cached \d\d/.test(ready), ready);
   // Make every fetch fail inside the service worker too, by stopping the server.
   process.kill(Number(process.argv[2])); await wait(500);
-  console.log('server down:', await fetch(base).then(() => 'NO', () => 'yes'));
+  ok('the server is stopped', await fetch(base).then(() => false, () => true));
   for (const [path, probe] of [['/', '.tile svg'], ['/draw/', '.paint'], ['/match/', '.card'], ['/catch/', '#parade svg'], ['/island/', '.slot-main'], ['/stack/', '#modes button'], ['/sudoku/', '.cell']]) {
     await send('Page.navigate', { url: base + path }); await wait(1000);
-    console.log(path, 'offline elements:', await run(`document.querySelectorAll('${probe}').length`), await run('document.title'));
+    const count = await run(`document.querySelectorAll('${probe}').length`);
+    ok(`${path} opens offline`, count > 0, `${count} pieces, ${await run('document.title')}`);
   }
   ws.close();
 } finally { chrome.kill(); }

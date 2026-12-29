@@ -1,5 +1,5 @@
 // Players and the leaderboard: the rules first, then through the pages.
-const ok = (name, pass, more = '') => { console.log(pass ? 'ok  ' : 'FAIL', name, more); if (!pass) process.exitCode = 1; };
+import { ok } from './check.mjs';
 const box = { 'stack-best': '500', 'match-best-6': '9' };
 globalThis.localStorage = { getItem: (k) => box[k] ?? null, setItem: (k, v) => { box[k] = v; } };
 globalThis.document = { querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, dispatchEvent() {} };

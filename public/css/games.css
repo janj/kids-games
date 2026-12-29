@@ -52,6 +52,9 @@ input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-ca
 .tab[aria-pressed="true"] { background: var(--accent); }
 .empty { padding: 26px 0; text-align: center; }
 
+/* A new version is ready (js/update.js) */
+.update { position: absolute; z-index: 9; top: calc(var(--top) + 74px); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(680px, 92vw); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 14px 18px; border-radius: var(--r-l); background: var(--paper); box-shadow: 0 0 0 4px var(--ink); font-size: 19px; }
+
 /* Players and leaderboard */
 [data-who] { display: flex; justify-content: center; gap: 10px; }
 .panel [data-who] { margin-top: 20px; }

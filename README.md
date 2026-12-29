@@ -28,6 +28,9 @@ Keep them up to date with the game. They stay out of `public/`, because everythi
 - Deleting the Home Screen icon could erase the saves, and Safari and the Home Screen app may keep separate ones. iPads usually keep an old icon until it
   is removed and added again, so back up Petaluma houses before doing that.
 - `public/sw.js` keeps a copy for offline play. Add any new file to its list.
+- `js/update.js` checks for a newer version when a page loads and whenever the app is opened again. The home page then reloads by itself;
+  a game shows an Update button, because Stack, Match and Catch don't save a game in progress. The version is in `js/version.js`,
+  written by `node scripts/version.mjs`, and shown in the bottom corner of the home page.
 
 ## Trying and testing
 
@@ -46,12 +49,13 @@ Run the tests (about half a minute; they need Google Chrome and Node 24, and sta
 ## Publishing
 
 1. If the look changed, run `node scripts/share.mjs` for new link previews (with `serve.py` running).
-2. Run the tests, delete the old `kids-games.zip` (or removed files stay in it), then check and zip:
+2. Run `node scripts/version.mjs`, or iPads won't notice the update. The `files` test fails if it's forgotten.
+3. Run the tests, delete the old `kids-games.zip` (or removed files stay in it), then check and zip:
 
         python3 ~/src/pagespots/scripts/check-site.py public
         (cd public && zip -r -X ../kids-games.zip . -x '.*')
 
-3. Upload the zip on the site's page at https://pagespots.app.
+4. Upload the zip on the site's page at https://pagespots.app.
 
 PageSpots keeps the last five versions, so an earlier one can be put back.
 

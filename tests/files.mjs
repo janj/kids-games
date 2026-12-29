@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'fs';
 import { dirname, join, relative } from 'path';
 import { fileURLToPath } from 'url';
 import { ok } from './check.mjs';
+import { current, fingerprint } from '../scripts/version.mjs';
 const site = fileURLToPath(new URL('../public', import.meta.url));
 const files = readdirSync(site, { recursive: true, withFileTypes: true }).filter((f) => f.isFile() && !f.name.startsWith('.'))
   .map((f) => '/' + relative(site, join(f.parentPath, f.name)));
@@ -22,3 +23,5 @@ for (const file of files.filter((f) => /\.(js|html)$/.test(f))) {
   for (const path of paths) if (!existsSync(site + path)) broken.push(`${file} -> ${path}`);
 }
 ok('every import and link leads to a file', !broken.length, broken.join(', '));
+
+ok('the version matches the files', current().endsWith(`-${fingerprint()}`), 'if not, run node scripts/version.mjs');

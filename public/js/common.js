@@ -1,4 +1,5 @@
 import { svg } from './art.js';
+import './update.js';
 
 // Saved on this device only. Private browsing may refuse; the games still work.
 export function load(key, fallback) {
@@ -68,5 +69,3 @@ if (soundButton) {
 // No pinch zoom or long-press menus in the middle of a game.
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('contextmenu', (e) => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
-
-if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});

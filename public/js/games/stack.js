@@ -14,6 +14,7 @@ let left = 0;
 let top = 0;
 let request = 0;
 let last = 0;
+let cheer = null; // the words over the board after a clear
 
 function sharp(canvas) {
   const scale = Math.min(devicePixelRatio || 1, 2);
@@ -82,11 +83,51 @@ function draw() {
       ctx.fillRect(left + COLS * unit * (1 - t / 2), top + (y - HIDDEN) * unit, (COLS * unit * t) / 2, unit);
     }
   });
+  drawPiece(at);
+  drawCheer();
+}
+function drawPiece(at) {
   if (!game.piece) return;
   ctx.lineWidth = 2;
   ctx.strokeStyle = theme(`piece-${game.piece.kind}`);
   for (const [x, y] of cells(game.landing())) if (y >= HIDDEN) { const [px, py] = at(x, y); ctx.beginPath(); ctx.roundRect(px + 3, py + 3, unit - 6, unit - 6, unit * 0.14); ctx.stroke(); }
   for (const [x, y] of cells(game.piece)) if (y >= HIDDEN) square(ctx, ...at(x, y), unit, game.piece.kind);
+}
+// What the last clear earned and why, floating up from where it happened.
+const CHEER = 1.6; // seconds
+function cheerFor(bonus, y) {
+  const { rows, twist, again, combo, empty, points, level } = bonus;
+  const words = [
+    empty && 'All clear!',
+    twist && 'Twist!',
+    rows > 1 && `${rows} rows!`,
+    again && 'Back to back!',
+    combo > 1 && `Combo ${combo}`,
+    level && `Level ${level}`,
+  ].filter(Boolean);
+  return { words, points: `+${points.toLocaleString('en-US')}`, y, t: 0 };
+}
+function drawCheer() {
+  if (!cheer) return;
+  const lines = [...cheer.words.map((text) => [text, unit * 1.05, 'paper-bright']), [cheer.points, unit * 1.5, 'lamplight']];
+  const tall = lines.reduce((sum, [, size]) => sum + size * 1.1, 0);
+  const rise = calm ? 0 : cheer.t * unit * 1.5;
+  let y = top + Math.max(unit * 2, Math.min((cheer.y - HIDDEN) * unit, ROWS * unit - tall) - rise);
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, (CHEER - cheer.t) / 0.4);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = theme('ink');
+  for (const [text, size, color] of lines) {
+    ctx.font = `800 ${size}px ${getComputedStyle(document.documentElement).getPropertyValue('--display')}`;
+    ctx.lineWidth = size * 0.28;
+    ctx.fillStyle = theme(color);
+    ctx.strokeText(text, left + (COLS * unit) / 2, y, COLS * unit);
+    ctx.fillText(text, left + (COLS * unit) / 2, y, COLS * unit);
+    y += size * 1.1;
+  }
+  ctx.restore();
 }
 function fit() {
   const [, w, h] = sharp(board);
@@ -99,8 +140,10 @@ function fit() {
 }
 
 function heard(what) {
+  if (what === 'twist' || what === 'clear' || what === 'four') cheer = cheerFor(game.bonus, game.clearing?.rows[0] ?? ROWS / 2);
   if (what === 'lock') sounds.tap();
-  else if (what === 'clear') sounds.match();
+  else if (what === 'clear' && game.bonus.empty) sounds.win();
+  else if (what === 'clear' || what === 'twist') sounds.match();
   else if (what === 'four') sounds.win();
   else if (what === 'over') finish();
 }
@@ -108,6 +151,7 @@ function frame(now) {
   if (!game || paused || game.over) return;
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
   last = now;
+  if (cheer && (cheer.t += dt) >= CHEER) cheer = null;
   slide(dt);
   heard(game.step(dt));
   panels();
@@ -125,6 +169,7 @@ function start(speedsUp) {
   document.querySelector('[data-who]').dataset.board = boardId();
   paused = false;
   touch = null;
+  cheer = null;
   shown = '';
   $('menu').hidden = true;
   sounds.tap();
@@ -136,6 +181,7 @@ function showResult() {
   $('result').textContent = `${game.score.toLocaleString('en-US')} points, ${game.lines} ${game.lines === 1 ? 'line' : 'lines'}. ${standingText()}`;
 }
 function finish() {
+  cheer = null;
   finished(boardId(), game.score);
   showResult();
   $('resume').hidden = true;

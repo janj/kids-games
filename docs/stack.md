@@ -11,17 +11,35 @@ A falling-block game. [README.md](../README.md) covers running, testing and publ
 - **The name and colors are its own.** Tetris's name and look are protected, and the site is on the open web. Don't move toward either.
 - **Two ways to play**, each with its own leaderboard: "Relaxed" never speeds up, "Speeds up" gets faster every 10 lines.
 - **On the board:** drag to slide, tap to turn, pull down to speed up, flick down to drop. There are buttons for all but pulling down.
+- **Bonuses say what they are.** Words and points float up from the rows. Every clear shows its points, and the reasons for them:
+  2 or more rows, "Combo", "Back to back", "Twist", "All clear" and a new level. The words are Stack's own, not Tetris's.
 - **It pauses itself** when the page is hidden. An unfinished game isn't saved, so leaving the page ends it.
+
+## Points
+
+Everything but falling is multiplied by the level, which stays 1 in Relaxed.
+
+| What | Points |
+| --- | --- |
+| 1, 2, 3 or 4 rows at once | 100, 300, 500, 800 |
+| Combo: each piece in a row that clears something | 50 more each time, from the second |
+| Back to back: four rows or a twist, then another with no smaller clear between | 1.5 times the points for the rows |
+| Twist: a tee turned into a tight spot, with 0 to 3 rows | 400, 800, 1200, 1600 instead of the points for the rows |
+| All clear: nothing left on the board, with 1 to 4 rows | 800, 1200, 1800, 2000 more |
+| Falling | 1 a row pulled down, 2 a row dropped |
+
+Pieces only turn clockwise, so a twist fits gaps with the overhang on the left, not the mirror image.
 
 ## Settings
 
 | What | Where |
 | --- | --- |
 | Board size | `COLS`, `ROWS` in `stack-rules.js` |
-| Points for 1 to 4 rows, times the level | `POINTS` |
+| Points and bonuses | `POINTS`, `TWIST`, `EMPTY`, `COMBO`, `AGAIN` |
+| How long the bonus words stay | `CHEER` in `stack.js` |
 | How long a landed piece can still be moved | `REST`, and the limit of 12 in `moved` |
 | Speed, and how fast it grows | `g.rowTime`: 0.8 seconds a row, 0.83 times that for each level |
-| Lines per level | `g.lines / 10` in `lock` |
+| Lines per level | `g.lines / 10` in `award` |
 | How far a drag moves a piece, and what counts as a flick | `pull` and `speed > 0.9` in `stack.js` |
 | Piece colors | `--piece-...` in `public/css/theme.css` |
 
@@ -34,4 +52,5 @@ A falling-block game. [README.md](../README.md) covers running, testing and publ
 ## Not checked yet
 
 - Whether drag, tap and flick feel right on a real iPad.
+- Whether the bonus words are easy to read in play, or get in the way.
 - Whether "Speeds up" gets fast too soon.

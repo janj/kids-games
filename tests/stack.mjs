@@ -17,6 +17,27 @@ for (const n of [1, 4]) {
   const said = g.drop(); g.step(1);
   ok(`${n} rows clear`, said === (n === 4 ? 'four' : 'clear') && g.lines === 9 + n && g.level === 2 && g.grid[floor][0] === 'tee', `${said} ${g.lines} ${g.grid[floor][0]}`);
 }
+{ // Bonuses. Fills the bottom rows except the last column, then drops a bar down it.
+  const floor = ROWS + HIDDEN - 1;
+  const clear = (g, n, extra) => {
+    g.grid.forEach((r) => r.fill(null)); if (extra) g.grid[floor - n][0] = 'tee';
+    for (let i = 0; i < n; i++) g.grid[floor - i].fill('jay', 0, COLS - 1);
+    g.piece = { kind: 'bar', turn: 1, x: COLS - 3, y: floor - 3 }; g.drop(); g.step(1); return g.bonus;
+  };
+  { const g = newGame(false); const got = [1, 2, 3, 4].map((n) => { g.piece = { kind: 'block', turn: 0, x: 0, y: 0 }; g.grid.forEach((r) => r.fill(null)); g.drop(); return clear(g, n, true).points; });
+    ok('more rows, more points', got.join() === '100,300,500,800', got.join()); }
+  { const g = newGame(false); const got = [clear(g, 1, true), clear(g, 1, true), clear(g, 2, true)]; ok('combo grows', got.map((b) => b.points).join() === '100,150,400' && got[2].combo === 3, got.map((b) => b.points).join());
+    g.grid.forEach((r) => r.fill(null)); g.drop(); ok('a miss ends the combo', clear(g, 1, true).combo === 1); }
+  { const g = newGame(false); clear(g, 4, true); const b = clear(g, 4, true); ok('back to back', b.again && b.points === 1250, b.points); clear(g, 1, true); ok('a small clear ends back to back', !clear(g, 4, true).again); }
+  { const g = newGame(false); g.grid[floor].fill('jay', 0, COLS - 1); g.piece = { kind: 'bar', turn: 1, x: COLS - 3, y: floor - 3 }; g.drop(); ok('leftover squares are not an all clear', !g.bonus.empty);
+    const e = newGame(false); e.grid[floor].fill('jay', 0, COLS - 4); e.piece = { kind: 'bar', turn: 0, x: COLS - 4, y: 5 }; e.drop(); ok('all clear', e.bonus.empty && e.bonus.points === 900, e.bonus.points); }
+  // A tee-shaped gap under an overhang, which only a turn gets into.
+  const slot = () => { const g = newGame(false); g.grid[floor].fill('jay'); g.grid[floor][4] = null; g.grid[floor - 1].fill('jay'); g.grid[floor - 1].fill(null, 3, 6); g.grid[floor - 2][3] = 'jay'; return g; };
+  { const g = slot(); g.piece = { kind: 'tee', turn: 1, x: 3, y: floor - 2 }; const turned = g.rotate(); g.drop(); ok('twist', turned && g.bonus.twist && g.bonus.rows === 2 && g.bonus.points === 1200, JSON.stringify(g.bonus)); }
+  { const g = slot(); g.grid[floor - 2][3] = null; g.piece = { kind: 'tee', turn: 2, x: 3, y: 4 }; g.drop(); ok('dropping in is no twist', g.bonus.rows === 2 && !g.bonus.twist); }
+  { const g = slot(); g.grid[floor][0] = g.grid[floor - 1][0] = null; g.piece = { kind: 'tee', turn: 1, x: 3, y: floor - 2 }; g.rotate(); ok('twist without a row', g.drop() === 'twist' && g.bonus.points === 400 && g.lines === 0); }
+  { const g = newGame(true); g.lines = 9; ok('says the new level', clear(g, 1, true).level === 2 && clear(g, 1, true).level === null); }
+}
 { const g = newGame(true); const a = g.piece.kind; ok('keep once per piece', g.hold() && !g.hold() && g.held === a); g.drop(); ok('keep swaps back', (g.clearing || g.hold()) && g.piece.kind === a); }
 { const g = newGame(true); let n = 0; while (!g.over && n++ < 500) g.drop(); ok('tall stack ends the game', g.over && n < 60, `${n} pieces`); }
 { // a simple player that looks for the flattest landing, to run whole games
@@ -58,6 +79,8 @@ try {
   await tap(...await at('#pause')); await wait(200); const s1 = await run('JSON.stringify(stack.game.piece)'); await wait(1000); ok('pause stops', s1 === await run('JSON.stringify(stack.game.piece)')); await click('Keep playing');
   for (let i = 0; i < 9; i++) { await run(`(()=>{const n=${[-3, 3, 0, -4, 4, -1, 2, -3, 3][i]};for(let k=0;k<Math.abs(n);k++)stack.game.move(Math.sign(n));0})()`); await tap(...await at('[data-act=drop]')); await wait(60); }
   await wait(300); await shot('stack-play');
+  await run("(()=>{const g=stack.game;g.grid.forEach((r,y)=>{r.fill(null);if(y>15)r.fill('jay',0,9)});g.grid[15][0]='tee';g.piece={kind:'bar',turn:1,x:7,y:4};return 0})()"); await tap(...await at('[data-act=drop]')); await wait(450); await shot('stack-bonus');
+  ok('four rows on the page', await run('stack.game.bonus.rows') === 4);
   // A nearly full grid with gaps: the kept piece coming in has no room.
   await run("(()=>{const g=stack.game;g.grid.forEach((r,y)=>r.forEach((_,x)=>{r[x]=y>1&&(x+y)%5?'jay':null}));g.grid[0].fill('jay');g.grid[1].fill('ell');g.mayHold=true;return 0})()"); await tap(...await at('[data-act=hold]')); await wait(900); await shot('stack-over');
   ok('ending shows the score', /points/.test(await run("document.querySelector('#result').textContent")), await run("document.querySelector('#title').textContent+' / '+document.querySelector('#result').textContent"));

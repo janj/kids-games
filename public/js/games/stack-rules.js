@@ -15,15 +15,21 @@ const CELLS = Object.fromEntries(KINDS.map((kind) => {
 }));
 export const cells = ({ kind, turn, x, y }) => CELLS[kind][turn].map(([cx, cy]) => [x + cx, y + cy]);
 
-const POINTS = [0, 100, 300, 500, 800];
+// All of these are multiplied by the level.
+const POINTS = [0, 100, 300, 500, 800]; // for 0 to 4 rows
+const TWIST = [400, 800, 1200, 1600]; // instead, when a tee was turned into a tight spot
+const EMPTY = [0, 800, 1200, 1800, 2000]; // on top, when nothing is left on the board
+const COMBO = 50; // on top, for each piece in a row that clears something, after the first
+const AGAIN = 1.5; // times the points when one big clear (four rows, or a twist) follows another
 const NUDGES = [[0, 0], [-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1], [-2, 0], [2, 0]];
 const REST = 0.5; // seconds a landed piece can still be moved
 const FLASH = 0.24;
 
 export function newGame(speedsUp, random = Math.random) {
   const grid = Array.from({ length: ROWS + HIDDEN }, () => Array(COLS).fill(null));
-  const g = { grid, speedsUp, piece: null, next: [], held: null, mayHold: true, lines: 0, score: 0, level: 1, clearing: null, over: false, count: 0 };
+  const g = { grid, speedsUp, piece: null, next: [], held: null, mayHold: true, lines: 0, score: 0, level: 1, clearing: null, over: false, count: 0, bonus: null };
   let fall = 0, rest = 0, saves = 0;
+  let justTurned = false, combo = 0, wasBig = false;
 
   const fits = (p) => cells(p).every(([x, y]) => x >= 0 && x < COLS && y >= 0 && y < ROWS + HIDDEN && !grid[y][x]);
   function refill() {
@@ -38,6 +44,7 @@ export function newGame(speedsUp, random = Math.random) {
     g.piece = { kind, turn: 0, x: Math.floor((COLS - SHAPES[kind].length) / 2), y: kind === 'bar' ? 0 : HIDDEN - 2 };
     g.count++;
     fall = rest = saves = 0;
+    justTurned = false;
     if (!fits(g.piece)) { g.over = true; g.piece = null; }
   }
   // Moving a landed piece gives it a little more time, but not forever.
@@ -47,20 +54,47 @@ export function newGame(speedsUp, random = Math.random) {
     const p = { ...g.piece, ...change };
     if (!fits(p)) return false;
     g.piece = p;
+    justTurned = 'turn' in change;
     return true;
   };
+  // A tee whose last move was a turn, with both corners by its point filled and at least one behind.
+  function twisted() {
+    const { kind, turn, x, y } = g.piece;
+    if (kind !== 'tee' || !justTurned) return false;
+    const filled = ([cx, cy]) => x + cx < 0 || x + cx >= COLS || y + cy >= ROWS + HIDDEN || !!grid[y + cy]?.[x + cx];
+    const corners = [[0, 0], [2, 0], [2, 2], [0, 2]].map(filled); // clockwise, so a turn moves the point along by one
+    const at = (i) => corners[(turn + i) % 4];
+    return at(0) && at(1) && (at(2) || at(3));
+  }
+  // Adds the points, and keeps what they were for in g.bonus so the page can say it.
+  function award(rows, twist) {
+    const big = twist || rows === 4;
+    const again = rows > 0 && big && wasBig;
+    const empty = rows > 0 && grid.every((row) => row.every(Boolean) || !row.some(Boolean));
+    combo = rows ? combo + 1 : 0;
+    if (rows) wasBig = big;
+    if (!rows && !twist) return;
+    let points = (twist ? TWIST : POINTS)[rows] * (again ? AGAIN : 1);
+    if (rows) points += COMBO * (combo - 1);
+    if (empty) points += EMPTY[rows];
+    points *= g.level;
+    g.score += points;
+    g.lines += rows;
+    const was = g.level;
+    if (speedsUp) g.level = 1 + Math.floor(g.lines / 10);
+    g.bonus = { rows, twist, again, combo, empty, points, level: g.level > was ? g.level : null };
+  }
   function lock() {
+    const twist = twisted();
     let above = true;
     for (const [x, y] of cells(g.piece)) { grid[y][x] = g.piece.kind; if (y >= HIDDEN) above = false; }
     g.piece = null;
     g.mayHold = true;
     if (above) { g.over = true; return 'over'; }
     const rows = grid.flatMap((row, y) => (row.every(Boolean) ? [y] : []));
-    if (!rows.length) { enter(); return g.over ? 'over' : 'lock'; }
+    award(rows.length, twist);
+    if (!rows.length) { enter(); return g.over ? 'over' : twist ? 'twist' : 'lock'; }
     g.clearing = { rows, t: 0 };
-    g.score += POINTS[rows.length] * g.level;
-    g.lines += rows.length;
-    if (speedsUp) g.level = 1 + Math.floor(g.lines / 10);
     return rows.length === 4 ? 'four' : 'clear';
   }
 
@@ -78,6 +112,7 @@ export function newGame(speedsUp, random = Math.random) {
     if (!g.piece) return null;
     const to = g.landing();
     g.score += (to.y - g.piece.y) * 2;
+    if (to.y !== g.piece.y) justTurned = false;
     g.piece = to;
     return lock();
   };
@@ -90,7 +125,7 @@ export function newGame(speedsUp, random = Math.random) {
     return true;
   };
   g.rowTime = () => (speedsUp ? Math.max(0.05, 0.8 * 0.83 ** (g.level - 1)) : 0.8);
-  // Says what happened: 'lock', 'clear', 'four', 'over' or nothing.
+  // Says what happened: 'lock', 'twist', 'clear', 'four', 'over' or nothing.
   g.step = (dt) => {
     if (g.over) return null;
     if (g.clearing) {

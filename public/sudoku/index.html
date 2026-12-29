@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sudoku</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Fill every row, column and box with 1 to 9. Four levels, notes for working things out, and mistakes shown only if you ask.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids’ Games">
+<meta property="og:url" content="https://kids-games.pagespots.app/sudoku/">
+<meta property="og:title" content="Sudoku: four levels of number puzzle">
+<meta property="og:description" content="Fill every row, column and box with 1 to 9. Four levels, notes for working things out, and mistakes shown only if you ask.">
+<meta property="og:image" content="https://kids-games.pagespots.app/share/sudoku.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Part of a Sudoku board with one square picked out in gold">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Games">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/games.css">
+<script type="module" src="/js/sudoku.js"></script>
+</head>
+<body class="sudoku">
+<header class="bar">
+  <a class="round" href="/" aria-label="Back to games" data-art="home"></a>
+  <div class="levels" role="group" aria-label="How hard">
+    <button type="button" data-level="easy">Easy</button>
+    <button type="button" data-level="medium">Medium</button>
+    <button type="button" data-level="hard">Hard</button>
+    <button type="button" data-level="expert">Expert</button>
+  </div>
+  <button class="round" id="sound" type="button" aria-label="Sound"></button>
+</header>
+<main class="puzzle">
+  <div class="fit"><div class="grid" id="board" role="group" aria-label="Sudoku board"></div></div>
+  <div class="pad">
+    <div class="digits" id="digits" role="group" aria-label="Digits"></div>
+    <div class="tools">
+      <button type="button" id="notes" aria-pressed="false"><span data-art="pencil"></span>Notes</button>
+      <button type="button" id="erase"><span data-art="eraser"></span>Erase</button>
+      <button type="button" id="undo"><span data-art="undo"></span>Undo</button>
+    </div>
+    <div class="more">
+      <button type="button" id="mistakes" role="switch" aria-checked="false">Show mistakes<i></i></button>
+      <button type="button" id="new">New puzzle</button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+</main>
+<div class="overlay" id="panel" hidden>
+  <div class="panel" role="dialog" aria-labelledby="title">
+    <h1 id="title">Solved!</h1>
+    <p id="result"></p>
+    <div class="choices">
+      <button class="btn plain" id="stay" type="button">Look at the board</button>
+      <button class="btn" id="again" type="button">New puzzle</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

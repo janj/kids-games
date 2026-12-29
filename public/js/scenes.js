@@ -17,7 +17,18 @@ const card = (x, y, name) => `<g transform="translate(${x} ${y})"><rect width="6
 
 const brick = (x, y, kind) => `<rect x="${x + 1}" y="${y + 1}" width="24" height="24" rx="4" fill="$piece-${kind}"/><path d="M${x + 1} ${y + 20}h24v1a4 4 0 0 1-4 4h-16a4 4 0 0 1-4-4z" fill="$ink" opacity=".25"/>`;
 
+// A corner of a Sudoku board. The third number in each entry is 1 for a square the player filled in.
+const DIGITS = [[0, 0, 5], [2, 0, 8, 1], [3, 0, 2], [6, 0, 9], [7, 0, 4, 1], [1, 1, 3], [4, 1, 7, 1], [5, 1, 1], [8, 1, 6], [0, 2, 9, 1], [2, 2, 1], [3, 2, 6], [6, 2, 3, 1], [7, 2, 5], [1, 3, 7], [4, 3, 9], [5, 3, 5, 1], [8, 3, 2], [2, 4, 6], [6, 4, 7]];
+const sudokuCell = (c, r) => {
+  const [, , d, mine] = DIGITS.find((n) => n[0] === c && n[1] === r) ?? [];
+  const picked = c === 4 && r === 1;
+  return `<rect x="${c * 50 + 1}" y="${r * 50 + 1}" width="48" height="48" fill="${picked ? '$accent' : c === 4 || r === 1 ? '$sudoku-near' : '$paper-bright'}"/>`
+    + (d ? `<text x="${c * 50 + 25}" y="${r * 50 + 37}" font-size="34" text-anchor="middle" fill="${mine ? '$blue' : '$ink'}">${d}</text>` : '')
+    + (c === 5 && r === 2 ? [[4, 0, 1], [8, 1, 2]].map(([n, x, y]) => `<text x="${c * 50 + 11 + x * 14}" y="${r * 50 + 15 + y * 14}" font-size="13" text-anchor="middle" fill="$ink">${n}</text>`).join('') : '');
+};
+
 const SCENES = {
+  sudoku: all('$ink') + `<g transform="translate(-24 -20)">${[...Array(10).keys()].flatMap((c) => [...Array(6).keys()].map((r) => sudokuCell(c, r))).join('')}${line('M150-50v400M300-50v400M450-50v400M-50 150h600', '$ink', 6)}</g>`,
   stack: all('$ink') + sky('stackdusk', [0, '$ridge-3'], [1, '$ridge-2'])
     + [...Array(16).keys()].flatMap((c) => [0, 1, 2].map((r) => brick(-8 + c * 26, 220 - (r + 1) * 26, ['jay', 'ell', 'bar', 'zed', 'block', 'tee', 'ess'][(((c + r) >> 1) * 3 + r * 2) % 7])).filter((_, r) => r < 2 || (c * 5) % 7 > 2)).join('')
     + [[0, 0], [1, 0], [2, 0], [1, 1]].map(([x, y]) => brick(174 + x * 26, 52 + y * 26, 'tee')).join('')

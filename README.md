@@ -1,6 +1,6 @@
 # Kids' games
 
-Five web games for an iPad: **Island**, **Stack**, **Draw**, **Match** and **Catch**. Plain HTML, CSS and JavaScript,
+Six web games for an iPad: **Island**, **Stack**, **Draw**, **Match**, **Catch** and **Sudoku**. Plain HTML, CSS and JavaScript,
 no build step, nothing loaded from other sites. Made to be hosted on PageSpots.
 
 - `public/` is the site. `js/art.js` holds every picture, `js/common.js` the sounds, saving and shared buttons.
@@ -12,6 +12,8 @@ no build step, nothing loaded from other sites. Made to be hosted on PageSpots.
 - `share/` holds the pictures link previews show, made by `node scripts/share.mjs`. Titles and descriptions are in each page's head.
 - `js/scenes.js` draws the big pictures on the home page.
 - Stack, the falling-block game, keeps its rules in `stack-rules.js` and its drawing and touches in `stack.js`.
+- Sudoku makes and grades its puzzles in `sudoku-rules.js` (`LEVELS` sets how hard each level is); `sudoku.js` is the page.
+  Each level keeps its own unfinished puzzle. It isn't on the leaderboard.
 - Island is split up: `island-data.js` (creatures, furniture, neighbors and what they say: the file to edit for
   new ideas), `island-art.js` (pictures), `island-world.js` (map), `island-save.js` (saves and backup codes),
   `island.js` (the game). On localhost, `/island/?month=7&hour=20` tries another season or time.

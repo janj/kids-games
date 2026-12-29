@@ -22,7 +22,7 @@ try {
   // Make every fetch fail inside the service worker too, by stopping the server.
   process.kill(Number(process.argv[2])); await wait(500);
   console.log('server down:', await fetch(base).then(() => 'NO', () => 'yes'));
-  for (const [path, probe] of [['/', '.tile svg'], ['/draw/', '.paint'], ['/match/', '.card'], ['/catch/', '#parade svg'], ['/island/', '.slot-main'], ['/stack/', '#modes button']]) {
+  for (const [path, probe] of [['/', '.tile svg'], ['/draw/', '.paint'], ['/match/', '.card'], ['/catch/', '#parade svg'], ['/island/', '.slot-main'], ['/stack/', '#modes button'], ['/sudoku/', '.cell']]) {
     await send('Page.navigate', { url: base + path }); await wait(1000);
     console.log(path, 'offline elements:', await run(`document.querySelectorAll('${probe}').length`), await run('document.title'));
   }

@@ -48,7 +48,7 @@
 .talk > div { flex: 1; min-width: 0; }
 .face-pic { width: 120px; height: 180px; flex: none; }
 .talk p { font-size: 23px; }
-.island .hearts { gap: 2px; font-size: 22px; }
+.island .hearts { display: flex; gap: 2px; font-size: 22px; }
 .island .hearts i { width: auto; font-style: normal; color: var(--paper-dim); }
 .island .hearts .full { color: var(--red); }
 .maker { text-align: center; }

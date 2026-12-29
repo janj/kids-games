@@ -1,0 +1,20 @@
+.match { background: var(--match-bg); }
+.table {
+  position: absolute; inset: calc(var(--top) + 76px) var(--right) var(--bottom) var(--left);
+  display: grid; grid-template-columns: repeat(var(--cols, 4), var(--card, 100px)); gap: 14px;
+  place-content: center;
+}
+.card { width: var(--card); height: var(--card); background: none; perspective: 700px; border-radius: var(--r-l); }
+.card > span { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .32s; }
+.card.up > span { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; border-radius: var(--r-l); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.back { background: var(--card-back); box-shadow: inset 0 0 0 3px var(--ridge-1); }
+.back::after { content: ""; position: absolute; inset: 32% 22%; background: var(--accent); clip-path: polygon(0 100%, 36% 6%, 54% 58%, 68% 34%, 100% 100%); }
+.front { background: var(--paper-bright); padding: 13%; transform: rotateY(180deg); }
+.card.found .front { background: var(--paper-dim); }
+.card.found { animation: found .4s; }
+@keyframes found { 50% { transform: scale(1.12); } }
+
+@media (max-width: 480px), (max-height: 480px) {
+  .table { gap: 8px; }
+}

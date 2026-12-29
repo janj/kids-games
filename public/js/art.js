@@ -49,6 +49,53 @@ export const ART = {
   rocket: '<path d="M40 78h20l-10 20z" fill="$orange"/><path d="M32 50L14 70v14l20-10zM68 50l18 20v14L66 74z" fill="$crimson"/>'
     + '<path d="M50 4c16 12 22 30 20 50l-6 26H36l-6-26C28 34 34 16 50 4z" fill="#f4f1fa"/><path d="M50 4c8 6 13 13 16 22H34C37 17 42 10 50 4z" fill="$crimson"/>'
     + '<circle cx="50" cy="46" r="11" fill="$blue"/><circle cx="46" cy="42" r="4" fill="#a9d4f5"/>',
+  // Petaluma and the rest of Sonoma County, for Match.
+  hen: line('M42 80v13M56 80v13M34 94h11M49 94h11', '$orange', 4)
+    + '<path d="M8 28c12-4 22 6 28 14 8 6 16 2 20-8 2-12 8-18 17-18 12 0 18 10 16 22-1 8-2 14-2 20 0 18-16 28-36 28C28 86 10 70 8 28z" fill="#a9572e"/>'
+    + '<path d="M26 54c12-6 28-4 36 4-4 14-22 20-32 10-4-4-5-9-4-14z" fill="#7f3d20"/>' + line('M34 60c6 2 12 2 18 0M36 67c5 1 9 1 13-1', '#c97a4a', 3)
+    + '<path d="M64 18c-3-8 4-12 7-6 2-7 10-6 9 1 6-2 8 5 3 9z" fill="$red"/><path d="M88 30l11 6-11 5z" fill="$gold"/><path d="M84 41c6 2 6 13 0 14-6-1-6-11 0-14z" fill="$red"/><circle cx="78" cy="30" r="3.6" fill="$ink"/>',
+  rooster: line('M44 78v15M58 78v15M36 94h11M51 94h11', '$orange', 4)
+    + line('M32 62C10 60 4 40 10 24', '$go', 9) + line('M34 58C20 52 16 32 24 14', '$blue', 9) + line('M38 56C30 46 30 30 38 20', '#2c5a45', 8)
+    + '<path d="M28 58c10 0 20-4 26-18l32 6c2 24-12 38-34 38-14 0-24-10-24-26z" fill="$ink"/>'
+    + '<path d="M54 24c2-10 10-14 17-14 10 0 16 8 15 20-1 8 2 16 4 24-10 8-30 6-42-2 4-8 5-18 6-28z" fill="$gold"/>' + line('M60 40l-3 12M70 42v14M79 40l3 13', '$gold-dark', 3)
+    + '<path d="M58 16c-6-10 2-15 6-8 0-9 10-9 10-1 5-7 13-2 9 5l-3 7z" fill="$red"/><path d="M86 24l12 6-12 5z" fill="$orange"/><path d="M82 35c8 3 8 18 0 19-7-1-7-16 0-19z" fill="$red"/><circle cx="76" cy="24" r="3.6" fill="$ink"/>',
+  chick: line('M42 84v9M58 84v9M34 94h12M54 94h12', '$orange', 4) + line('M50 14c-4-4-4-8 0-10M52 14c2-4 5-6 9-6', '$gold-dark', 4)
+    + '<circle cx="50" cy="60" r="29" fill="#ffd54f"/><circle cx="50" cy="34" r="22" fill="#ffd54f"/><path d="M22 52c-12 4-14 16-8 22 8 0 14-6 14-14zM78 52c12 4 14 16 8 22-8 0-14-6-14-14z" fill="$gold"/>'
+    + '<circle cx="41" cy="31" r="4" fill="$ink"/><circle cx="59" cy="31" r="4" fill="$ink"/><path d="M42 39h16l-8 10z" fill="$orange"/>',
+  eggs: '<ellipse cx="24" cy="46" rx="13" ry="18" fill="#c98d5e"/><ellipse cx="50" cy="44" rx="13" ry="18" fill="#a5cfc6"/><ellipse cx="76" cy="46" rx="13" ry="18" fill="#ecd2ad"/>'
+    + line('M18 38c1-3 2-5 5-6M44 36c1-3 2-5 5-6M70 38c1-3 2-5 5-6', '#ffffff', 3)
+    + '<path d="M4 50l8 6 12-6 13 6 13-6 13 6 13-6 12 6 8-6-6 34c-1 3-3 4-6 4H16c-3 0-5-1-6-4z" fill="#7d8b99"/>' + line('M37 58v28M63 58v28', '#5f6c79', 4),
+  persimmon: '<path d="M50 30c26-6 44 8 44 30 0 20-20 32-44 32S6 80 6 60c0-22 18-36 44-30z" fill="$orange"/><path d="M90 46c8 26-10 46-40 46-20 0-36-8-42-22 34 14 72 4 82-24z" fill="#d96f22"/>' + line('M18 58c1-7 5-12 11-14', '#ffc48a', 5)
+    + '<path d="M50 36L24 44l6-16-14-8 22-2 12-10 12 10 22 2-14 8 6 16z" fill="$leaf"/><path d="M50 32l-10-4 4-8h12l4 8z" fill="#2c5a45"/>' + line('M50 22V8', '$wood-dark', 6),
+  gravenstein: '<path d="M50 32C36 20 10 26 10 54c0 24 18 40 30 40 5 0 7-2 10-2s5 2 10 2c12 0 30-16 30-40 0-28-26-34-40-22z" fill="#d3cf58"/><path d="M50 32c14-12 40-6 40 22 0 24-18 40-30 40-3 0-5-1-7-1 13-18 13-42-3-61z" fill="$red"/>'
+    + line('M42 38c-3 10-3 20 0 32M32 34c-5 9-6 20-4 30M21 42c-3 6-3 12-2 18M48 46c2 12 1 24-2 36M35 74l3 10', '$red', 3.5) + line('M66 38c5 10 6 22 3 34M78 42c3 8 3 16 1 24', '#ee8a5c', 3.5)
+    + line('M50 34c0-10-2-16-6-22', '$wood-dark', 5) + '<path d="M50 24c6-12 20-16 32-10-6 12-20 16-32 10z" fill="$leaf"/>',
+  cow: '<path d="M22 32C4 20 2 34 8 42c4 5 12 4 18 0zM78 32c18-12 20 2 14 10-4 5-12 4-18 0z" fill="$ink"/>' + line('M32 20c-6-2-8-8-6-14M68 20c6-2 8-8 6-14', '#c9b48c', 7)
+    + '<path d="M50 14c20 0 28 12 28 28 0 12-4 22-6 32H28c-2-10-6-20-6-32 0-16 8-28 28-28z" fill="#ffffff" stroke="$paper-dim" stroke-width="3"/><path d="M46 15c-18 1-24 13-24 27 0 7 2 13 3 19 14 0 20-14 18-26-1-8 5-12 3-20z" fill="$ink"/>'
+    + '<ellipse cx="50" cy="76" rx="28" ry="18" fill="#efa9a9"/><ellipse cx="40" cy="74" rx="4" ry="5" fill="#a85c64"/><ellipse cx="60" cy="74" rx="4" ry="5" fill="#a85c64"/>' + line('M42 86c5 3 11 3 16 0', '#a85c64', 3)
+    + '<circle cx="36" cy="44" r="6" fill="#ffffff"/><circle cx="37" cy="45" r="3.5" fill="$ink"/><circle cx="63" cy="45" r="4" fill="$ink"/>',
+  milk: '<path d="M36 10h28v18c0 8 12 12 12 26v34c0 5-3 8-8 8H32c-5 0-8-3-8-8V54c0-14 12-18 12-26z" fill="$blue-light"/><path d="M41 34h18c1 8 11 12 11 22v30c0 3-1 4-4 4H34c-3 0-4-1-4-4V56c0-10 10-14 11-22z" fill="#ffffff"/>'
+    + '<rect x="32" y="4" width="36" height="12" rx="5" fill="$red"/><circle cx="50" cy="68" r="12" fill="$blue"/><path d="M50 58c5 6 7 9 7 13a7 7 0 0 1-14 0c0-4 2-7 7-13z" fill="#ffffff"/>',
+  cheese: '<path d="M4 50L70 18c14 4 24 16 26 32z" fill="#ffdc7a"/><path d="M4 50h92v34c0 3-2 4-4 4H8c-3 0-4-2-4-4z" fill="$gold"/><circle cx="26" cy="68" r="9" fill="$gold-dark"/><circle cx="56" cy="62" r="6" fill="$gold-dark"/><circle cx="76" cy="75" r="8" fill="$gold-dark"/><circle cx="48" cy="80" r="4" fill="$gold-dark"/><ellipse cx="66" cy="36" rx="9" ry="5" fill="$gold"/>',
+  butter: '<ellipse cx="50" cy="78" rx="47" ry="13" fill="$blue"/><ellipse cx="50" cy="74" rx="47" ry="12" fill="$blue-light"/><path d="M16 46l16-14h54L72 46z" fill="#fff3b0"/><path d="M16 46h56v30H16z" fill="#fbe07a"/><path d="M72 46l14-14v28L72 76z" fill="#e5bd48"/>'
+    + '<path d="M4 50h9v26H4z" fill="#fbe07a"/><path d="M4 50l14-13h5L13 50z" fill="#fff3b0"/>' + line('M30 46v9M44 46v9M58 46v9', '#e5bd48', 3),
+  redwood: '<path d="M43 30h14l6 58 9 8H28l9-8z" fill="#a4512f"/>' + line('M46 56l-3 36M52 50v44M57 62l3 30', '#70331f', 3)
+    + '<path d="M50 2l9 16-4-1 11 15-7-1 13 16-10-1 12 15c-14 5-19-3-24-3s-10 8-24 3l12-15-10 1 13-16-7 1 11-15-4 1z" fill="#2c5a45"/><path d="M50 2l9 16-4-1 11 15-7-1 13 16-10-1 12 15c-14 5-19-3-24-3z" fill="$leaf"/>',
+  crab: line('M22 62L6 58M22 70L6 74M28 78L14 90M78 62l16-4M78 70l16 4M72 78l14 12', '#a83a22', 6) + line('M26 54C14 48 12 40 16 32M74 54c12-6 14-14 10-22', '#a83a22', 7)
+    + '<path d="M18 36C4 32 4 14 16 8l2 12 10-8c6 12 2 24-10 24zM82 36c14-4 14-22 2-28l-2 12-10-8c-6 12-2 24 10 24z" fill="$red"/>' + line('M42 48V36M58 48V36', '#a83a22', 4)
+    + '<path d="M50 44c24 0 34 12 34 22 0 12-16 20-34 20s-34-8-34-20c0-10 10-22 34-22z" fill="$red"/><circle cx="42" cy="34" r="5" fill="$ink"/><circle cx="58" cy="34" r="5" fill="$ink"/>' + line('M42 70c5 4 11 4 16 0', '#7d2817', 4) + line('M28 60c3-4 6-6 10-7', '#f08a6a', 4),
+  egret: '<path d="M0 84h100v12H0z" fill="$river"/>' + line('M44 66v24M56 66v24', '$ink', 4)
+    + line('M58 56C82 48 44 34 58 18', '#a9bcc6', 13) + '<path d="M10 72C16 48 38 40 62 46c8 4 8 14 0 20-12 8-32 0-52 6z" fill="#ffffff" stroke="#a9bcc6" stroke-width="3" stroke-linejoin="round"/>'
+    + line('M58 56C82 48 44 34 58 18', '#ffffff', 8) + '<path d="M62 12l32 8-32 5z" fill="$gold"/><circle cx="60" cy="17" r="8" fill="#ffffff"/><circle cx="62" cy="16" r="2.6" fill="$ink"/>' + line('M22 66c10-8 20-11 32-11', '#a9bcc6', 3),
+  poppy: line('M52 56c2 16 0 28-4 40', '$leaf', 6) + line('M48 92C36 92 26 88 20 78M50 90c12 0 22-6 28-14M30 88l-12 2M70 84l12 2', '$leaf', 4)
+    + '<path d="M50 40C30 44 8 34 12 18 18 4 44 4 50 40zM50 40c20 4 42-6 38-22C82 4 56 4 50 40z" fill="#e0742a"/><path d="M50 38C30 32 12 42 18 58c8 14 30 10 32-20zM50 38c20-6 38 4 32 20-8 14-30 10-32-20z" fill="$orange"/>'
+    + '<circle cx="50" cy="38" r="12" fill="$gold"/>' + line('M50 38v-8M50 38l7-4M50 38l7 5M50 38v9M50 38l-7 5M50 38l-7-4', '$gold-dark', 3),
+  sheep: line('M36 74v18M64 74v18', '$ink', 8) + [[28, 42], [44, 30], [62, 30], [76, 44], [74, 62], [56, 70], [36, 68], [24, 57]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="#cfc3aa"/>`).join('')
+    + [[28, 42], [44, 30], [62, 30], [76, 44], [74, 62], [56, 70], [36, 68], [24, 57], [50, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14" fill="$linen"/>`).join('')
+    + '<path d="M30 42c-10-4-16 0-16 6 6 4 12 3 16 0zM70 42c10-4 16 0 16 6-6 4-12 3-16 0z" fill="$ink"/><path d="M50 32c14 0 20 8 20 18 0 14-10 24-20 24S30 64 30 50c0-10 6-18 20-18z" fill="$ink"/><circle cx="42" cy="49" r="4.5" fill="#ffffff"/><circle cx="58" cy="49" r="4.5" fill="#ffffff"/><circle cx="42" cy="50" r="2" fill="$ink"/><circle cx="58" cy="50" r="2" fill="$ink"/><circle cx="50" cy="32" r="9" fill="$linen"/>',
+  tractor: line('M72 40V18', '$ink', 5) + '<path d="M22 12h36v6H22z" fill="$go"/>' + line('M28 16v28M52 16v28', '$go', 5) + '<path d="M22 42h64c6 0 8 4 8 8v22H22z" fill="$go"/><path d="M62 50h26v5H62zM62 59h26v5H62z" fill="#0f4a3e"/>'
+    + '<circle cx="30" cy="68" r="26" fill="$ink"/><circle cx="30" cy="68" r="14" fill="$gold"/><circle cx="30" cy="68" r="5" fill="$ink"/><circle cx="79" cy="78" r="16" fill="$ink"/><circle cx="79" cy="78" r="8" fill="$gold"/><circle cx="79" cy="78" r="3" fill="$ink"/>',
+  // For the other games, and the buttons.
   boot: '<path d="M30 10h34v42c4 8 26 8 26 26v8H30z" fill="#7b5a3c"/><path d="M26 82h66v10H26z" fill="#3c2c22"/><path d="M26 8h42v13H26z" fill="#a47c55"/>'
     + line('M52 36h12M52 48h12', '#f3dfbd', 4),
   basket: line('M16 42C20 0 80 0 84 42', '$wood', 7) + '<path d="M10 46h80l-9 42c-1 5-4 7-9 7H28c-5 0-8-2-9-7z" fill="$wood-mid"/>'
@@ -79,8 +126,11 @@ export const ART = {
   muted: '<path d="M10 36h18l24-20v68L28 64H10z" fill="$ink"/>' + line('M66 38l24 24M90 38L66 62', '$ink', 7),
 };
 
-// The pictures Match deals and Draw offers as stamps. Saved drawings refer to them by name, so don't rename one.
+// The pictures Draw offers as stamps. Saved drawings refer to them by name, so don't rename one.
 export const FRIENDS = ['planet', 'rocket', 'bolt', 'star', 'crystal', 'controller', 'skateboard', 'boat', 'cat', 'fish', 'ladybug', 'snail', 'mushroom', 'flower', 'apple', 'strawberry'];
+
+// The pictures Match deals: things from around Petaluma and Sonoma County.
+export const LOCALS = ['hen', 'rooster', 'chick', 'eggs', 'persimmon', 'gravenstein', 'cow', 'milk', 'cheese', 'butter', 'redwood', 'crab', 'egret', 'poppy', 'sheep', 'tractor'];
 
 export const svg = (name) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="320" height="320" aria-hidden="true">${paint(ART[name])}</svg>`;

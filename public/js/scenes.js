@@ -55,7 +55,7 @@ const SCENES = {
     + line('M-20 202C70 202 82 112 122 112s40 70 84 70 48-40 78-66', '$pink', 13)
     + line('M-20 150C30 150 48 30 106 30s50 88 88 88 46-34 74-46', '$gold', 13)
     + put(ART.pencil, 262, 4, 1.02),
-  match: all('$match-bg') + `<g transform="rotate(-7 200 110)">${[0, 1, 2, 3, 4, 5].flatMap((c) => [0, 1, 2, 3].map((r) => card(-24 + c * 76, -36 + r * 76, { '2,1': 'planet', '4,2': 'planet', '3,1': 'bolt' }[`${c},${r}`]))).join('')}</g>`,
+  match: all('$match-bg') + `<g transform="rotate(-7 200 110)">${[0, 1, 2, 3, 4, 5].flatMap((c) => [0, 1, 2, 3].map((r) => card(-24 + c * 76, -36 + r * 76, { '2,1': 'hen', '4,2': 'hen', '3,1': 'persimmon' }[`${c},${r}`]))).join('')}</g>`,
   catch: all('$ridge-3') + sky('evening', [0, '$catch-sky'], [0.85, '$catch-glow']) + '<circle cx="296" cy="128" r="30" fill="$catch-sun"/>'
     + shape('M-400 160L0 150c60-34 120-30 190-6s140 16 210-14l400 0v200H-400z', '$ridge-1') + shape('M-400 190L0 176c70 8 120-20 200-8s130 24 200 6l400 0v200H-400z', '$ridge-3')
     + line('M112 6v26M102 14v12M186-10v40M176 4v18M268 4v22', '$linen', 2.5)

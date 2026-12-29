@@ -1,4 +1,4 @@
-import { FRIENDS, svg } from '../art.js';
+import { LOCALS, svg } from '../art.js';
 import { load, save, sounds } from '../common.js';
 import { finished, standing, standingText, started } from '../scores.js';
 
@@ -52,7 +52,7 @@ function deal() {
   found = turns = 0;
   done.hidden = true;
   levels.forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.pairs) === pairs));
-  const names = shuffle([...FRIENDS]).slice(0, pairs);
+  const names = shuffle([...LOCALS]).slice(0, pairs);
   table.replaceChildren(...shuffle([...names, ...names]).map((name, i) => {
     const card = document.createElement('button');
     card.type = 'button';

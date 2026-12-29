@@ -17,7 +17,7 @@ Each finger has its own line (`active`), so two people can draw at once. The era
 ## Settings
 
 Colors are `COLORS`. Line widths are the `data-size` buttons in the page (6, 16 and 38). Stamp sizes go by those widths, so a new width needs a stamp size
-in the `pointerdown` code too. Stamps are `FRIENDS` in `public/js/art.js`, which Match also uses.
+in the `pointerdown` code too. Stamps are `FRIENDS` in `public/js/art.js`.
 
 ## Traps
 

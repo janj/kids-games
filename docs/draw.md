@@ -29,3 +29,7 @@ in the `pointerdown` code too. Stamps are `FRIENDS` in `public/js/art.js`.
 ## Not checked yet
 
 - How drawing feels on a real iPad, with one finger or several.
+
+## How it works, for players
+
+The ? button opens `public/js/how/draw.js`. Its lines are drawn by its own copy of the curve in `strokeStep`. The words mention the eraser being twice as wide and the rainbow's 5 degrees.

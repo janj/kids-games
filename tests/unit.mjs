@@ -25,4 +25,10 @@ ok('and starts the day over in town',old.day===''&&!old.ground.length&&old.x===-
 ok('every old find has a new one',Object.entries(RENAMED).every(([a,b])=>!ITEMS[a]&&ITEMS[b])&&Object.keys(ITEMS).length===42);
 ok('every find has a picture',Object.keys(ITEMS).every(id=>typeof picture(id)[2]==='string'));
 const odd=clean({drinks:['taro-boba','taro-boba','constructor-boba','milk-toString',7],trips:['cotati','oakland'],best:900});
+const more=clean({birds:{quail:2,toString:1,emu:3},pranks:{teeth:1,constructor:2},laughs:['moss-teeth','moss-teeth','moss-emu','toString-teeth','moss'],seed:1e9,scoopBest:-4});
+ok('birds, jokes and seed are checked',JSON.stringify([more.birds,more.pranks,more.laughs,more.seed,more.scoopBest])==='[{"quail":2},{"teeth":1},["moss-teeth"],99,0]');
+const {BIRDS,CANDIES,LAUGHS,NEIGHBORS,PRANKS,SNACKS,FURNITURE}=await import('../public/js/games/island-data.js');
+ok('everything in the new shops has a picture',[BIRDS,CANDIES,PRANKS,SNACKS,FURNITURE].flatMap(Object.keys).every(id=>typeof picture(id)[2]==='string'));
+ok('every place has its own picture',makeWorld().buildings.every(b=>b.who||b.kind==='home'||typeof picture(b.kind)[2]==='string'));
+ok('every neighbor has a reaction to every joke',Object.keys(NEIGHBORS).every(n=>Object.keys(PRANKS).every(p=>LAUGHS[n]?.[p])));
 ok('drinks and trips are checked too',odd.drinks.join()==='taro-boba'&&odd.trips.join()==='cotati'&&odd.best===100,JSON.stringify(odd.drinks));

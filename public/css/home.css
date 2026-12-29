@@ -23,3 +23,15 @@
   .home .chip { padding: 6px 10px; }
   .home .chip span:not(.badge) { display: none; }
 }
+/* The way into "How games are made" */
+.home .chip[data-how] { padding-left: 14px; }
+.home .chip[data-how] span { width: 32px; height: 32px; }
+@media (max-width: 760px), (max-height: 480px) {
+  .home .chip[data-how] { justify-content: center; gap: 0; width: 60px; padding: 6px; font-size: 0; }
+  .home .chip[data-how] span:not(.badge) { display: block; }
+}
+@media (max-width: 480px) {
+  .corner-right, .corner-right [data-who] { gap: 6px; }
+  .corner-right .chip, .corner-right .round, .home .chip[data-how] { width: 50px; min-height: 50px; height: 50px; padding: 6px; justify-content: center; }
+  .corner-right .round { padding: 11px; }
+}

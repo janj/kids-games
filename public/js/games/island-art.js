@@ -102,6 +102,36 @@ const phoenix = box(6, -28, 40, 96, '#cdd0df', 1) + flame(8.5, -26, 0.35) + box(
   + shape('M62 108h116v9H62z', '$slate') + line('M64 117h112', '#8b3040', 3) + row(12, 68, 9.500, (x) => dot(x, 112.5, 1.8, '$lamplight'))
   + box(80, 120, 80, 40, '$slate') + row(4, 84, 18.500, (x) => box(x, 123, 16, 37, '$lamplight', 1) + line(`M${x + 12} 138v7`, '$slate', 2))
   + [[22, '$crimson'], [40, '$blue'], [188, '$gold'], [206, '$purple']].map(([x, c]) => box(x, 116, 15, 22, '$linen') + box(x + 2, 118, 11, 13, c) + line(`M${x + 3} 134h9`, INK, 1.2)).join('');
+// A striped awning: x, y, how many stripes, how wide each is, and its two colors.
+const awning = (x, y, n, w, a, b) => row(n, x, w, (at, i) => shape(`M${at} ${y}h${w}v16a${w / 2} 7 0 0 1 ${-w} 0z`, i % 2 ? b : a));
+const pane = (x, y, w, h) => box(x - 3, y - 3, w + 6, h + 6, '$linen', 1) + box(x, y, w, h, '$lamplight');
+const doorway = (x, y, w, h, color) => box(x, y, w, h, color, 1) + box(x + 4, y + 5, w - 8, h * 0.5, '$lamplight', 1) + dot(x + w - 5, y + h * 0.7, 2, '$gold');
+const cone = (x, y, k, ...scoops) => `<g transform="translate(${x} ${y}) scale(${k})">${shape('M-16 0h32L0 46z', '$wood-light') + line('M-10 4l14 30M10 4L-4 34M-14 6h28', '$wood-mid', 2) + scoops.map((c, i) => dot(0, -8 - i * 19, 17, c)).join('')}</g>`;
+// Lala's: pink over white tile, with a cone on the roof.
+const scoops = cone(32, 8, 0.6, '$pink', '$linen') + box(6, 42, 198, 108, '$linen', 2) + box(2, 36, 206, 10, '$pink', 2) + box(62, 14, 142, 34, '$crimson', 5) + words('LALA’S', 133, 32, 19, '$linen', 'letter-spacing="2"') + words('CREAMERY', 133, 44, 10, '$linen', 'letter-spacing="2"')
+  + pane(16, 78, 66, 48) + pane(128, 78, 66, 48) + awning(6, 54, 11, 18, '$pink', '#ffffff') + doorway(90, 80, 30, 70, '$crimson') + box(6, 132, 80, 18, '$pink') + box(124, 132, 80, 18, '$pink')
+  + ['$pink', '$gold', '$leaf', '$wood'].map((c, i) => dot(26 + i * 15, 118, 7, c)).join('') + box(18, 119, 62, 7, '$steel') + cone(148, 104, 0.4, '$gold') + cone(172, 104, 0.4, '$leaf', '$pink');
+// The cinemas: a glass front under a big lit marquee.
+const cinema = box(6, 40, 258, 126, '$tile', 1) + box(0, 34, 270, 10, '$linen', 1) + box(110, 0, 50, 100, '$blue', 4) + [12, 30, 48].map((y, i) => dot(135, y, [6, 8, 6][i], '$gold')).join('')
+  + box(20, 62, 230, 38, '$linen', 3) + box(26, 68, 218, 26, INK, 2) + words('BOULEVARD CINEMAS', 135, 88, 19, '$lamplight', 'letter-spacing="1.5"') + row(19, 27, 12, (x) => dot(x, 65, 2.4, '$gold') + dot(x, 97, 2.4, '$gold'))
+  + [14, 48, 196, 230].map((x, i) => box(x, 108, 26, 40, INK, 1) + box(x + 2.5, 110.5, 21, 35, ['$purple', '$go', '$red', '$blue-mid'][i]) + (i % 2 ? shape(`M${x + 5} 140l8-18 8 18z`, '$lamplight') : dot(x + 13, 126, 7, '$lamplight'))).join('')
+  + box(82, 106, 106, 60, '$glass') + row(4, 86, 25, (x) => box(x, 110, 22, 56, '$lamplight', 1) + line(`M${x + 18} 136v9`, INK, 2)) + box(6, 156, 74, 10, '$slate') + box(190, 156, 74, 10, '$slate');
+// Cravin's: jars in the window and candy canes at the door.
+const candyshop = box(6, 30, 198, 120, '#f6dda3', 2) + shape('M6 32c0-16 40-4 50-16s88-12 98 0 50 0 50 16z', '$purple') + words('CRAVIN’S CANDY', 105, 29, 17, '$linen', 'letter-spacing="1"') + awning(6, 40, 11, 18, '$red', '#ffffff')
+  + pane(16, 70, 64, 58) + pane(130, 70, 64, 58) + doorway(90, 74, 30, 76, '$purple') + box(6, 134, 198, 4, '$gold')
+  + [['$red', 20], ['$leaf', 41], ['$orange', 62], ['$pink', 134], ['$blue-mid', 155], ['$gold', 176]].map(([c, x]) => box(x, 92, 15, 32, '$pane', 4) + box(x + 1.5, 100, 12, 22, c, 3) + box(x + 2, 88, 11, 5, '$wood')).join('') + box(16, 124, 64, 4, '$wood') + box(130, 124, 64, 4, '$wood')
+  + line('M86 148V104c0-12-12-12-12-2M124 148V104c0-12 12-12 12-2', '#ffffff', 6) + line('M86 148V104c0-12-12-12-12-2M124 148V104c0-12 12-12 12-2', '$red', 6).replace('/>', ' stroke-dasharray="5 9"/>');
+// Rivertown Feed: a plank barn front with sacks and hay on the porch.
+const feed = box(8, 58, 194, 102, '$crimson', 1) + shape('M2 62L36 28h138l34 34z', '$slate') + shape('M62 60V26l43-22 43 22v34z', '$crimson') + line('M58 30L105 5l47 25', '$linen', 5) + row(12, 24, 15, (x) => line(`M${x} 64v94`, INK, 1).replace('/>', ' opacity=".2"/>'))
+  + box(64, 34, 82, 30, '$linen', 2) + words('RIVERTOWN', 105, 47, 13, '$go', 'letter-spacing="1"') + words('FEED', 105, 60, 13, '$go', 'letter-spacing="4"') + box(84, 84, 42, 76, '$linen', 1) + box(88, 88, 34, 72, '$wood') + line('M88 88l34 72M122 88l-34 72', '$linen', 4) + pane(24, 82, 42, 30) + pane(144, 82, 42, 30)
+  + [[16, 138], [36, 138], [26, 122]].map(([x, y]) => box(x, y, 24, 22, '$plaster', 6) + dot(x + 12, y + 11, 5, '$go')).join('') + box(138, 136, 54, 24, '$hay', 2) + line('M150 136v24M180 136v24', '$hay-dark', 3) + line('M142 144h46M142 152h46', '$hay-dark', 1.2);
+// Heebee Jeebee: crooked, bright and a bit much.
+const jokes = shape('M6 34L204 24v126H6z', '$gold') + shape('M0 38L210 26v-12L0 24z', '$purple') + `<g transform="rotate(-3 105 40)">${box(24, 36, 162, 28, '$purple', 8) + words('HEEBEE JEEBEE', 105, 57, 20, '$lamplight', 'letter-spacing="1"')}</g>`
+  + pane(16, 80, 62, 46) + pane(132, 80, 62, 46) + doorway(90, 80, 30, 70, '$go') + row(11, 6, 18, (x, i) => shape(`M${x} 66h18l-9 15z`, ['$red', '$blue-mid', '$leaf', '$pink'][i % 4])) + box(6, 134, 198, 16, '$orange')
+  + dot(35, 106, 9, '#ffffff') + dot(58, 106, 9, '#ffffff') + dot(37, 108, 4.5, INK) + dot(56, 104, 4.5, INK) + line('M34 120c8 5 18 5 26 0', INK, 3)
+  + line('M163 80v16', INK, 1.5) + dot(163, 104, 8, INK) + line('M155 100l-10-6M155 106l-11 2M156 110l-8 9M171 100l10-6M171 106l11 2M170 110l8 9', INK, 2);
+// A small bird facing right: back, belly, head, and anything more.
+const bird = (back, belly, head, extra = '') => line('M44 78v14M56 78v14M38 93h10M50 93h10', '$wood-dark', 3.5) + shape('M32 58L4 66l4 10 32-4z', back) + oval(50, 62, 27, 19, back) + shape('M34 72c12 14 36 10 42-14-14 2-30 6-42 14z', belly) + dot(68, 40, 16, head) + shape('M82 36l15 6-15 5z', '$wood-dark') + dot(72, 37, 3, INK) + extra;
 // Two cars, nose at each end.
 const car = (x, flip) => `<g transform="translate(${x} 0)${flip ? ' translate(318 0) scale(-1 1)' : ''}">${shape('M4 70c0-24 10-46 34-54h278v58H8z', '$steel') + shape('M22 28c4-6 9-10 16-12h278v12z', '$train') + shape('M4 70c0-10 2-18 5-26 10 6 18 16 20 30H8z', '$train') + shape('M12 40c4-7 9-12 15-15l12 1v20H26z', '$glass')
   + box(52, 32, 262, 19, '$glass', 3) + row(8, 58, 32, (w) => box(w, 35, 22, 13, '$lamplight', 2)) + [120, 236].map((w) => box(w, 30, 20, 42, '$train', 2) + box(w + 3, 34, 14, 16, '$glass', 1)).join('') + line('M32 62h282', '$train', 4) + dot(12, 62, 3, '$lamplight') + box(12, 74, 302, 5, INK, 2) + [44, 66, 250, 272].map((w) => dot(w, 79, 7, INK) + dot(w, 79, 3, '$steel')).join('')}</g>`;
@@ -153,10 +183,38 @@ poppy: line('M50 54v42', '$leaf', 5) + shape('M50 94C36 84 28 74 22 76c4 12 14 2
   deck: ART.skateboard,
   neon: box(8, 6, 84, 88, INK, 8) + line('M32 34h36l-5 46H37zM28 34h44M54 34l6-20', '#ff8fb8', 4) + dot(44, 72, 3, '#7fe8ff') + dot(52, 74, 3, '#7fe8ff') + dot(58, 70, 3, '#7fe8ff') + line('M16 14v14M84 14v14', '#7fe8ff', 3),
   poster: box(14, 2, 72, 96, '$wood-dark', 2) + box(18, 6, 64, 88, '$dusk-low') + dot(50, 38, 15, '$lamplight') + shape('M18 60c14-14 26-6 34-10s20-10 30 0v18H18z', '$ridge-2') + `<g transform="translate(19 54) scale(.19)">${train}</g>` + box(18, 74, 64, 20, '$linen') + words('PETALUMA', 50, 89, 14, INK),
+  popcorn: [[30, 34], [44, 26], [58, 27], [70, 35], [38, 40], [52, 38], [64, 42]].map(([x, y]) => dot(x, y, 11, '#fff3c4')).join('') + shape('M22 42h56l-8 52H30z', '#ffffff') + shape('M22 42h11l5 52h-8zM44 42h12l-2 52h-8zM67 42h11l-8 52h-8z', '$red'),
+  soda: line('M56 30L64 4', '$red', 6) + shape('M26 30h48l-6 64H32z', '$blue-mid') + box(22, 24, 56, 9, '$linen', 4) + dot(50, 60, 13, '$linen') + shape('M44 54h12v12H44z', '$blue'),
+  pretzel: line('M30 84C70 66 88 40 72 24 58 12 48 30 50 44 52 30 42 12 28 24 12 40 30 66 70 84', '$wood-mid', 13) + [[27, 34], [73, 34], [50, 62], [36, 74], [64, 74]].map(([x, y]) => dot(x, y, 3, '#ffffff')).join(''),
+  hotdog: `<g transform="rotate(-20 50 50)">${box(6, 34, 88, 36, '$wood-light', 18) + box(1, 40, 98, 18, '$tile', 9) + line('M14 49c8-9 14 9 22 0s14 9 22 0 14 9 24 0', '$gold', 5)}</g>`,
+  nachos: shape('M20 52L36 12l18 40zM44 52L62 8l20 44zM30 56l22-32 18 32z', '$gold') + shape('M36 34c10-6 26-6 32 0l-4 14H38z', '$orange') + shape('M8 50h84l-12 40H20z', '$red') + box(20, 62, 60, 10, '$linen'),
+  slush: line('M58 26L68 2', '$gold', 6) + shape('M24 40c0-30 52-30 52 0z', '$pink') + shape('M26 40h48l-7 54H33z', '$pane') + shape('M27 44h46l-3 24H30z', '$pink') + shape('M30 68h40l-3 24H33z', '$blue-light'),
+  gumdrop: shape('M16 84c0-46 14-66 34-66s34 20 34 66c0 6-68 6-68 0z', '$leaf') + [[36, 44], [56, 36], [64, 58], [42, 66], [28, 72], [54, 78], [72, 76]].map(([x, y]) => dot(x, y, 2.5, '#ffffff')).join(''),
+  licorice: line('M22 90C6 60 44 60 40 40S62 8 80 14', INK, 14) + line('M22 90C6 60 44 60 40 40S62 8 80 14', '$crimson', 5),
+  taffy: shape('M28 38L4 24v52l24-14zM72 38l24-14v52L72 62z', '$linen') + box(24, 30, 52, 40, '$pink', 12) + line('M38 32l-6 36M54 32l-6 36M70 32l-6 36', '#ffffff', 5),
+  lollipop: line('M50 50v46', '#ffffff', 6) + dot(50, 36, 30, '$orange') + line('M50 36c4-4 10 2 6 8s-18 4-18-8 14-20 24-14 12 22 4 32', '#ffffff', 5),
+  fudge: shape('M10 40l40-18 40 18-40 18z', '$wood-mid') + shape('M10 40l40 18v30L10 70z', '$wood-dark') + shape('M90 40L50 58v30l40-18z', '$wood') + dot(40, 38, 4, '$wood-light') + dot(58, 42, 4, '$wood-light') + dot(52, 31, 3, '$wood-light'),
+  candybag: shape('M20 22h60l8 66c0 6-76 6-76 0z', '#f3c3d3') + shape('M20 22h14l-6 70H12zM50 22h14l4 70H52z', '$pink') + line('M18 22l8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8', '$pink', 4),
+  seed: shape('M20 20c10 6 50 6 60 0 8 24 10 50 6 72H14c-4-22-2-48 6-72z', '$plaster') + line('M22 24c14 6 42 6 56 0', '$wood', 5) + dot(50, 58, 20, '$go') + `<g transform="translate(33 40) scale(.34)">${shape('M50 90C20 70 24 30 50 10c26 20 30 60 0 80z', '$gold')}</g>`,
+  cushion: shape('M50 36c30 0 42 14 42 30S72 92 50 92 8 82 8 66s12-30 42-30z', '$pink') + shape('M42 40l-8-30h32l-8 30z', '$crimson') + oval(38, 58, 12, 5, '#f3c3d3'),
+  spider: line('M36 46L12 28M34 56H6M36 64L12 82M42 70L32 94M64 46l24-18M66 56h28M64 64l24 18M58 70l10 24', INK, 5) + dot(50, 58, 21, '$purple') + dot(50, 34, 12, '$purple') + dot(45, 32, 4, '#ffffff') + dot(55, 32, 4, '#ffffff') + dot(45, 33, 2, INK) + dot(55, 33, 2, INK),
+  teeth: shape('M10 50C10 16 90 16 90 50z', '$red') + shape('M10 54c0 30 80 30 80 0z', '$red') + row(5, 20, 12.4, (x) => box(x, 38, 11, 13, '#ffffff', 2) + box(x, 54, 11, 13, '#ffffff', 2)) + oval(32, 88, 13, 7, '$gold') + oval(68, 88, 13, 7, '$gold') + line('M90 50h8M98 42v16', '$steel', 5),
+  glasses: line('M14 26c6-8 18-8 24-2M62 24c6-6 18-6 24 2', INK, 8) + dot(28, 44, 17, INK) + dot(72, 44, 17, INK) + dot(28, 44, 11, '$pane') + dot(72, 44, 11, '$pane') + line('M44 42h12', INK, 5) + shape('M50 40c16 12 18 28 0 30-18-2-16-18 0-30z', '#eeb28d') + shape('M50 72c-10-6-26 0-30 14 14-6 22 0 30-4 8 4 16-2 30 4-4-14-20-20-30-14z', INK),
+  finch: bird('$wood', '$plaster', '$red', shape('M56 52c8 10 18 6 22 0l-2 12-16 2z', '$red') + line('M34 60h20M32 66h18', '$wood-dark', 3)),
+  dove: bird('#b6a08a', '#d8c2ad', '#c9b19c', dot(66, 48, 2.5, INK) + dot(38, 58, 3, INK) + dot(46, 64, 3, INK) + dot(34, 66, 2.5, INK)),
+  junco: bird('#8a6248', '#ffffff', '#33363d', shape('M56 50c4 12 18 12 24 0l-4-8H58z', '#33363d')),
+  goldfinch: bird('#6f7b3a', '$gold', '#2b2b2e', shape('M58 52c6 6 16 4 20-2l-4-4H60z', '$gold') + line('M34 58h16M36 64h12', '#ffffff', 3.5)),
+  scrubjay: bird('$blue-mid', '$linen', '$blue-mid', shape('M60 50c6 6 14 4 18-2v-2H62z', '#ffffff') + line('M60 30c6-3 12-2 16 1', '#ffffff', 2.5) + oval(44, 54, 12, 6, '#9a8f84')),
+  quail: bird('#75808c', '#c9b48c', '#3a3330', line('M58 44c4 10 16 12 22 4M56 32c6-6 16-6 22-1', '#ffffff', 3) + line('M68 25c0-8 4-14 12-13', INK, 4) + dot(82, 14, 5, INK) + line('M40 72l4 4M50 72l4 4M60 68l3 4', '$wood-dark', 2.5)),
+  chicken: `<g transform="rotate(16 50 50)">${shape('M44 30c-18 14-24 40-14 52 8 8 28 8 36 0 10-12 2-38-12-52z', '#f3cf6a') + line('M42 84l-4 14M56 84l4 14', '$orange', 5) + dot(49, 20, 13, '#f3cf6a') + shape('M40 10c0-10 6-8 8-3 2-8 8-6 8 1 6-3 8 3 3 8z', '$red') + shape('M60 20l14 4-14 5z', '$orange') + dot(53, 18, 3.5, INK) + line('M30 46L16 62M68 46l14 14', '#e0b64c', 7)}</g>`,
   chest: box(8, 44, 84, 46, '#a4673a', 6) + shape('M8 48C8 14 92 14 92 48z', '#8a5230') + line('M24 24v66M76 24v66M8 48h84', '$gold', 6) + box(42, 42, 16, 20, '$gold', 4) + dot(50, 52, 3.5, INK),
 
 };
 const T = { // taller or wider pictures: [width, height, drawing]
+  bigcone: [100, 180, shape('M16 84h68L50 176z', '$wood-light') + line('M26 88l36 58M74 88l-36 58M44 88l24 40M56 88l-24 40', '$wood-mid', 3) + dot(32, 66, 25, '$pink') + dot(68, 66, 25, '$leaf') + dot(50, 36, 26, '$linen') + dot(50, 8, 8, '$red') + box(14, 80, 72, 9, '$wood-mid', 4)],
+  popper: [100, 170, box(12, 0, 76, 18, '$red', 6) + words('POP', 50, 14, 13, '$lamplight') + box(16, 18, 68, 76, '$pane') + [[28, 82], [42, 78], [56, 82], [70, 80], [36, 68], [52, 66], [66, 70], [46, 90], [62, 92], [28, 92], [76, 90]].map(([x, y]) => dot(x, y, 9, '#fff3c4')).join('') + box(38, 22, 24, 18, '$steel', 4) + box(10, 92, 80, 42, '$red', 4) + box(22, 100, 56, 24, '$gold', 3) + line('M18 134v18M82 134v18', INK, 6) + dot(26, 154, 13, INK) + dot(26, 154, 8, '$gold') + dot(74, 154, 13, INK) + dot(74, 154, 8, '$gold')],
+  gumballs: [100, 160, box(32, 6, 36, 12, '$red', 5) + dot(50, 50, 38, '$pane') + [[30, 62, '$red'], [44, 68, '$gold'], [58, 66, '$leaf'], [70, 60, '$blue-mid'], [36, 48, '$orange'], [52, 52, '$pink'], [64, 46, '$red'], [48, 78, '$purple'], [62, 78, '$gold'], [34, 76, '$leaf']].map(([x, y, c]) => dot(x, y, 8.5, c)).join('') + shape('M26 82h48l8 44H18z', '$red') + dot(50, 102, 9, '$steel') + line('M50 96v12', INK, 3) + box(42, 116, 16, 9, INK, 2) + box(44, 126, 12, 22, '$steel') + box(24, 146, 52, 11, '$red', 4)],
+  birdhouse: [100, 170, box(45, 86, 11, 78, '$wood') + oval(50, 164, 24, 6, '$wood-dark') + box(22, 40, 56, 52, '$blue-mid', 2) + shape('M10 46L50 6l40 40z', '$crimson') + dot(50, 60, 11, INK) + line('M50 78v8', '$wood-light', 5) + `<g transform="translate(58 58) scale(.34)">${P.goldfinch}</g>`],
   bed: [100, 230, box(4, 20, 92, 206, '$wood', 10) + box(10, 40, 80, 178, '$linen', 8) + box(20, 48, 60, 34, '#cfe4f7', 12) + shape('M10 100h80v110a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z', '$red') + box(10, 96, 80, 18, '#ff9a84') + dot(34, 150, 9, '$gold') + dot(66, 176, 9, '$gold')],
   chair: [100, 130, box(22, 6, 56, 74, '$wood-mid', 10) + box(32, 18, 36, 40, '#a86d33', 6) + box(16, 72, 68, 18, '$wood-light', 6) + line('M22 90v34M78 90v34', '$wood', 9)],
   lamp: [100, 180, line('M50 60v104', INK, 6) + oval(50, 168, 28, 9, INK) + shape('M30 8h40l20 58H10z', '#ffd98a')],
@@ -191,6 +249,11 @@ export function picture(id) {
   else if (kind === 'depot') out = [330, 140, depot];
   else if (kind === 'quickly') out = [210, 118, quickly];
   else if (kind === 'phoenix') out = [240, 190, `<g transform="translate(0 30)">${phoenix}</g>`];
+  else if (kind === 'scoops') out = [210, 170, `<g transform="translate(0 20)">${scoops}</g>`];
+  else if (kind === 'cinema') out = [270, 166, cinema];
+  else if (kind === 'candy') out = [210, 150, candyshop];
+  else if (kind === 'feed') out = [210, 160, feed];
+  else if (kind === 'jokes') out = [210, 150, jokes];
   else if (kind === 'train') out = [640, 88, train];
   else if (kind === 'lamp-post') out = [60, 150, lamp];
   else if (kind === 'board') out = [100, 30, dot(24, 22, 7, '$linen') + dot(76, 22, 7, '$linen') + line('M5 7c4 5 8 6 14 6h62c6 0 10-1 14-6', '$red', 7)];

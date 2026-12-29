@@ -88,6 +88,12 @@ export const FURNITURE = {
   poster: thing('Railroad poster', 0, 1, 1, 1, { gift: true, wall: true }),
   amp: thing('Guitar amp', 0, 1, 1, 1.1, { gift: true }),
   deck: thing('Signed skateboard', 0, 1, 1, 1, { gift: true, wall: true }),
+  // From the ice cream, movie, candy, feed and joke shops.
+  bigcone: thing('Giant ice cream cone', 0, 1, 1, 1.8, { gift: true }),
+  popper: thing('Popcorn machine', 0, 1, 1, 1.7, { gift: true }),
+  gumballs: thing('Gumball machine', 0, 1, 1, 1.6, { gift: true }),
+  birdhouse: thing('Birdhouse', 0, 1, 1, 1.7, { gift: true }),
+  chicken: thing('Rubber chicken', 0, 1, 1, 1, { gift: true, wall: true }),
 };
 export const WALLS = { cream: ['Cream walls', '#f6e7c6', 0], mint: ['Mint walls', '#bfe3cb', 120], sky: ['Sky walls', '#b7d9f2', 120], coral: ['Coral walls', '#f6b9a5', 120], night: ['Midnight walls', '#4a4b7c', 160] };
 export const FLOORS = { oak: ['Oak floor', '#c9925a', 0], birch: ['Birch floor', '#e3c795', 100], slate: ['Slate floor', '#8792a4', 120], moss: ['Moss floor', '#8bb56b', 140], plum: ['Plum floor', '#93628c', 140] };
@@ -148,6 +154,36 @@ export const STOPS = {
 };
 export const FARE = 25;
 
+// What the counter at the cinemas sells.
+export const SNACKS = { popcorn: 'Popcorn', soda: 'Soda', pretzel: 'Pretzel', hotdog: 'Hot dog', nachos: 'Nachos', slush: 'Slush' };
+export const SNACKS_FOR_GIFT = 12; // customers in one shift
+
+// What Cravin's weighs out, in grams.
+export const CANDIES = { gumdrop: ['Gumdrop', 4], licorice: ['Licorice', 7], taffy: ['Taffy', 9], lollipop: ['Lollipop', 13], fudge: ['Fudge', 16] };
+
+// Birds that come for seed from Rivertown Feed. They are watched, not caught.
+export const BIRDS = {
+  finch: ['House finch', 'The red on a male house finch comes from the food he eats.'],
+  dove: ['Mourning dove', 'When a mourning dove takes off, its wings whistle.'],
+  junco: ['Dark-eyed junco', 'Juncos hop forward and back to scratch seeds out of the leaves.'],
+  goldfinch: ['Lesser goldfinch', 'It works bits of other birds’ songs into its own.'],
+  scrubjay: ['California scrub-jay', 'It hides thousands of acorns, and remembers where a lot of them are.'],
+  quail: ['California quail', 'The state bird. The plume on its head looks like one feather, but it is six.'],
+};
+export const SEED_PRICE = 20;
+export const SEED_BIRDS = 8; // how many visits a sack is good for
+
+// Heebee Jeebee's jokes, and what each neighbor makes of them.
+export const PRANKS = { cushion: 'Whoopee cushion', spider: 'Rubber spider', teeth: 'Wind-up teeth', glasses: 'Funny glasses' };
+export const PRANK_PRICE = 15;
+export const LAUGHS_FOR_GIFT = 6;
+export const LAUGHS = {
+  juniper: { cushion: 'I’d like it noted that it wasn’t me.', spider: 'Oh, he’s lovely. Does he need a jar?', teeth: 'They’re walking away. I respect that.', glasses: 'You look like my dentist, {me}. Exactly like my dentist.' },
+  biscuit: { cushion: 'That was the chair. That was the CHAIR.', spider: 'I’m not scared. I’m standing on this table for the view.', teeth: 'Finally, something that eats faster than I do.', glasses: 'Hello, stranger. Have you seen {me}? You’d get along.' },
+  moss: { cushion: 'Foghorn. I’d know it anywhere.', spider: 'I’ve had bigger ones in my boots. I left them there.', teeth: 'So that’s where I left those.', glasses: 'A disguise! Who are we hiding from? Is it the harbormaster?' },
+  zuzu: { cushion: 'Do that again, but closer to the microphone.', spider: 'Eight legs. That’s two drummers.', teeth: 'Good rhythm. Can they play Friday?', glasses: 'That’s it. That’s the album cover.' },
+};
+
 export const GOALS = [
   ['pick', 'Pick up something along the river'],
   ['boba', 'Order a drink at Quickly'],
@@ -159,6 +195,11 @@ export const GOALS = [
   ['ride', 'Take the train from the depot'],
   ['help', 'Bring a neighbor what they ask for'],
   ['decorate', 'Buy furniture and put it in your house'],
+  ['scoop', 'Stack a cone at Lala’s Creamery'],
+  ['movie', 'Work the snack counter at the cinemas'],
+  ['candy', 'Weigh out candy at Cravin’s'],
+  ['bird', 'Get seed at Rivertown Feed and watch a bird'],
+  ['prank', 'Try a joke from Heebee Jeebee on a neighbor'],
 ];
 
 export function seasonOf(date) {

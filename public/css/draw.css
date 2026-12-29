@@ -25,6 +25,7 @@
 .stamps button[aria-pressed="true"] { background: var(--accent); }
 
 @media (max-width: 480px), (max-height: 480px) {
+  .rail .round { min-height: 28px; }
   .rail .round { width: 44px; padding: 8px; flex-basis: 44px; }
   .stamps { left: calc(var(--left) + 58px); }
 }

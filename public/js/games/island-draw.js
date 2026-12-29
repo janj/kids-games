@@ -5,13 +5,13 @@ import { FLOORS, FURNITURE, ITEMS, WALLS } from './island-data.js';
 import { chosen, drag, free, room, roomBox, roomOrder } from './island-room.js';
 import { ROOM_H, ROOM_W } from './island-save.js';
 import { $, calm, game } from './island-state.js';
-import { BOATS, H, LAMPS, W } from './island-world.js';
+import { ACROSS, BOATS, FOOTBRIDGE, H, LAMPS, PLATFORM, POND, RAIL, UP, W, riverBottom, riverTop } from './island-world.js';
 
 export const canvas = $('view');
 const ctx = canvas.getContext('2d');
 
 export function paintGround() {
-  const k = 60;
+  const k = 52; // bigger is sharper, but iPads run short of memory for very large canvases
   game.ground = game.ground ?? document.createElement('canvas');
   game.ground.width = W * k;
   game.ground.height = H * k;
@@ -46,14 +46,14 @@ export function paintGround() {
   for (const [color, out] of [['bank', 0.3], ['shallows', 0.12], ['river', -0.12]]) {
     g.fillStyle = theme(color);
     g.beginPath();
-    g.rect(-1, 10 - out, W + 2, 4 + out * 2);
-    g.roundRect(17 - out, 11, 10 + out * 2, 4 + out, 0.9);
+    for (let x = -1; x <= W + 1; x += 0.25) g.lineTo(x, riverTop(x) - out);
+    for (let x = W + 1; x >= -1; x -= 0.25) g.lineTo(x, riverBottom(x) + out);
     g.fill();
   }
-  for (const [color, out] of [['bank', 0.35], ['shallows', 0.12]]) {
+  for (const [color, out] of [['bank', 0.1], ['shallows', -0.12], ['river', -0.35]]) {
     g.fillStyle = theme(color);
     g.beginPath();
-    g.ellipse(26.5, 25, 2.75 + out, 1.7 + out, 0, 0, 7);
+    g.ellipse(POND.x, POND.y, POND.rx + out, POND.ry + out, 0, 0, 7);
     g.fill();
   }
 
@@ -61,32 +61,32 @@ export function paintGround() {
   squares(['walk'], theme('walk'), 0.01);
   each(['walk'], (x, y) => stroke(theme('walk-line'), 0.03, [x, y, x + 1, y], [x, y, x, y + 1]));
   squares(['road'], theme('road'), 0.02);
-  const across = (y) => { for (let x = 0; x < W; x++) if (![6, 7, 8, 9, 31, 32, 33, 34].includes(x)) stroke(theme('road-line'), 0.07, [x + 0.25, y, x + 0.75, y]); };
-  across(8);
-  across(21);
-  for (const x of [8, 33]) for (let y = 14; y < H; y++) if (y < 19 || y > 22) stroke(theme('road-line'), 0.07, [x, y + 0.25, x, y + 0.75]);
+  const crossing = (x, y) => UP.some(([left, from]) => x >= left - 1 && x <= left + 2 && y + 2 >= from);
+  for (const y of ACROSS) for (let x = 0; x < W; x++) if (!crossing(x, y)) stroke(theme('road-line'), 0.07, [x + 0.25, y + 1, x + 0.75, y + 1]);
+  for (const [x, from] of UP) for (let y = from; y < H; y++) if (at(x, y) === 'road' && !ACROSS.some((row) => y >= row - 1 && y <= row + 2)) stroke(theme('road-line'), 0.07, [x + 1, y + 0.25, x + 1, y + 0.75]);
   g.fillStyle = theme('linen', 0.85);
-  for (const x of [7, 32]) for (const y of [6.15, 9.15, 19.15, 22.15]) for (let i = 0; i < 5; i++) g.fillRect(x + 0.1 + i * 0.4, y, 0.2, 0.7);
+  for (const [x, from] of UP) for (const row of ACROSS.slice(1)) for (const y of [row - 1, row + 2]) if (y >= from) for (let i = 0; i < 5; i++) g.fillRect(x + 0.1 + i * 0.4, y + 0.15, 0.2, 0.7);
 
   // Bridges: Washington Street, the footbridge and D Street.
-  for (const [x, w, deck] of [[7, 2, 'road'], [13, 1, 'deck'], [32, 2, 'road']]) {
+  for (const [x, deck] of [[UP[0][0], 'road'], [FOOTBRIDGE, 'deck'], [UP[3][0], 'road']]) {
+    const top = Math.min(riverTop(x), riverTop(x + 2)) - 0.4, bottom = Math.max(riverBottom(x), riverBottom(x + 2)) + 0.4;
     g.fillStyle = theme('ink', 0.22);
-    g.fillRect(x - 0.05, 9.75, w + 0.3, 4.5);
+    g.fillRect(x - 0.05, top + 0.15, 2.3, bottom - top - 0.1);
     g.fillStyle = theme(deck);
-    g.fillRect(x, 9.6, w, 4.8);
-    if (w === 1) for (let y = 9.8; y < 14.4; y += 0.3) stroke(theme('wood'), 0.03, [x + 0.05, y, x + 0.95, y]);
-    else for (let y = 10; y < 14; y++) stroke(theme('road-line'), 0.07, [x + 1, y + 0.25, x + 1, y + 0.75]);
-    stroke(theme(w === 1 ? 'wood-dark' : 'walk'), 0.16, [x, 9.6, x, 14.4], [x + w, 9.6, x + w, 14.4]);
+    g.fillRect(x, top, 2, bottom - top);
+    if (deck === 'deck') for (let y = top + 0.2; y < bottom; y += 0.3) stroke(theme('wood'), 0.03, [x + 0.05, y, x + 1.95, y]);
+    else for (let y = Math.ceil(top); y < bottom - 1; y++) stroke(theme('road-line'), 0.07, [x + 1, y + 0.25, x + 1, y + 0.75]);
+    stroke(theme(deck === 'deck' ? 'wood-dark' : 'walk'), 0.16, [x, top, x, bottom], [x + 2, top, x + 2, bottom]);
   }
 
   // The railroad, and the crossings where the streets go over it.
   squares(['rail'], theme('ballast'), 0.02);
-  for (let x = 0.2; x < W; x += 0.45) stroke(theme('wood-dark'), 0.16, [x, 2.75, x, 3.85]);
+  for (let x = 0.2; x < W; x += 0.45) stroke(theme('wood-dark'), 0.16, [x, RAIL + 0.75, x, RAIL + 1.85]);
   g.fillStyle = theme('road');
-  for (const x of [7, 32]) { g.fillRect(x, 1.9, 2, 4.2); stroke(theme('linen'), 0.09, [x + 0.15, 4.4, x + 1.85, 4.4]); }
-  stroke(theme('rail'), 0.09, [0, 2.98, W, 2.98], [0, 3.62, W, 3.62]);
+  for (const [x, from] of UP) if (from < RAIL) { g.fillRect(x, RAIL - 0.1, 2, 2.3); stroke(theme('linen'), 0.09, [x + 0.15, RAIL + 2.4, x + 1.85, RAIL + 2.4]); }
+  stroke(theme('rail'), 0.09, [0, RAIL + 0.98, W, RAIL + 0.98], [0, RAIL + 1.62, W, RAIL + 1.62]);
   // The yellow edge of the platform.
-  stroke(theme('accent'), 0.12, [13.1, 4.1, 20.9, 4.1]);
+  stroke(theme('accent'), 0.12, [PLATFORM[0] + 0.1, PLATFORM[1] + 0.1, PLATFORM[2] + 0.9, PLATFORM[1] + 0.1]);
 }
 
 export function fit() {
@@ -110,7 +110,8 @@ export const ringSize = () => 1.7 * (1 - (game.netting.t % game.netting.speed) /
 export const RING = 0.62;
 export const TRAIN = 13; // how long the train is, in squares
 // Where each building shines at night: how far across, how far up, and how wide.
-const GLOWS = { house: [[0.3, 0.6, 1], [0.5, 1.7, 1.2]], shop: [[0.24, 0.6, 1.2], [0.76, 0.6, 1.2]], depot: [[0.2, 0.7, 1.2], [0.5, 0.7, 1.6], [0.8, 0.7, 1.2]], quickly: [[0.22, 0.6, 1.3], [0.76, 0.6, 1.3]], phoenix: [[0.5, 0.6, 1.8], [0.5, 1.7, 1.5]] };
+const GLOWS = { house: [[0.3, 0.6, 1], [0.5, 1.7, 1.2]], shop: [[0.24, 0.6, 1.2], [0.76, 0.6, 1.2]], depot: [[0.2, 0.7, 1.2], [0.5, 0.7, 1.6], [0.8, 0.7, 1.2]], quickly: [[0.22, 0.6, 1.3], [0.76, 0.6, 1.3]], phoenix: [[0.5, 0.6, 1.8], [0.5, 1.7, 1.5]],
+  scoops: [[0.24, 0.9, 1.3], [0.76, 0.9, 1.3]], cinema: [[0.5, 0.6, 1.8], [0.25, 1.7, 1.5], [0.75, 1.7, 1.5]], candy: [[0.24, 1, 1.3], [0.76, 1, 1.3]], feed: [[0.22, 1.2, 1.1], [0.78, 1.2, 1.1]], jokes: [[0.24, 0.9, 1.3], [0.76, 0.9, 1.3]] };
 
 function sprite(id, x, y, w, { flip = false, turn = 0, fade = 1 } = {}) {
   const image = bitmap(id);
@@ -149,8 +150,8 @@ export function draw() {
   ctx.strokeStyle = 'rgba(255,255,255,.28)';
   ctx.lineWidth = 0.05;
   ctx.lineCap = 'round';
-  for (let i = 0; i < 40; i++) {
-    const x = (i * 7.3 + game.time * 0.12) % W, y = 10.5 + ((i * 1.7) % 3);
+  for (let i = 0; i < 60; i++) {
+    const x = (i * 7.3 + game.time * 0.12) % W, y = riverTop(x) + 0.5 + ((i * 1.7) % 3);
     if (!seen(x, y) || [x - 0.5, x + 0.5].some((e) => game.world.at(Math.floor(e), Math.floor(y)) !== 'river')) continue;
     ctx.beginPath(); ctx.moveTo(x - 0.3, y); ctx.quadraticCurveTo(x, y - 0.1, x + 0.3, y); ctx.stroke();
   }
@@ -182,7 +183,7 @@ export function draw() {
     const id = b.kind === 'home' || b.kind === 'house' ? `house:${b.who ?? 'me'}` : b.kind;
     things.push([b.y + b.h, () => sprite(id, b.x + b.w / 2, b.y + b.h + 0.02, b.w * 1.06)]);
   }
-  if (game.train) things.push([3.9, () => sprite('train', game.train.x, 3.98, TRAIN)]);
+  if (game.train) things.push([RAIL + 1.9, () => sprite('train', game.train.x, RAIL + 1.98, TRAIN)]);
   for (const [x, y] of LAMPS) add(y + 0.5, x + 0.5, () => { shadow(x + 0.5, y + 0.5, 0.18); sprite('lamp-post', x + 0.5, y + 0.55, 0.85); });
   BOATS.forEach(([x, y], i) => add(y, x, () => sprite(`boat:${i}`, x, y + 0.5 + (calm ? 0 : Math.sin(game.time * 1.3 + i * 2) * 0.04), 2.3)));
   game.world.trees.forEach((t, i) => {
@@ -200,6 +201,11 @@ export function draw() {
     const lift = b.fly ? 0.55 + Math.sin(b.t * 3) * 0.12 : 0;
     add(b.y + 0.1, b.x, () => { shadow(b.x, b.y + 0.1, 0.16); sprite(b.id, b.x, b.y + 0.12 - lift, 0.56, { fade: b.fade, turn: b.fly && !calm ? Math.sin(b.t * 9) * 0.12 : 0 }); });
   }
+  for (const b of game.birds) add(b.y, b.x, () => {
+    const hop = calm ? 0 : Math.max(0, Math.sin(b.t * 5)) * 0.08 * (Math.sin(b.t * 0.9) > 0 ? 1 : 0);
+    shadow(b.x, b.y, 0.2);
+    sprite(b.id, b.x, b.y + 0.05 - hop - (1 - b.fade) * 3, 0.8, { fade: b.fade, flip: b.flip });
+  });
   things.sort((p, q) => p[0] - q[0]).forEach(([, fn]) => fn());
   for (const d of game.drops) sprite(d.id, d.x + (d.tx - d.x) * d.t, d.y + (d.ty - d.y) * d.t - Math.sin(d.t * Math.PI) * 0.8 + 0.3, 0.6);
 
@@ -210,7 +216,7 @@ export function draw() {
     ctx.globalCompositeOperation = 'lighter';
     for (const b of game.world.buildings) if (seen(b.x + b.w / 2, b.y + b.h)) for (const [s, up, r] of GLOWS[b.kind] ?? GLOWS.house) glow(b.x + b.w * s, b.y + b.h - up, r, theme('lamplight', 0.4));
     for (const [x, y] of LAMPS) if (seen(x, y)) glow(x + 0.5, y - 0.95, 1.7, theme('lamplight', 0.42));
-    if (game.train) glow(game.train.x + TRAIN / 2 - 0.2, 3.5, 2, theme('lamplight', 0.5));
+    if (game.train) glow(game.train.x + TRAIN / 2 - 0.2, RAIL + 1.5, 2, theme('lamplight', 0.5));
     for (const b of game.bugs) if (b.id === 'glowworm') glow(b.x, b.y - 0.1, 0.8, `rgba(255,224,138,${0.35 + 0.35 * Math.sin(b.t * 2)})`);
     glow(game.me.x, game.me.y - 0.4, 2.6, theme('lamplight', 0.16));
     ctx.globalCompositeOperation = 'source-over';

@@ -1,5 +1,6 @@
 import { svg } from '../art.js';
 import { load, save, sounds } from '../common.js';
+import { reading } from '../how.js';
 import { finished, standing, standingText, started } from '../scores.js';
 import { LEVELS, clear, counts, hideEggs, neighbors } from './eggsweeper-rules.js';
 
@@ -195,8 +196,8 @@ $('dig').addEventListener('click', () => { flagging = false; sounds.tap(); draw(
 $('flag').addEventListener('click', () => { flagging = true; sounds.tap(); draw(); });
 for (const button of ['new', 'again']) $(button).addEventListener('click', () => { sounds.tap(); deal(); });
 $('stay').addEventListener('click', () => { sounds.tap(); $('panel').hidden = true; });
-// The clock stops while the app is in the background.
-setInterval(() => { if (state === 'playing' && !document.hidden) { seconds++; $('time').textContent = clock(); } }, 1000);
+// The clock stops while the app is in the background, or "How it works" is open.
+setInterval(() => { if (state === 'playing' && !document.hidden && !reading()) { seconds++; $('time').textContent = clock(); } }, 1000);
 
 deal();
 new ResizeObserver(fit).observe($('field'));

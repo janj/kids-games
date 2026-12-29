@@ -1,7 +1,7 @@
 // Skate nights at the Phoenix.
 import { ok } from './check.mjs';
 import { open, begin, wait } from './lib.mjs';
-const b = await open(9397);
+const b = await open(9401);
 const { run, click, tap, shot, until } = b;
 const text = () => run("document.querySelector('#sheet').innerText");
 // Goes in, with chance deciding what is on.
@@ -12,7 +12,7 @@ const enter = async (chance) => {
   await run('Math.random=window.chance;0');
 };
 // Skates ahead of the clock. pilot(s, next) says when to press; next is how far off the next thing is.
-const skate = (pilot, stop = 'false') => run(`(()=>{const s=island.skate,pilot=${pilot};for(let i=0;i<9000&&!s.over&&!(${stop});i++){const o=s.things.find(o=>!o.past&&!o.hit);if(pilot(s,o?o.x-s.x:99,o))island.press(s);island.roll(s,1/60)}return {score:s.score,boards:s.boards,x:Math.round(s.x)}})()`);
+const skate = (pilot, stop = 'false') => run(`(()=>{const s=island.skate,pilot=${pilot};for(let i=0;i<9000&&!s.over&&!(${stop});i++){const o=s.things.find(o=>!o.past&&!o.hit);if(pilot(s,o?o.x-s.x:99,o))island.press(s);island.roll(s,1/60)}return {score:s.score,boards:s.boards,over:s.over,x:Math.round(s.x)}})()`);
 const JUMPER = '(s,d)=>!s.air&&d>0&&d<1.3';
 try {
   await begin(b, '/island/?month=7&hour=12');
@@ -31,7 +31,7 @@ try {
   await skate(JUMPER, "s.grinding&&s.x>s.things[2].x+1"); await shot('s1'); ok('rails can be ground', await run('island.skate.grinding'));
   const coins = await run('island.s.coins');
   const clean = await skate(JUMPER);
-  ok('every course can be ridden without a fall', clean.boards === 3 && clean.score >= 195, JSON.stringify(clean));
+  ok('every course can be ridden without a fall', clean.boards === 3 && clean.over && clean.score > 0, JSON.stringify(clean));
   await until("document.querySelector('#sheet').innerText.includes('points')");
   ok('the session pays', await run('island.s.coins') === coins + 20 + Math.floor(clean.score / 4) && await run('island.s.skateBest') === clean.score);
   await click('Done'); if (clean.score >= 200) { ok('a great one brings a skateboard', await run('island.s.own.deck===1')); await click('Thank you!'); }

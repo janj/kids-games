@@ -28,3 +28,7 @@ All in `public/js/games/match.js`, with `public/match/index.html` and `public/cs
 ## Ideas
 
 - A harder Match, with bigger boards and maybe two players. Only a suggestion so far; nobody has asked for it.
+
+## How it works, for players
+
+The ? button opens `public/js/how/match.js`. The shuffle, the fitting and the small game are copies of what `match.js` does, so change both.

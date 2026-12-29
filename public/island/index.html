@@ -24,7 +24,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/theme.css">
 <link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="/css/how.css">
 <link rel="stylesheet" href="/css/island.css">
+<script type="module" src="/js/how.js"></script>
 <script type="module" src="/js/games/island.js"></script>
 <script type="module" src="/js/scenes.js"></script>
 </head>
@@ -32,12 +34,16 @@
 <canvas id="view" aria-label="Downtown Petaluma"></canvas>
 <header class="bar" id="bar">
   <a class="round" href="/" aria-label="Back to games" data-art="home"></a>
-  <button class="round" id="sound" type="button" aria-label="Sound"></button>
+  <div class="corner">
+    <button class="round" type="button" data-how="petaluma" aria-label="How this game works" data-art="ask"></button>
+    <button class="round" id="sound" type="button" aria-label="Sound"></button>
+  </div>
 </header>
 <header class="bar" id="hud" hidden>
   <div class="purse-pill"><span class="pic tiny" id="coin-pic"></span><b id="coins">0</b></div>
   <p id="goal" hidden></p>
   <div class="pair">
+    <button class="round" type="button" data-how="petaluma" aria-label="How this game works" data-art="ask"></button>
     <button class="round" id="book" type="button" aria-label="Collection book"></button>
     <button class="round" id="bag" type="button" aria-label="Bag"></button>
   </div>
@@ -46,6 +52,7 @@
   <div class="backdrop" data-scene="island"></div>
   <h1>Petaluma</h1>
   <div class="slots" id="slots"></div>
+  <p class="credit">Street layout from map data © OpenStreetMap contributors, openstreetmap.org/copyright</p>
 </main>
 <div class="tray" id="tray" hidden></div>
 <p class="hint" id="hint" hidden></p>

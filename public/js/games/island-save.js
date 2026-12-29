@@ -1,4 +1,4 @@
-import { FLOORS, FURNITURE, GOALS, ITEMS, NEIGHBORS, RENAMED, SHIRTS, SPECIES, STOPS, TEAS, TOPPINGS, WALLS } from './island-data.js';
+import { BIRDS, FLOORS, FURNITURE, GOALS, ITEMS, NEIGHBORS, PRANKS, RENAMED, SHIRTS, SPECIES, STOPS, TEAS, TOPPINGS, WALLS } from './island-data.js';
 import { load, save } from '../common.js';
 import { H, W } from './island-world.js';
 
@@ -63,6 +63,16 @@ export function clean(raw = {}) {
     best: whole(r.best, 100),
     skated: typeof r.skated === 'string' ? r.skated.slice(0, 10) : '', // the day of the last paid skate session
     skateBest: whole(r.skateBest, 9999),
+    // The days of the last paid cone, shift at the cinemas and round of candy, and the best of each.
+    scooped: typeof r.scooped === 'string' ? r.scooped.slice(0, 10) : '',
+    scoopBest: whole(r.scoopBest, 99),
+    popped: typeof r.popped === 'string' ? r.popped.slice(0, 10) : '',
+    popBest: whole(r.popBest, 99),
+    weighed: typeof r.weighed === 'string' ? r.weighed.slice(0, 10) : '',
+    seed: whole(r.seed, 99), // visits left in the birdseed
+    birds: counts(r.birds, BIRDS),
+    pranks: counts(r.pranks, PRANKS), // bought and not used yet
+    laughs: [...new Set(list(r.laughs))].filter((l) => { const [who, joke, more] = String(l).split('-'); return Object.hasOwn(NEIGHBORS, who) && Object.hasOwn(PRANKS, joke ?? '') && more === undefined; }),
     x: !moved && Number.isFinite(r.x) ? r.x : -1,
     y: !moved && Number.isFinite(r.y) ? r.y : -1,
   };

@@ -13,6 +13,8 @@ export const game = {
   neighbors: [],
   fish: [],
   bugs: [],
+  birds: [], // in your yard, eating the seed
+  nextBird: 3, // seconds until another comes, while you're home
   drops: [], // coins and fruit on their way out of a tree
   casting: null,
   netting: null,

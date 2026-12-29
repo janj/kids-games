@@ -1,7 +1,7 @@
 // Quickly, the depot and the Phoenix.
 import { ok } from './check.mjs';
 import { open, begin, wait } from './lib.mjs';
-const b = await open(9396);
+const b = await open(9398);
 const { run, click, tap, shot, until } = b;
 // Stands at a building's door and taps the building.
 const visit = async (kind) => {

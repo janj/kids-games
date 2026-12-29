@@ -15,9 +15,14 @@ island first. The request behind the change was to start with a few real spots, 
 | The Phoenix, band night | Tap notes as they reach the line | `island-show.js` |
 | The Phoenix, skate night | Tap to jump, tap again to kickflip, ride the rails | `island-skate.js` |
 | Olive's Antiques | Sell finds, buy furniture | `openShop` in `island-menus.js` |
+| Lala's Creamery | Drop scoops on a cone, and serve it before it topples | `island-scoops.js` |
+| Boulevard Cinemas | Hand out snacks for 40 seconds | `openCinema` in `island-counter.js` |
+| Cravin's Candy | Mix candy to an exact weight, for three customers | `openCandy` in `island-counter.js` |
+| Rivertown Feed | Buy seed; birds come to your yard to be looked at | `openFeed` and `stepBirds` in `island-shops.js` |
+| Heebee Jeebee | Buy a joke, then try it on a neighbor | `openJokes` and `choosePrank` in `island-shops.js` |
 | Your house | Arrange furniture | `island-room.js` |
 
-Also there: the river and Turning Basin, a park with a pond, the Washington Street, D Street and foot bridges, and four neighbors' houses.
+Also there: the river and Turning Basin, a park with a pond, the Washington Street, D Street and foot bridges, lots waiting for more places, and four neighbors' houses.
 
 ## The files
 
@@ -26,17 +31,20 @@ Also there: the river and Turning Basin, a park with a pond, the Washington Stre
 - `island-play.js`: new days, fish and bugs, walking up to things, and time passing.
 - `island-menus.js`: talking, the shop, the bag and the book. `island-room.js`: the house.
 - `island-places.js`: Quickly and the depot. `island-show.js`: playing a show at the Phoenix, and its songs. `island-skate.js`: skate nights there.
+- `island-scoops.js`: Lala's. `island-counter.js`: the cinemas and Cravin's. `island-shops.js`: the feed store, birds and jokes.
 - `island-title.js`: the first page, new houses and backups. `island-ui.js`: buttons, dialogs and messages.
 - `island-draw.js`: paints the canvas. `island-art.js`: the pictures. `island-world.js`: the map.
 - `island-save.js`: saves and backup codes. `island.js`: starts it all, and listens for touches.
-- Tests: `play` (a whole visit), `town` (Quickly, the depot and band night), `skate`, `days`, `saves`, `unit` (map and saves) and `small` (fits a phone).
+- Tests: `play` (a whole visit), `town` (Quickly, the depot and band night), `shops` (Lala's, the cinemas, Cravin's, the feed store and Heebee Jeebee), `skate`, `days`, `saves`, `unit` (map and saves) and `small` (fits a phone).
 
 ## Choices to keep
 
 - **The address `/island/`, the `island-` file names, the save keys `island-1` and `island-2`, and the `ISLAND` tag on backup codes stay.**
   Changing them would lose people's saves, codes and bookmarks. Only the visible name is Petaluma.
 - **The first visit to the Phoenix is always the band**, until the `show` goal is reached. After that each visit is a coin toss.
-- **Band and skating are paid separately, once a day each.** Playing again is free and for fun.
+- **Band, skating, scoops, the cinemas and candy are paid separately, once a day each.** Playing again is free and for fun. A toppled cone isn't paid, so it can be tried again.
+- **Birds are watched, not caught.** They aren't in `ITEMS`, can't be sold, and don't count toward the 42 finds. Seed is only used up in the daytime near home, so evening players don't waste it.
+- **Candy has no clock**, for anyone who doesn't like being rushed.
 - **A train trip is paid for on the way back**, so closing the game halfway costs nothing.
 - **Tone:** dry, kind humor. Facts about real places and animals should be true; look them up before adding one.
 - **Art:** drawn from scratch as SVG, recognizable from the real building without copying a logo or photo.
@@ -46,7 +54,7 @@ Also there: the river and Turning Basin, a park with a pond, the Washington Stre
 
 1. **Map:** add a line to `BUILDINGS` in `island-world.js`: `{ kind: 'library', x, y, w, h }`. `x, y` is the top left square. The door
    is the square below the middle, and must be somewhere you can walk. Leave the home first in the list; the code uses `buildings[0]`.
-2. **Sidewalk:** the `inside(...)` parts of `kindAt` in the same file pave around the depot, the Phoenix and the shops. Add one if it needs paving.
+2. **Sidewalk:** the row below a building is paved if its number is in `SIDEWALKS` in the same file. The lots listed below already have one.
 3. **Picture:** draw it in `island-art.js` and add a line for its `kind` in `picture()`. It is drawn `w * 1.06` squares wide, with its
    bottom edge on the building's bottom edge; anything taller rises above it.
 4. **Night:** add its lit windows to `GLOWS` in `island-draw.js`, or it glows like a house.
@@ -59,37 +67,82 @@ Also there: the river and Turning Basin, a park with a pond, the Washington Stre
 `node tests/unit.mjs` prints the map. Today it is below: `B` building, `T` tree, `,` grass, `-` sidewalk, `#` road, `=` railroad,
 `~` river, `H` bridge, `.` riverbank, `o` pond, `^` hills. The first character of each row is x = 0, and the first row is y = 0.
 
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    ========================================
-    ========================================
-    ,,BBB,,##,,,T-BBBBBBB-,,,,BBB,,T##,,,,,,
-    ,,BBB,T##,T,,-BBBBBBB-,T,,BBB,,,##,,,T,,
-    -------##-----------------------##------
-    ########################################
-    ########################################
-    ......-##-.....................-##-.....
-    ~~~~~~~HH~~~~H~~~~~~~~~~~~~~~~~~HH~~~~~~
-    ~~~~~~~HH~~~~H~~~~~~~~~~~~~~~~~~HH~~~~~~
-    ~~~~~~~HH~~~~H~~~~~~~~~~~~~~~~~~HH~~~~~~
-    ~~~~~~~HH~~~~H~~~~~~~~~~~~~~~~~~HH~~~~~~
-    .......##........~~~~~~~~~~.....##......
-    ,,,,,,-##--------..........,,,,-##-,,,,,
-    ,,T,,,-##----------------,,,,,,-##-,,,,,
-    ,,,,,,-##-BBBB-BBBB--BBB-,BBB,T-##-BBB,,
-    ,T,,T,-##-BBBB-BBBB--BBB-,BBB,,-##-BBB,,
-    -------##-----------------------##------
-    ########################################
-    ########################################
-    -------##-----------------------##------
-    ,,,,T,-##-BBBBB--,,,,,T,oooooT,-##-,,,,,
-    ,,T,,,-##-BBBBB--,,T,,,ooooooo,-##-,T,,,
-    ,,,,,,-##--------,,,,,,oooooooT-##-,,,T,
-    ,,,,T,-##--------,,,,,T,ooooo,,-##-T,,,,
-    ,,,,,,-##-,,,,,,,,,,,,,,,,,,,,,-##-,,,,,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ########################################################
+    ########################################################
+    ========================================================
+    ========================================================
+    ,,,,,,,,##,,,,,,,,,,,,,,,,,-BBBBBBB-,,,,,,,,,,,##,,,,,,,
+    ,,,,,,,-##-,,,,,,,,,,T,,,,,-BBBBBBB-,,,T,,,,,,-##-,,T,,,
+    --------##-------------------------------------##-------
+    ########################################################
+    ########################################################
+    --------##-----------------------.............-##-......
+    ,,,,T,,-##-,T,,,BBBB,,,--,,T,,,..~~~~~~~~~~~~~~HH~~~~~~~
+    ,,,,,,,-##-,,,,,BBBB,,,--,,,,..~~~~~~~~~~~~~~~~HH~~~~~~~
+    --------##-----------------..~~~~~~~~~~~~~~~~~~HH~~~~~~~
+    .......-##-............--..~~~~~~~~~~~~~~~~~~~~HH~~~~~~~
+    ~~~~~~~~HH~~~~~~~~~~~~~HH~~~~~~~~.....~~~~~~..-##-......
+    ~~~~~~~~HH~~~~~~~~~~~~~HH~~~~~~..,,,,,......,,-##-,,,,,,
+    ~~~~~~~~HH~~~~~~~~~~~~~HH~~~~..,,,,,,,,,,,,,,,-##-,,,,,,
+    ~~~~~~~~HH~~~~~~~~~~~~~HH~~..,,,,,,,,,T,,,,,,,-##-BBBB,,
+    .......-##-............--..,,,,,,,,,,,,,,,,,,,-##-BBBB,,
+    --------##-----------------------##------------##-------
+    ,,BBB,,-##-,,,BBBB,,,,,--,,,T,,,-##-BBBBB,BBBB-##-,,,,,,
+    ,,BBB,,-##-,,,BBBB,,,,,--,,,,,,,-##-BBBBB,BBBB-##-,,T,,,
+    --------##-----------------------##------------##-------
+    ########################################################
+    ########################################################
+    --------##-------------##--------##------------##-------
+    ,,,,,,,-##-,,,,,,,,,T,-##-,,,,,,-##-,,,,,,,,,,-##-,,,,,,
+    ,,,T,,,-##-,,,,,,,,,,,-##-,,,,,,-##-,,,,,,T,,,-##-,T,,,,
+    --------##-------------##--------##------------##-------
+    ,,,,,T,-##-,,,,,,,,,,,-##-BBBB,,-##-,,,,,,,,,,-##-,,,,,,
+    ,,T,,,,-##-,,T,,,,,,,,-##-BBBB,,-##-,,,T,,,,,,-##-,T,T,,
+    --------##-------------##--------##------------##-------
+    ########################################################
+    ########################################################
+    --------##-------------##--------##------------##-------
+    ,,,,,,,-##-,,,,BBBB,,,-##-,,,,,,-##-,,T,,,,,,,-##-,,T,,,
+    ,,,T,,,-##-,T,,BBBB,,,-##-,,,,,,-##-,,,,,,,,T,-##-,,,,,,
+    --------##-------------##--------##------------##-------
+    ########################################################
+    ########################################################
+    --------##-------------##--------##------------##-------
+    ,,oooo,-##-BBBBB,,,,,,-##-,BBB,,-##-BBB,,,BBB,-##-,BBB,,
+    ,oooooo-##-BBBBB,,,,,T-##-,BBB,T-##-BBB,,,BBB,-##-,BBB,,
+    -oooooo-##-------------##--------##------------##-------
+    ,,oooo,-##-,,,,,,,T,,,-##-,,,,,,-##-,,,,T,,,,,-##-,,,,,,
+    ,,,,,,,-##-,T,,,,,,,,,-##-T,,,,,-##-,,,,,,,,,T-##-,,,T,,
+    ,,,,,,,-##-,,,,,,,,,,,-##-,,,,,,-##-,,,,,,,,,,-##-,,,,,,
 
-Open grass is mostly along the bottom, between the Phoenix and the pond, and in the gaps on the top row.
-To move the river, streets, bridges or tracks, change **both** `kindAt` and `paintGround` in `island-draw.js`: the painting has its own copy of those positions.
+To move the river, streets, tracks, pond or footbridge, change the numbers at the top of `island-world.js`. `paintGround` in `island-draw.js` reads the same
+ones, so the painting follows. Lakeville Street, above the tracks, is only scenery.
+
+### Where real places go
+
+The streets are Lakeville, Copeland, Petaluma Boulevard, Kentucky (4th past B Street) and Keller (5th past B Street) across, and Washington, Western, B and D up and down.
+Their order, the river's bend and the corner each place is near come from OpenStreetMap; distances are squeezed. It has to be credited, which the first page does.
+Olive's, the pond and the neighbors' houses are made up. These lots are kept as grass for real places that haven't been built:
+
+| Place | Top left square | Size | Idea |
+| --- | --- | --- | --- |
+| Steamer Landing Park | 50, 6 | 5 by 2 | Borrow a rowboat |
+| Fire Station 1 | 42, 19 | 4 by 2 | Get dressed before the bell stops |
+| Penry Park | 1, 28 | 6 by 5 | Big trees to shake |
+| Della Fattoria | 12, 28 | 4 by 2 | Take loaves out at the right moment |
+| Putnam Plaza | 18, 28 | 4 by 2 | Busk for tips |
+| Mystic Theatre | 27, 28 | 5 by 2 | A second stage, with harder songs |
+| Walnut Park | 50, 28 | 5 by 5 | A market, to swap finds |
+| Copperfield's Books | 12, 31 | 4 by 2 | Clues to rare finds |
+| Rex Hardware | 36, 31 | 4 by 2 | Paint the outside of your house |
+| Hotel Petaluma | 2, 37 | 5 by 2 | Bags to the right rooms |
+| History museum | 27, 37 | 5 by 2 | Give finds, fill the cases |
+| Post office | 42, 37 | 4 by 2 | Deliver letters |
+| Hallie's Diner | 18, 43 | 4 by 2 | Remember a table's order |
+
+Move any tree in the way, and check a business is still open before adding it.
 
 ### A minigame
 
@@ -111,6 +164,7 @@ All of these start in `island-data.js`.
 - **A neighbor:** an entry in `NEIGHBORS`, a `{ kind: 'house', who: 'their-id', ... }` in `BUILDINGS`, and their house colors in the `house` line of
   `picture()`. Without the colors the game throws an error. Animals drawn so far: cat, bear, rabbit, fox, frog, panda (and an owl, for Olive).
   **Also fix `newDay()` first**, see below.
+- **A snack or candy:** `SNACKS` or `CANDIES`. **A bird:** `BIRDS`, and draw it with `bird()`. **A joke:** `PRANKS`, and a reaction from every neighbor in `LAUGHS`.
 - **A drink or topping:** `TEAS` or `TOPPINGS`. Ids can't contain `-` or `:`.
 - **A train stop:** `STOPS`. The railroad poster is for visiting every stop, so a new one makes it take longer.
 - **A goal:** `GOALS`, and call `goal(id)` when it is done. People who had finished the list will see the new one.
@@ -123,8 +177,8 @@ All of these start in `island-data.js`.
 - **Anything new in a save must be added to `clean()`** in `island-save.js`, with a limit or a check. It is dropped otherwise.
 - **Never rename or remove an id that saves hold** (finds, furniture, neighbors, drinks, stops, goals, jackets) without a way to carry the
   old one over. For finds that is `RENAMED`.
-- **A changed map doesn't need a new save version.** Someone left standing in a wall starts at their front door, and flowers and shells are laid
-  out again each day. Fallen fruit stays put, though, and may end up out of reach. `save.fruit` goes by a tree's place in the list, so adding trees in the middle mixes up
+- **A changed map doesn't need a new save version.** Someone left standing in a wall starts at their front door, and anything lying
+  out of reach is moved to some grass when the house is opened (`play` in `island-title.js`). `save.fruit` goes by a tree's place in the list, so adding trees in the middle mixes up
   which have fruit until the next day.
 - **Trees vanish or hide without a word.** One that isn't on grass is left out, and one under a building stays there. No test notices either.
 - **The unit test doesn't look at building pictures.** A place without one passes it, so always look at the page.
@@ -142,6 +196,10 @@ All of these start in `island-data.js`.
 | Skating: jump, falls allowed, number of obstacles, points | `JUMP`, `PULL`, `BOARDS`, `COUNT`, `POINTS` in `island-skate.js` |
 | Skating speed | the `s.x +=` line in `roll`, `island-skate.js` |
 | Presents: an amp for 80% of the notes, a skateboard for 200 points | `finish` in `island-show.js`, the end of `island-skate.js` |
+| Scoops: swing, speed, how far off is too far, pay | `SWING`, `SPEED`, `HOLD`, `LEAN`, `PAY` in `island-scoops.js` |
+| Cinemas: seconds, cost of a wrong snack, tips; candy: customers and pay | `SHIFT`, `SLIP`, `TIP`, `BAGS`, `payFor` in `island-counter.js` |
+| Seed and joke prices, birds in a sack, jokes and customers for a present | `SEED_PRICE`, `SEED_BIRDS`, `PRANK_PRICE`, `LAUGHS_FOR_GIFT`, `SNACKS_FOR_GIFT` in `island-data.js` |
+| How long birds stay, and how often they come | `left` and `nextBird` in `stepBirds`, `island-shops.js` |
 | Walking speed, with and without a drink | `follow(game.me, ...)` in `step`, `island-play.js` |
 | How often the train comes | `game.nextTrain = rand(45, 80)` in `runTrain`, `island-play.js` |
 
@@ -171,10 +229,17 @@ On a real iPad, with real players:
 - whether walking around stutters
 - whether skating is too easy or too hard
 - whether the band's notes are too easy or too hard, and whether taps feel on time
+- whether the bigger map (56 by 49 squares) runs smoothly and looks sharp enough; `k` in `paintGround` is its sharpness
+- whether stacking scoops, the snack counter and weighing candy are too easy or too hard
+- whether birds are easy to notice and tap
 - whether the keyboard covers the name boxes or the "Move in!" button
 
 ## Ideas
 
-- **More of downtown.** The plan was to start with a few spots and add from there. The next place hasn't been picked, so ask.
+- **More of downtown.** The lots are listed under "Where real places go". The next place hasn't been picked, so ask.
 - **Neighbors invented by the players.** Juniper, Biscuit, Captain Moss and Zuzu are placeholders. Each new one needs a name, an animal, what they
   like, and five or six funny lines.
+
+## How it works, for players
+
+The ? button opens `public/js/how/petaluma.js`. The map page uses `makeWorld` and its `route`, so it follows changes to the town. The words mention 3, 2 and 1 tickets (`rarely`) and neighbors waiting 2 to 7 seconds within 4 squares of home (`step`). The town stands still while they are open.

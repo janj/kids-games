@@ -5,7 +5,7 @@ import { ITEMS, SHIRTS, SPECIES } from './island-data.js';
 import { draw, keepCam } from './island-draw.js';
 import { newDay, spawnBugs, spawnFish } from './island-play.js';
 import { clean, fromCode, readSlot, toCode, writeSlot } from './island-save.js';
-import { $, game, rand, saveNow } from './island-state.js';
+import { $, any, game, rand, saveNow } from './island-state.js';
 import { button, closeSheet, el, hud, openSheet, pic, toast } from './island-ui.js';
 import { makeWorld } from './island-world.js';
 
@@ -14,7 +14,10 @@ function play(which, state) {
   game.save = state;
   game.world = makeWorld();
   game.ground = null;
-  game.fish = []; game.bugs = []; game.drops = [];
+  // The town may have been rebuilt since. Anything lying where nobody can get to it now turns up on some grass.
+  const reach = new Set(game.world.land.map(([x, y]) => `${x},${y}`));
+  for (const g of state.ground) if (!reach.has(`${g.x},${g.y}`)) [g.x, g.y] = any(game.world.grass);
+  game.fish = []; game.bugs = []; game.birds = []; game.drops = [];
   game.train = game.trip = null; game.away = false; game.nextTrain = 12;
   const back = game.save.x >= 0 && game.world.land.some(([x, y]) => x === Math.floor(game.save.x) && y === Math.floor(game.save.y));
   game.me = { x: back ? game.save.x : game.world.start[0], y: back ? game.save.y : game.world.start[1], path: [], then: null, flip: false, boost: 0, drink: '' };

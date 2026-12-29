@@ -4,11 +4,14 @@ import { portrait } from './island-art.js';
 import { FLOORS, FURNITURE, ITEMS, NEIGHBORS, WALLS, available, dayKey, isNight, seasonOf } from './island-data.js';
 import { RING, keepCam, paintGround, ringSize } from './island-draw.js';
 import { openShop, talk } from './island-menus.js';
+import { openCandy, openCinema } from './island-counter.js';
 import { openDepot, openQuickly } from './island-places.js';
 import { enterRoom } from './island-room.js';
+import { openScoops } from './island-scoops.js';
+import { openFeed, openJokes, stepBirds, watchBird } from './island-shops.js';
 import { openPhoenix } from './island-show.js';
 import { $, any, calm, clock, game, rand, saveSoon, some } from './island-state.js';
-import { W } from './island-world.js';
+import { PLATFORM, W } from './island-world.js';
 import { a, button, closeSheet, el, goal, hud, openSheet, pic, toast } from './island-ui.js';
 
 let nextShell = 60;
@@ -29,9 +32,9 @@ export function newDay() {
       const from = ids.filter((id) => ITEMS[id].kind === kind);
       for (const [x, y] of from.length ? some(squares.filter(([x, y]) => !game.save.ground.some((g) => g.x === x && g.y === y)), n) : []) game.save.ground.push({ i: any(from), x, y });
     };
-    lay('find', game.world.sand, 9);
-    lay('flower', game.world.grass, 9);
-    lay('forage', game.world.grass, 4);
+    lay('find', game.world.sand, 12);
+    lay('flower', game.world.grass, 14);
+    lay('forage', game.world.grass, 7);
     game.save.fruit = game.world.trees.map((t) => (t.fruit ? 3 : 0));
     game.save.stock = some(Object.keys(FURNITURE).filter((id) => !FURNITURE[id].gift), 5);
     game.save.paint = [any(Object.keys(WALLS).slice(1)), any(Object.keys(FLOORS).slice(1))];
@@ -46,7 +49,7 @@ export function newDay() {
 
 const rarely = (ids) => any(ids.flatMap((id) => Array(4 - (ITEMS[id].rare ?? 1)).fill(id)));
 export function spawnFish() {
-  for (const [water, most] of [['river', 7], ['pond', 3]]) {
+  for (const [water, most] of [['river', 10], ['pond', 3]]) {
     const ids = Object.keys(ITEMS).filter((id) => ITEMS[id].water === water && available(id, game.season, game.night));
     const spots = game.world.fishing.filter((s) => s[2] === water);
     for (let tries = 0; game.fish.filter((f) => f.water === water).length < most && tries < 30; tries++) {
@@ -59,7 +62,7 @@ export function spawnFish() {
 const FLYING = new Set(['whitebutterfly', 'monarch', 'mourningcloak', 'wintermoth', 'silkmoth', 'honeybee', 'dragonfly']);
 export function spawnBugs() {
   const ids = Object.keys(ITEMS).filter((id) => ITEMS[id].kind === 'bug' && available(id, game.season, game.night));
-  for (let tries = 0; game.bugs.length < 6 && tries < 30; tries++) {
+  for (let tries = 0; game.bugs.length < 10 && tries < 30; tries++) {
     const [x, y] = any(game.world.grass);
     if (Math.hypot(x - game.me.x, y - game.me.y) < 3 || game.bugs.some((b) => Math.hypot(b.x - x, b.y - y) < 3)) continue;
     const id = rarely(ids);
@@ -159,6 +162,8 @@ export function tapDown(px, py) {
 
   const bug = near(game.bugs, 0.8, 0.3);
   if (bug) { chase(bug, 0); return; }
+  const bird = near(game.birds, 0.7, 0.3);
+  if (bird) { walk(within(bird.x, bird.y, 2.3), () => { face(bird.x); watchBird(bird); }); return; }
   const n = game.neighbors.find((o) => Math.abs(o.x - x) < 0.6 && y < o.y + 0.25 && y > o.y - 1.5);
   if (n) {
     n.hold = 12;
@@ -202,6 +207,11 @@ function enter(b) {
   if (b.kind === 'quickly') { openQuickly(); return; }
   if (b.kind === 'depot') { openDepot(); return; }
   if (b.kind === 'phoenix') { openPhoenix(); return; }
+  if (b.kind === 'scoops') { openScoops(); return; }
+  if (b.kind === 'cinema') { openCinema(); return; }
+  if (b.kind === 'candy') { openCandy(); return; }
+  if (b.kind === 'feed') { openFeed(); return; }
+  if (b.kind === 'jokes') { openJokes(); return; }
   const n = game.neighbors.find((o) => o.id === b.who);
   toast(`${NEIGHBORS[b.who].name} is out for a walk.`, portrait(b.who));
   if (n && Math.hypot(n.x - game.me.x, n.y - game.me.y) < 3) { n.hold = 6; n.path = []; }
@@ -217,7 +227,7 @@ function follow(o, speed, dt) {
   }
 }
 // The train rolls in behind the depot, waits, and leaves the way it was going.
-const STOP = 17.5;
+const STOP = (PLATFORM[0] + PLATFORM[2] + 1) / 2;
 function runTrain(dt) {
   if (!game.train) {
     if ((game.nextTrain -= dt) > 0) return;
@@ -243,7 +253,7 @@ export function step(dt) {
   if ((nextCheck -= dt) <= 0) { nextCheck = 5; newDay(); hud(); }
   if ((nextShell -= dt) <= 0) {
     nextShell = 60;
-    if (game.save.ground.filter((g) => ITEMS[g.i].kind === 'find').length < 6) {
+    if (game.save.ground.filter((g) => ITEMS[g.i].kind === 'find').length < 8) {
       const spot = any(game.world.sand.filter(([x, y]) => Math.hypot(x - game.me.x, y - game.me.y) > 5 && !game.save.ground.some((g) => g.x === x && g.y === y)));
       if (spot) game.save.ground.push({ i: any(Object.keys(ITEMS).filter((id) => ITEMS[id].kind === 'find')), x: spot[0], y: spot[1] });
     }
@@ -251,6 +261,7 @@ export function step(dt) {
   if (game.me.path.length) follow(game.me, game.me.boost > 0 ? 6.6 : 4.6, dt);
   if (game.me.boost > 0) game.me.boost -= dt;
   runTrain(dt);
+  stepBirds(dt);
   if (!game.me.path.length && game.me.then) { const go = game.me.then; game.me.then = null; go(); }
   if (game.marker && (game.marker.t += dt) > 0.7) game.marker = null;
 

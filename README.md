@@ -11,6 +11,11 @@ Read the one for the game you're working on. It says how the game works, what to
 
 Keep them up to date with the game. They stay out of `public/`, because everything in there is published.
 
+## Making a new one
+
+The `make-a-game` skill in `.claude/skills/` helps a kid design a game of their own, one question at a time, then build it and try it out.
+Start it in Claude Code with `/make-a-game`. Its `building.md` lists everything a new game has to be added to.
+
 ## What the games share
 
 - `public/` is the site. Each game's code is in `js/games/`; what the games share is in `js/`. `js/art.js` holds the pictures (Petaluma's own are in `island-art.js`), `js/common.js` the sounds, saving and shared buttons.
@@ -20,6 +25,10 @@ Keep them up to date with the game. They stay out of `public/`, because everythi
 - `js/scores.js` keeps players and the leaderboard; `js/players.js` is their buttons and dialogs. A game calls `started()`
   and `finished(board, score)`, and a page gets the buttons from `<div data-who>`.
 - `share/` holds the pictures link previews show, made by `node scripts/share.mjs`. Titles and descriptions are in each page's head.
+- `js/how.js` is the ? button: how this game works, in four short pages with something to try on each. `<button data-how="stack">` opens
+  `js/how/stack.js`; `js/how/home.js` is "How games are made", on the home page. `js/how/kit.js` has the pieces pages are made of, and
+  `css/how.css` their styles. The demos use the games' own rules where they can, and the words quote real numbers, so **when a game's rules
+  change, read its pages again**. A game asks `reading()` and listens for the `how` event, so that nothing moves meanwhile.
 - `js/scenes.js` draws the big pictures on the home page.
 - `css/games.css` is what every page shares; each page's own styles are in a file with its name, such as `css/sudoku.css`.
   A page loads only its own, so two games can use the same class name without upsetting each other.

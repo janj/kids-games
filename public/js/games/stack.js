@@ -1,4 +1,5 @@
 import { sounds } from '../common.js';
+import { reading } from '../how.js';
 import { finished, standing, standingText, started } from '../scores.js';
 import { COLS, HIDDEN, KINDS, ROWS, cells, newGame } from './stack-rules.js';
 import { theme } from '../theme.js';
@@ -292,6 +293,7 @@ board.addEventListener('pointerup', (e) => {
 board.addEventListener('pointercancel', () => { touch = null; });
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+document.addEventListener('how', () => { if (reading()) pause(); });
 $('pause').addEventListener('click', () => { sounds.tap(); pause(); });
 $('resume').addEventListener('click', resume);
 document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => start(b.dataset.mode === 'fast')));

@@ -15,7 +15,7 @@ All in `public/js/games/catch.js`, with `public/catch/index.html` and `public/cs
 | What | Where |
 | --- | --- |
 | Fruit needed in the slow game | `FULL` |
-| How fast fruit falls, how often boots come, and time between drops | `drop` |
+| How fast fruit falls, how often boots come, and time between drops | `drop`, and `catch-rules.js` for how they change with the score |
 | Basket and fruit size | `basketSize`, `itemSize` |
 | How close counts as a catch | the `item.y >= rim` line in `step` |
 | Sky and sun | `--catch-...` in `public/css/theme.css` |
@@ -29,3 +29,7 @@ All in `public/js/games/catch.js`, with `public/catch/index.html` and `public/cs
 ## Not checked yet
 
 - How it feels on a real iPad.
+
+## How it works, for players
+
+The ? button opens `public/js/how/catch.js`. How it gets harder is in `public/js/games/catch-rules.js`, which the pages use too. The words say it stops at 50 catches, that a pop is nine dots, and that a catch has a little extra room. The game stops while they are open.

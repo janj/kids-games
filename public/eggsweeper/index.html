@@ -24,7 +24,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/theme.css">
 <link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="/css/how.css">
 <link rel="stylesheet" href="/css/eggsweeper.css">
+<script type="module" src="/js/how.js"></script>
 <script type="module" src="/js/players.js"></script>
 <script type="module" src="/js/games/eggsweeper.js"></script>
 </head>
@@ -36,7 +38,10 @@
     <button type="button" data-level="medium">Medium</button>
     <button type="button" data-level="hard">Hard</button>
   </div>
-  <button class="round" id="sound" type="button" aria-label="Sound"></button>
+  <div class="corner">
+    <button class="round" type="button" data-how="eggsweeper" aria-label="How this game works" data-art="ask"></button>
+    <button class="round" id="sound" type="button" aria-label="Sound"></button>
+  </div>
 </header>
 <main class="yard">
   <div id="field"><div id="board" role="group" aria-label="Hay with rotten eggs hidden in it"></div></div>

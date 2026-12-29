@@ -19,6 +19,7 @@ export function paintArt(root = document) {
 // Sounds are made in code: PageSpots doesn't host audio files.
 let audio;
 let muted = load('muted', false);
+export const isMuted = () => muted;
 function wake() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return;

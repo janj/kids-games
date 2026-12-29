@@ -54,3 +54,7 @@ Pieces only turn clockwise, so a twist fits gaps with the overhang on the left, 
 - Whether drag, tap and flick feel right on a real iPad.
 - Whether the bonus words are easy to read in play, or get in the way.
 - Whether "Speeds up" gets fast too soon.
+
+## How it works, for players
+
+The ? button opens `public/js/how/stack.js`. The board, pieces, bag and row speed come from `stack-rules.js`. The words mention the 83% speed-up, the seven nudges and at most 12 pieces between bars. Opening it pauses the game.

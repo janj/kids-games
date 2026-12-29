@@ -36,3 +36,7 @@ boards are thrown away. The test prints how long. `HOLD` in `eggsweeper.js` is h
 
 - Whether holding to flag feels right on a real iPad.
 - Whether the three levels suit the players.
+
+## How it works, for players
+
+The ? button opens `public/js/how/eggsweeper.js`. The pages use `counts`, `clear` and `solvable`, so they show what the game really does. The clock stops while they are open.

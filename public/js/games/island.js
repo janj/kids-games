@@ -1,10 +1,13 @@
 // Starts Petaluma, runs every frame and listens for touches. README.md lists the other files, all named island- from when it was one.
 import { sounds } from '../common.js';
+import { reading } from '../how.js';
 import { markup } from './island-art.js';
 import { RING, canvas, draw, fit, ringSize } from './island-draw.js';
 import { openBag, openBook } from './island-menus.js';
 import { step, stopCast, stopNet, stroll, tapDown } from './island-play.js';
 import { room, roomDown, roomMove, roomUp } from './island-room.js';
+import { round, shift } from './island-counter.js';
+import { cone } from './island-scoops.js';
 import { show } from './island-show.js';
 import { press, roll, skate } from './island-skate.js';
 import { $, game, saveNow } from './island-state.js';
@@ -16,7 +19,7 @@ function frame(now) {
   const dt = game.last ? Math.min(0.05, (now - game.last) / 1000) : 0;
   game.last = now;
   if (game.scene === 'title') return;
-  if (game.scene === 'island' && sheet.hidden && dt) step(dt);
+  if (game.scene === 'island' && sheet.hidden && dt && !reading()) step(dt);
   if (sheet.hidden || dt === 0) draw();
 }
 
@@ -56,7 +59,7 @@ requestAnimationFrame(frame);
 // For play-testing on this Mac only; never on the real site.
 if (location.hostname === 'localhost') {
   window.island = {
-    get s() { return game.save; }, get world() { return game.world; }, get me() { return game.me; }, get fish() { return game.fish; }, get bugs() { return game.bugs; }, get neighbors() { return game.neighbors; },
+    get s() { return game.save; }, get world() { return game.world; }, get me() { return game.me; }, get fish() { return game.fish; }, get bugs() { return game.bugs; }, get birds() { return game.birds; }, get cone() { return cone; }, get shift() { return shift; }, get round() { return round; }, get neighbors() { return game.neighbors; },
     get casting() { return game.casting; }, get netting() { return game.netting; }, get train() { return game.train; }, get away() { return game.away; }, get show() { return show; }, get skate() { return skate; }, press, roll, get scene() { return game.scene; }, ringSize, RING, room, step,
     screen: (x, y) => [(x - game.cam.x) * game.unit + game.width / 2, (y - game.cam.y) * game.unit + game.height / 2],
   };

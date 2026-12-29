@@ -2,13 +2,14 @@
 import { sounds } from '../common.js';
 import { portrait } from './island-art.js';
 import { FLOORS, FURNITURE, ITEMS, KINDS, NEIGHBORS, WALLS } from './island-data.js';
+import { choosePrank, hasPrank } from './island-shops.js';
 import { any, game, saveSoon } from './island-state.js';
 import { a, button, closeSheet, el, goal, hud, openSheet, pic, price, toast } from './island-ui.js';
 
 const fill = (line, item) => line.replaceAll('{me}', game.save.name).replaceAll('{isle}', game.save.island).replaceAll('{item}', item ? ITEMS[item].name.toLowerCase() : '');
 const hearts = (n) => { const s = el('span', { className: 'hearts', ariaLabel: `${n} of 5 hearts` }); for (let i = 0; i < 5; i++) s.append(el('i', { className: i < n ? 'full' : '' }, '♥')); return s; };
-function bubble(id, words, ...buttons) {
-  openSheet(el('div', { className: 'talk' }, pic(portrait(id), 'pic face-pic'), el('div', {}, el('h2', {}, NEIGHBORS[id].name, hearts(game.save.friends[id].hearts)), el('p', {}, words), el('div', { className: 'row' }, buttons))), { className: 'low' });
+export function bubble(id, words, ...buttons) {
+  openSheet(el('div', { className: 'talk' }, pic(portrait(id), 'pic face-pic'), el('div', {}, el('h2', {}, NEIGHBORS[id].name, hearts(game.save.friends[id].hearts)), el('p', {}, words), el('div', { className: 'row' }, buttons.flat()))), { className: 'low' });
 }
 let lastLine = '';
 export function talk(id) {
@@ -16,7 +17,7 @@ export function talk(id) {
   const f = game.save.friends[id];
   const lines = [...n.lines, ...(game.night ? n.night : [])].filter((l) => l !== lastLine);
   lastLine = any(lines);
-  bubble(id, fill(lastLine), !f.done && button('Need anything?', () => favor(id)), button('Tell me more', () => talk(id), 'btn plain'), button('Bye!', closeSheet, 'btn plain'));
+  bubble(id, fill(lastLine), !f.done && button('Need anything?', () => favor(id)), button('Tell me more', () => talk(id), 'btn plain'), hasPrank() && button('Try a joke', () => choosePrank(id), 'btn plain'), button('Bye!', closeSheet, 'btn plain'));
 }
 function favor(id) {
   const n = NEIGHBORS[id];

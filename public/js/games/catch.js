@@ -1,7 +1,9 @@
 import { loadImages, svg } from '../art.js';
 import { sounds } from '../common.js';
+import { reading } from '../how.js';
 import { finished, standing, standingText, started } from '../scores.js';
 import { theme } from '../theme.js';
+import { bootChance, dropGap, fallSpeed } from './catch-rules.js';
 
 const FRUIT = ['apple', 'pear', 'strawberry'];
 const FULL = 20; // the slow game ends when the basket is full
@@ -80,8 +82,8 @@ function finish() {
 
 function drop() {
   const size = itemSize();
-  const boot = mode === 'fast' && score >= 3 && Math.random() < Math.min(0.4, 0.2 + score * 0.004);
-  const speedUp = mode === 'fast' ? Math.min(2.1, 1 + score * 0.022) : 0.62;
+  const boot = mode === 'fast' && Math.random() < bootChance(score);
+  const speedUp = mode === 'fast' ? fallSpeed(score) : 0.62;
   items.push({
     name: boot ? 'boot' : FRUIT[Math.floor(Math.random() * FRUIT.length)],
     x: size / 2 + Math.random() * (width - size),
@@ -90,7 +92,7 @@ function drop() {
     angle: Math.random() * 6,
     spin: (Math.random() - 0.5) * 2,
   });
-  nextDrop = mode === 'fast' ? Math.max(0.42, 1.05 - score * 0.013) : 1.35;
+  nextDrop = mode === 'fast' ? dropGap(score) : 1.35;
 }
 function burst(x, y, color) {
   for (let i = 0; i < 9; i++) bits.push({ x, y, vx: (Math.random() - 0.5) * 380, vy: -Math.random() * 320 - 60, life: 0.6, color });
@@ -183,7 +185,7 @@ function draw() {
 }
 
 function run() {
-  if (running || !mode) return;
+  if (running || !mode || reading()) return;
   running = true;
   last = performance.now();
   cancelAnimationFrame(request); // never two loops after a quick pause
@@ -212,6 +214,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) running = false;
   else run();
 });
+document.addEventListener('how', () => { if (reading()) running = false; else run(); });
 document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => start(b.dataset.mode)));
 
 parade.innerHTML = FRUIT.map((n) => `<span>${svg(n)}</span>`).join('');

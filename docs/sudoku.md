@@ -36,3 +36,7 @@ is harder, and can take longer to make. The test prints how long each level take
 
 - Whether the four levels suit the players.
 - Whether notes are easy to read on a real iPad.
+
+## How it works, for players
+
+The ? button opens `public/js/how/sudoku.js`. The pages use `solve`, `makePuzzle` and `LEVELS`. The ten tricks are described in `TRICKS`, one for each of `STEPS`, so add a new one there too.

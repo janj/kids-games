@@ -1,6 +1,6 @@
 globalThis.getComputedStyle=()=>({getPropertyValue:()=>'#000000'});
 globalThis.localStorage={getItem:()=>null,setItem(){}}; globalThis.document={documentElement:null,querySelectorAll:()=>[],querySelector:()=>null,addEventListener(){}}; globalThis.addEventListener=()=>{}; globalThis.isSecureContext=false; globalThis.window=globalThis;
-const {makeWorld,W,H}=await import('../public/js/island-world.js'); const {clean,toCode,fromCode}=await import('../public/js/island-save.js');
+const {makeWorld,W,H}=await import('../public/js/games/island-world.js'); const {clean,toCode,fromCode}=await import('../public/js/games/island-save.js');
 for(const flip of [false,true]){const w=makeWorld(flip); const L=new Set(w.land.map(([x,y])=>y*W+x)); let walk=0; for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(w.walkable(x,y))walk++;
  const doors=w.buildings.every(b=>{const[x,y]=w.door(b);return L.has(y*W+x)}); const near=(x,y,r)=>w.land.some(([a,b])=>Math.hypot(a-x,b-y)<=r);
  console.log({flip,trees:w.trees.length,fruit:w.trees.filter(t=>t.fruit).length,walk,land:w.land.length,sand:w.sand.length,grass:w.grass.length,doors,treesReach:w.trees.every(t=>near(t.x,t.y,1.5)),fishing:w.fishing.length,pond:w.fishing.filter(f=>f[2]=='pond').length,fishReach:w.fishing.every(f=>near(f[0],f[1],2.4))});

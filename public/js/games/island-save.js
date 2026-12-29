@@ -1,5 +1,5 @@
 import { FLOORS, FURNITURE, GOALS, ITEMS, NEIGHBORS, SHIRTS, SPECIES, WALLS } from './island-data.js';
-import { load, save } from './common.js';
+import { load, save } from '../common.js';
 import { H, W } from './island-world.js';
 
 export const ROOM_W = 9;

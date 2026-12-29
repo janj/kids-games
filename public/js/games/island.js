@@ -2,8 +2,8 @@ import { FLOORS, FURNITURE, GOALS, ITEMS, KINDS, NEIGHBORS, SHIRTS, SPECIES, WAL
 import { bitmap, markup, portrait } from './island-art.js';
 import { H, W, makeWorld } from './island-world.js';
 import { ROOM_H, ROOM_W, clean, fromCode, readSlot, toCode, writeSlot } from './island-save.js';
-import { sounds } from './common.js';
-import { theme } from './theme.js';
+import { sounds } from '../common.js';
+import { theme } from '../theme.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('view');

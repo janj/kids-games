@@ -1,6 +1,6 @@
-import { ART } from './art.js';
+import { ART } from '../art.js';
 import { NEIGHBORS, SHIRTS } from './island-data.js';
-import { paint } from './theme.js';
+import { paint } from '../theme.js';
 
 const line = (d, color, width) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const dot = (x, y, r, color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;

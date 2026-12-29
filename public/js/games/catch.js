@@ -1,7 +1,7 @@
-import { loadImages, svg } from './art.js';
-import { sounds } from './common.js';
-import { finished, standing, standingText, started } from './scores.js';
-import { theme } from './theme.js';
+import { loadImages, svg } from '../art.js';
+import { sounds } from '../common.js';
+import { finished, standing, standingText, started } from '../scores.js';
+import { theme } from '../theme.js';
 
 const FRUIT = ['apple', 'pear', 'strawberry'];
 const FULL = 20; // the slow game ends when the basket is full

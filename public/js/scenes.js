@@ -1,6 +1,6 @@
 // The big pictures on the home page and behind Island's title, 400 x 220 and cropped to fit.
 import { ART } from './art.js';
-import { picture } from './island-art.js';
+import { picture } from './games/island-art.js';
 import { paint } from './theme.js';
 
 const line = (d, color, width) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;

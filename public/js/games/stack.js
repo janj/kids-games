@@ -1,7 +1,7 @@
-import { sounds } from './common.js';
-import { finished, standing, standingText, started } from './scores.js';
+import { sounds } from '../common.js';
+import { finished, standing, standingText, started } from '../scores.js';
 import { COLS, HIDDEN, KINDS, ROWS, cells, newGame } from './stack-rules.js';
-import { theme } from './theme.js';
+import { theme } from '../theme.js';
 
 const $ = (id) => document.getElementById(id);
 const board = $('board');

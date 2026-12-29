@@ -1,5 +1,5 @@
 // Sudoku: the puzzle maker first, then real taps on the page (needs scripts/serve.py running).
-import { LEVELS, PEERS, makePuzzle, solve } from '../public/js/sudoku-rules.js';
+import { LEVELS, PEERS, makePuzzle, solve } from '../public/js/games/sudoku-rules.js';
 const ok = (name, pass, more = '') => { console.log(pass ? 'ok  ' : 'FAIL', name, more); if (!pass) process.exitCode = 1; };
 
 // Counts answers by trying everything, sharing no code with the puzzle maker's own solver.

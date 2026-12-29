@@ -1,6 +1,6 @@
-import { FRIENDS, svg } from './art.js';
-import { load, save, sounds } from './common.js';
-import { finished, standing, standingText, started } from './scores.js';
+import { FRIENDS, svg } from '../art.js';
+import { load, save, sounds } from '../common.js';
+import { finished, standing, standingText, started } from '../scores.js';
 
 const GAP = 14;
 const table = document.querySelector('#table');

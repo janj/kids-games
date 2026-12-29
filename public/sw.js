@@ -4,8 +4,8 @@
 const CACHE = 'kids-games';
 const FILES = [
   '/', '/draw/', '/match/', '/catch/', '/stack/', '/sudoku/', '/island/',
-  '/css/theme.css', '/css/games.css', '/css/island.css', '/js/theme.js', '/js/art.js', '/js/scenes.js', '/js/common.js', '/js/draw.js', '/js/match.js', '/js/catch.js', '/js/scores.js', '/js/players.js', '/js/stack.js', '/js/stack-rules.js', '/js/sudoku.js', '/js/sudoku-rules.js',
-  '/js/island.js', '/js/island-art.js', '/js/island-data.js', '/js/island-save.js', '/js/island-world.js',
+  '/css/theme.css', '/css/games.css', '/css/island.css', '/js/theme.js', '/js/art.js', '/js/scenes.js', '/js/common.js', '/js/games/draw.js', '/js/games/match.js', '/js/games/catch.js', '/js/scores.js', '/js/players.js', '/js/games/stack.js', '/js/games/stack-rules.js', '/js/games/sudoku.js', '/js/games/sudoku-rules.js',
+  '/js/games/island.js', '/js/games/island-art.js', '/js/games/island-data.js', '/js/games/island-save.js', '/js/games/island-world.js',
   '/site.webmanifest', '/icons/icon-180.png', '/icons/icon-512.png',
 ];
 

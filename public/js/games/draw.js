@@ -1,5 +1,5 @@
-import { FRIENDS, loadImages, svg } from './art.js';
-import { load, save, sounds } from './common.js';
+import { FRIENDS, loadImages, svg } from '../art.js';
+import { load, save, sounds } from '../common.js';
 
 const PAPER = '#ffffff';
 const COLORS = [

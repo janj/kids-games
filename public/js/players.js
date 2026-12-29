@@ -1,8 +1,8 @@
 // The "who's playing" button, the player picker and the leaderboard.
 import { svg } from './art.js';
 import { sounds } from './common.js';
-import { ITEMS } from './island-data.js';
-import { readSlot } from './island-save.js';
+import { ITEMS } from './games/island-data.js';
+import { readSlot } from './games/island-save.js';
 import { BOARDS, MAX_PLAYERS, addPlayer, choose, claim, everyone, nameOf, playing, removePlayer, rename, standing, top } from './scores.js';
 import { theme } from './theme.js';
 

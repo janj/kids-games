@@ -1,4 +1,4 @@
-import { load, save, sounds } from './common.js';
+import { load, save, sounds } from '../common.js';
 import { LEVELS, PEERS, makePuzzle } from './sudoku-rules.js';
 
 const $ = (id) => document.getElementById(id);

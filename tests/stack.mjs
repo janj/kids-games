@@ -1,5 +1,5 @@
 // Plays Stack: the rules on their own first, then the page with real touches.
-import { COLS, ROWS, HIDDEN, KINDS, cells, newGame } from '../public/js/stack-rules.js';
+import { COLS, ROWS, HIDDEN, KINDS, cells, newGame } from '../public/js/games/stack-rules.js';
 const ok = (name, pass, more = '') => { console.log(pass ? 'ok  ' : 'FAIL', name, more); if (!pass) process.exitCode = 1; };
 const seeded = (n) => () => ((n = (n * 1103515245 + 12345) % 2147483648) / 2147483648);
 { const g = newGame(true, seeded(5)); const seen = []; for (let i = 0; i < 14; i++) { seen.push(g.piece.kind); g.grid.forEach((r) => r.fill(null)); g.drop(); } ok('every shape once per bag', new Set(seen.slice(0, 7)).size === 7 && new Set(seen.slice(7)).size === 7); }

@@ -184,6 +184,7 @@ All of these start in `island-data.js`.
   which have fruit until the next day.
 - **Trees vanish or hide without a word.** One that isn't on grass is left out, and one under a building stays there. No test notices either.
 - **The unit test doesn't look at building pictures.** A place without one passes it, so always look at the page.
+- **`toast()` can't be seen while the keyboard is up**, because Safari slides the top of the page away. In a dialog with a text box, write next to the box instead (`trouble` in `island-title.js`); anything lower down can be under the keyboard.
 - **No inline scripts or styles.** The site's security policy blocks them. Set styles from code (`node.style.x = ...`) or in `public/css/island.css`.
 - **Colors** in pictures are `$name` from `public/css/theme.css`, or `#rrggbb`.
 - **The home page's picture of the town** is in `public/js/scenes.js`, and the link previews are made from it.
@@ -234,7 +235,6 @@ On a real iPad, with real players:
 - whether the bigger map (56 by 49 squares) runs smoothly and looks sharp enough; `k` in `paintGround` is its sharpness
 - whether stacking scoops, the snack counter and weighing candy are too easy or too hard
 - whether birds are easy to notice and tap
-- whether the keyboard covers the name boxes or the "Move in!" button
 
 ## Ideas
 

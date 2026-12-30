@@ -35,12 +35,19 @@ function play(which, state) {
 }
 export function leave() { saveNow(); game.scene = 'title'; game.save = null; game.slot = 0; game.casting = game.netting = game.train = game.trip = null; game.away = false; $('hint').hidden = $('toast').hidden = $('tray').hidden = true; closeSheet(); titlePage(); $('hud').hidden = true; $('bar').hidden = false; draw(); }
 
+// Says what's wrong inside the dialog, until something is typed. The keyboard pushes the top of the page, where toast() writes, out of sight.
+function trouble(...boxes) {
+  const problem = el('p', { className: 'wrong', role: 'alert' });
+  for (const box of boxes) box.addEventListener('input', () => { problem.textContent = ''; });
+  return problem;
+}
 function newIsland(which) {
   const look = { species: which === 1 ? 'cat' : 'panda', shirt: SHIRTS[which === 1 ? 4 : 0] };
   const preview = el('div', { className: 'preview' });
   const choices = el('div', {});
   const name = el('input', { type: 'text', maxLength: 14, autocomplete: 'off', id: 'me-name' });
   const isle = el('input', { type: 'text', maxLength: 14, autocomplete: 'off', id: 'isle-name' });
+  const problem = trouble(name, isle);
   const show = () => {
     preview.replaceChildren(pic(`animal:${look.species}:${look.shirt}`, 'pic huge'));
     choices.replaceChildren(
@@ -52,21 +59,28 @@ function newIsland(which) {
   openSheet(el('div', { className: 'maker' }, el('h2', {}, 'Who’s moving in?'), preview, choices,
     el('label', { htmlFor: 'me-name' }, 'Your name (a nickname is great)', name), el('label', { htmlFor: 'isle-name' }, 'Name your house', isle),
     el('div', { className: 'row' }, button('Move in!', () => {
-      if (!name.value.trim() || !isle.value.trim()) { toast('Fill in both names first.'); (name.value.trim() ? isle : name).focus(); return; }
+      if (!name.value.trim() || !isle.value.trim()) {
+        const empty = name.value.trim() ? isle : name;
+        problem.textContent = 'Fill in both names first.';
+        empty.before(problem); // Safari keeps the box in view, but the button can be under the keyboard
+        empty.focus();
+        return;
+      }
       play(which, clean({ name: name.value, island: isle.value, look, coins: 100, own: { bed: 1, table: 1 }, room: { items: [{ f: 'bed', x: 0, y: 0 }, { f: 'table', x: 4, y: 2 }] } }));
     }))), { className: 'tall' });
 }
 function backup(which) {
   const state = readSlot(which);
   const area = el('textarea', { rows: 4, spellcheck: false, ariaLabel: 'Backup code', value: state ? toCode(state) : '' });
+  const problem = trouble(area);
   openSheet(el('div', {}, el('h2', {}, state ? 'Back up this house' : 'Bring a house back'),
-    el('p', {}, state ? 'Copy this code into Notes to keep a safe copy of the house as it is now. To bring a house back, paste its code here instead.' : 'Paste a backup code here.'), area,
+    el('p', {}, state ? 'Copy this code into Notes to keep a safe copy of the house as it is now. To bring a house back, paste its code here instead.' : 'Paste a backup code here.'), area, problem,
     el('div', { className: 'row' }, state && button('Copy the code', async () => {
       area.value = toCode(state);
       try { await navigator.clipboard.writeText(area.value); toast('Copied! Now paste it into Notes.'); } catch { area.select(); toast('Press Copy to copy the code.'); }
     }), button('Use this code', () => {
       const next = fromCode(area.value);
-      if (!next) { sounds.oops(); toast('That code isn’t right. Copy all of it and try again.'); return; }
+      if (!next) { sounds.oops(); problem.textContent = 'That code isn’t right. Copy all of it and try again.'; return; }
       const go = () => { writeSlot(which, next); closeSheet(); titlePage(); toast(`Welcome back to ${next.island} House!`); };
       if (state) sure(`Replace ${state.island} House with ${next.island} House from this code?`, 'Replace it', go); else go();
     }, 'btn plain'), state && button('Erase this house', () => sure(`Erase ${state.island} House for good? This can’t be undone.`, 'Erase it', () => { localStorage.removeItem(`island-${which}`); closeSheet(); titlePage(); }), 'btn plain'))));

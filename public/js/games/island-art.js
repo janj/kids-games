@@ -271,6 +271,7 @@ export const portrait = (id) => `animal:${NEIGHBORS[id].species}:${NEIGHBORS[id]
 
 // Drawn once into a bitmap: Safari redraws SVG pictures slowly every frame.
 const bitmaps = new Map();
+let waits = [];
 export function bitmap(id) {
   if (bitmaps.has(id)) return bitmaps.get(id);
   const [w, h] = picture(id);
@@ -279,7 +280,18 @@ export function bitmap(id) {
   canvas.height = h * 2.6;
   bitmaps.set(id, canvas);
   const img = new Image();
-  img.onload = () => canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+  waits.push(new Promise((done) => {
+    img.onload = () => { canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); done(); };
+    img.onerror = done;
+  }));
   img.src = 'data:image/svg+xml,' + encodeURIComponent(markup(id));
   return canvas;
+}
+// A bitmap is empty until its picture has loaded. This waits for all those asked for so far.
+export const bitmapsReady = () => Promise.all(waits);
+// Lets go of them all. bitmap() makes them again when they are next needed, so don't keep one around.
+export function freeBitmaps() {
+  for (const canvas of bitmaps.values()) canvas.width = canvas.height = 0; // Safari frees it at once this way
+  bitmaps.clear();
+  waits = [];
 }

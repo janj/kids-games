@@ -171,7 +171,8 @@ All of these start in `island-data.js`.
 
 ## Traps
 
-- **The painted map is thrown away when the page is left**, to save the iPad's memory, and `draw()` paints it again. Don't count on `game.ground` being there.
+- **The painted map, the pictures and the screen are thrown away when the page is left**, to save the iPad's memory (about 65 MB), and made again
+  when it comes back (`comeBack` in `island-draw.js`). Don't count on `game.ground` being there, and call `bitmap(id)` each time instead of keeping what it returns.
 - **A new neighbor breaks saves already opened that day.** Their `ask` is empty until the next day, because `newDay()` only hands out
   favors when the date changes, and the bag page then fails on the missing item. Give out missing favors on every run of that check
   before adding a neighbor.

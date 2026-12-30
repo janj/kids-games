@@ -32,10 +32,16 @@ try {
   await begin(b, '/island/?month=12&hour=14'); await click('Move in!'); await wait(500);
   const look = "(()=>{const c=document.querySelector('#view');const p=document.createElement('canvas');p.width=c.width;p.height=c.height;const g=p.getContext('2d',{willReadFrequently:true});g.drawImage(c,0,0);const d=g.getImageData(0,0,c.width,c.height).data;const s=new Set();for(let i=0;i<d.length;i+=4004)s.add(d[i]+','+d[i+1]+','+d[i+2]);return s.size})()";
   const before = await run(look);
-  // Keeps hold of the map by watching what is drawn, to see that it is emptied.
-  await run("(()=>{const c=document.querySelector('#view').getContext('2d'),d=c.drawImage;c.drawImage=function(i,...a){if(i.width>2000)window.map=i;return d.call(this,i,...a)};return 0})()"); await wait(200);
-  await run("window.old=map;0"); const big = await run('old.width');
-  await run("dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));0"); await wait(300); const after = await run(look);
-  ok("leaving frees Petaluma's map", big > 2000 && await run('old.width===0&&map!==old'), `${big} wide before`);
-  ok("Petaluma's map comes back", before > 5 && after > before / 2, `${before} colors, then ${after}`); await b.shot('map-back');
+  // Keeps hold of the map and pictures by watching what is drawn, to see that they are emptied.
+  await run("(()=>{window.drawn=new Set();const c=document.querySelector('#view').getContext('2d'),d=c.drawImage;c.drawImage=function(i,...a){drawn.add(i);return d.call(this,i,...a)};return 0})()"); await wait(200);
+  // Behind an open sheet the town stands still, so it should come back exactly the same.
+  await click('Bag'); await wait(300);
+  const pixels = "document.querySelector('#view').toDataURL()";
+  await run(`window.was=${pixels};window.old=[...drawn];0`); const big = await run('Math.max(...old.map(c=>c.width))');
+  await run("dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));0"); await wait(300);
+  ok("leaving frees Petaluma's map, pictures and screen", big > 2000 && await run("old.length>5&&[...drawn].every(c=>c.width===0)&&document.querySelector('#view').width===0"), `${await run('old.length')} canvases, the widest ${big}`);
+  await run("dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));0"); await wait(500); const after = await run(look);
+  ok('they come back behind an open sheet', await run(`${pixels}===was`) && after > 5, `${before} colors, then ${after}`); await b.shot('map-back');
+  await click('Close'); await run('drawn.clear()'); await wait(300);
+  ok('and the town carries on', await run('drawn.size>5&&[...drawn].every(c=>c.width>0)'));
 } finally { b.close(); }

@@ -1,6 +1,6 @@
 // Paints everything on the canvas: the island, who is on it, and the house.
 import { theme } from '../theme.js';
-import { bitmap, portrait } from './island-art.js';
+import { bitmap, bitmapsReady, freeBitmaps, portrait } from './island-art.js';
 import { FLOORS, FURNITURE, ITEMS, WALLS } from './island-data.js';
 import { chosen, drag, free, room, roomBox, roomOrder } from './island-room.js';
 import { ROOM_H, ROOM_W } from './island-save.js';
@@ -10,13 +10,24 @@ import { ACROSS, BOATS, FOOTBRIDGE, H, LAMPS, PLATFORM, POND, RAIL, UP, W, river
 export const canvas = $('view');
 const ctx = canvas.getContext('2d');
 
-// The painted map is about 30 MB. Safari can keep a page in memory after it is left, so let go of the map; draw() paints it
-// again if the page comes back.
+// The painted map, the pictures and the screen are about 65 MB. Safari can keep a page in memory after it is left, so let go
+// of them all. With no width, draw() does nothing until the page comes back.
+let left = false;
 addEventListener('pagehide', () => {
-  if (!game.ground) return;
-  game.ground.width = game.ground.height = 0; // Safari frees it at once this way
+  left = true;
+  if (game.ground) game.ground.width = game.ground.height = 0; // Safari frees it at once this way
   game.ground = null;
+  freeBitmaps();
+  canvas.width = canvas.height = game.width = 0;
 });
+function comeBack() {
+  if (!left || document.hidden) return;
+  left = false;
+  fit();
+  bitmapsReady().then(draw); // behind an open sheet nothing else would draw again
+}
+addEventListener('pageshow', comeBack);
+document.addEventListener('visibilitychange', comeBack); // in case pageshow never comes
 
 export function paintGround() {
   const k = 52; // bigger is sharper, but iPads run short of memory for very large canvases

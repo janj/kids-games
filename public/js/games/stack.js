@@ -1,4 +1,5 @@
 import { sounds } from '../common.js';
+import { remember } from '../errors.js';
 import { reading } from '../how.js';
 import { finished, standing, standingText, started } from '../scores.js';
 import { COLS, HIDDEN, KINDS, ROWS, cells, newGame } from './stack-rules.js';
@@ -15,6 +16,7 @@ let left = 0;
 let top = 0;
 let request = 0;
 let last = 0;
+let failed = 0; // frames in a row that went wrong
 let cheer = null; // the words over the board after a clear
 
 function sharp(canvas) {
@@ -132,7 +134,7 @@ function drawCheer() {
 }
 function fit() {
   const [, w, h] = sharp(board);
-  unit = Math.floor(Math.min((w - 12) / COLS, (h - 12) / ROWS));
+  unit = Math.max(1, Math.floor(Math.min((w - 12) / COLS, (h - 12) / ROWS)));
   left = Math.round((w - unit * COLS) / 2);
   top = Math.round((h - unit * ROWS) / 2);
   shown = '';
@@ -150,6 +152,17 @@ function heard(what) {
 }
 function frame(now) {
   if (!game || paused || game.over) return;
+  request = requestAnimationFrame(frame); // first, so that an error below can't stop the game
+  try {
+    play(now);
+    failed = 0;
+  } catch (error) {
+    remember(error);
+    if (game.over) $('menu').hidden = false;
+    else if (++failed >= 30) { failed = 0; pause(); } // it isn't passing, so don't let the game run on unseen
+  }
+}
+function play(now) {
   const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
   last = now;
   if (cheer && (cheer.t += dt) >= CHEER) cheer = null;
@@ -157,7 +170,6 @@ function frame(now) {
   heard(game.step(dt));
   panels();
   draw();
-  request = requestAnimationFrame(frame);
 }
 function run() {
   cancelAnimationFrame(request);
@@ -183,11 +195,11 @@ function showResult() {
 }
 function finish() {
   cheer = null;
-  finished(boardId(), game.score);
-  showResult();
   $('resume').hidden = true;
   $('modes').hidden = false;
   $('menu').hidden = false;
+  finished(boardId(), game.score);
+  showResult();
   sounds.oops();
 }
 // Switching players on the result screen moves the score, so the words change too.

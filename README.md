@@ -29,6 +29,10 @@ Start it in Claude Code with `/make-a-game`. Its `building.md` lists everything 
   `js/how/stack.js`; `js/how/home.js` is "How games are made", on the home page. `js/how/kit.js` has the pieces pages are made of, and
   `css/how.css` their styles. The demos use the games' own rules where they can, and the words quote real numbers, so **when a game's rules
   change, read its pages again**. A game asks `reading()` and listens for the `how` event, so that nothing moves meanwhile.
+- `js/errors.js` remembers the last five errors, only on the device. Tap the version in the corner of the home page to read them
+  (`js/problems.js`). An app that Safari closes, or that runs out of memory, leaves nothing there.
+- Double-tap zoom is off: `touch-action` in `css/games.css`, and a check in `js/common.js`. Anything that scrolls needs its own
+  `touch-action: pan-x` or `pan-y`, because Safari starts over at a scrolling area.
 - `js/scenes.js` draws the big pictures on the home page.
 - `css/games.css` is what every page shares; each page's own styles are in a file with its name, such as `css/sudoku.css`.
   A page loads only its own, so two games can use the same class name without upsetting each other.

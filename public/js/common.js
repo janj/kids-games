@@ -1,3 +1,4 @@
+import './errors.js';
 import { svg } from './art.js';
 import './update.js';
 
@@ -69,4 +70,12 @@ if (soundButton) {
 
 // No pinch zoom or long-press menus in the middle of a game.
 document.addEventListener('gesturestart', (e) => e.preventDefault());
+// Nor double-tap zoom. The touch-action styles should be enough, but Safari has let some through. Stopping a touch
+// also stops its click, so buttons are left alone, except Stack's, which act as soon as they are touched.
+let lifted = -Infinity;
+document.addEventListener('touchend', (e) => {
+  const quick = e.timeStamp - lifted < 400;
+  lifted = e.timeStamp;
+  if (quick && e.cancelable && (e.target.closest('[data-act]') || !e.target.closest('button, a, input, textarea, label'))) e.preventDefault();
+}, { passive: false });
 document.addEventListener('contextmenu', (e) => { if (!e.target.closest('input, textarea')) e.preventDefault(); });

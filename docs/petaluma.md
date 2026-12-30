@@ -171,6 +171,7 @@ All of these start in `island-data.js`.
 
 ## Traps
 
+- **The painted map is thrown away when the page is left**, to save the iPad's memory, and `draw()` paints it again. Don't count on `game.ground` being there.
 - **A new neighbor breaks saves already opened that day.** Their `ask` is empty until the next day, because `newDay()` only hands out
   favors when the date changes, and the bag page then fails on the missing item. Give out missing favors on every run of that check
   before adding a neighbor.

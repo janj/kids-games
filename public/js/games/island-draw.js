@@ -10,6 +10,14 @@ import { ACROSS, BOATS, FOOTBRIDGE, H, LAMPS, PLATFORM, POND, RAIL, UP, W, river
 export const canvas = $('view');
 const ctx = canvas.getContext('2d');
 
+// The painted map is about 30 MB. Safari can keep a page in memory after it is left, so let go of the map; draw() paints it
+// again if the page comes back.
+addEventListener('pagehide', () => {
+  if (!game.ground) return;
+  game.ground.width = game.ground.height = 0; // Safari frees it at once this way
+  game.ground = null;
+});
+
 export function paintGround() {
   const k = 52; // bigger is sharper, but iPads run short of memory for very large canvases
   game.ground = game.ground ?? document.createElement('canvas');
@@ -138,6 +146,7 @@ export function draw() {
   ctx.fillStyle = theme(game.world ? `${game.season}-grass` : 'river');
   ctx.fillRect(0, 0, game.width, game.height);
   if (game.scene !== 'island' || !game.world) return;
+  if (!game.ground) paintGround();
   ctx.save();
   ctx.translate(game.width / 2, game.height / 2);
   ctx.scale(game.unit, game.unit);

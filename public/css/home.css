@@ -5,7 +5,7 @@
 .home h1 { font-size: clamp(38px, 8vmin, 72px); color: var(--paper-bright); padding: 0 70px 0 1vmin; }
 /* Low enough to stay clear of the dialogs. */
 .home .update { top: auto; bottom: calc(var(--bottom) + 20px); }
-#version { position: absolute; right: calc(var(--right) + 1vmin); bottom: 3px; font-size: 11px; line-height: 14px; color: var(--paper-bright); opacity: .7; }
+#version { position: absolute; right: calc(var(--right) + 1vmin); bottom: 0; padding: 8px 0 3px 12px; background: none; font-size: 11px; line-height: 14px; color: var(--paper-bright); opacity: .7; }
 .corner-right { position: absolute; z-index: 1; top: var(--top); right: var(--right); display: flex; gap: 10px; }
 .tiles { flex: 1; min-height: 0; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr)); gap: 2.2vmin; padding: 0 1vmin; }
 .tile { position: relative; min-height: 0; overflow: hidden; border-radius: var(--r-l); transition: transform .15s; grid-column: span 3; }

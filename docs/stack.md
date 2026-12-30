@@ -45,6 +45,8 @@ Pieces only turn clockwise, so a twist fits gaps with the overhang on the left, 
 
 ## Traps
 
+- `frame` asks for the next frame before doing anything else, and catches errors. Keep it that way: asked for last, one error froze the game.
+  After 30 bad frames in a row it pauses itself.
 - The leaderboard ids `stack-fast` and `stack-relaxed` are stored with the scores. Don't rename them.
 - Changing points or speed makes old scores unfair to compare with new ones.
 - A drag only moves the piece it started on (`touch.count`). Keep that, or one long drag throws the next piece around.

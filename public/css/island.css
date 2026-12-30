@@ -88,7 +88,7 @@
 .wanted { display: flex; justify-content: center; gap: 18px; min-height: 100px; margin: 12px 0; padding: 12px; border-radius: var(--r-m); background: var(--paper-bright); }
 .wanted.wrong { box-shadow: inset 0 0 0 4px var(--danger); }
 .wanted .given { opacity: .2; }
-.grid.snacks { grid-template-columns: repeat(3, 1fr); touch-action: manipulation; }
+.grid.snacks { grid-template-columns: repeat(3, 1fr); touch-action: pan-y; }
 .grid.snacks .cell { touch-action: none; }
 .scale { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 14px; padding: 12px; border-radius: var(--r-m); background: var(--paper-bright); }
 .scale p { margin: 2px 0; font-size: 21px; font-variant-numeric: tabular-nums; }

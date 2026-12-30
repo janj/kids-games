@@ -32,3 +32,7 @@ ok('everything in the new shops has a picture',[BIRDS,CANDIES,PRANKS,SNACKS,FURN
 ok('every place has its own picture',makeWorld().buildings.every(b=>b.who||b.kind==='home'||typeof picture(b.kind)[2]==='string'));
 ok('every neighbor has a reaction to every joke',Object.keys(NEIGHBORS).every(n=>Object.keys(PRANKS).every(p=>LAUGHS[n]?.[p])));
 ok('drinks and trips are checked too',odd.drinks.join()==='taro-boba'&&odd.trips.join()==='cotati'&&odd.best===100,JSON.stringify(odd.drinks));
+const {DICE,HEROES,LAST,MEETINGS}=await import('../public/js/games/island-quests.js');
+ok('every meeting has a picture and three whole ways',[...MEETINGS,...LAST].every(m=>typeof picture(m.pic)[2]==='string'&&m.name&&m.text&&m.ways.length===3&&m.ways.every(([a,n,b,c])=>a&&n>1&&n<=20&&b&&c))&&Object.values(HEROES).every(h=>h[2].length===3));
+const dicey=clean({dice:['grape','toString'],die:'grape',questBest:99,raceBest:50}), fresh=clean({die:'grape'});
+ok('dice are checked, and everyone has one',dicey.dice.join()==='cherry,grape'&&dicey.die==='grape'&&dicey.questBest===6&&dicey.raceBest===9&&fresh.dice.join()==='cherry'&&fresh.die==='cherry'&&Object.keys(DICE).length===6);

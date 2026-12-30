@@ -1,5 +1,6 @@
 import { ART } from '../art.js';
 import { NEIGHBORS, SHIRTS, TEAS } from './island-data.js';
+import { DICE } from './island-quests.js';
 import { paint } from '../theme.js';
 
 const line = (d, color, width) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -130,6 +131,16 @@ const jokes = shape('M6 34L204 24v126H6z', '$gold') + shape('M0 38L210 26v-12L0 
   + pane(16, 80, 62, 46) + pane(132, 80, 62, 46) + doorway(90, 80, 30, 70, '$go') + row(11, 6, 18, (x, i) => shape(`M${x} 66h18l-9 15z`, ['$red', '$blue-mid', '$leaf', '$pink'][i % 4])) + box(6, 134, 198, 16, '$orange')
   + dot(35, 106, 9, '#ffffff') + dot(58, 106, 9, '#ffffff') + dot(37, 108, 4.5, INK) + dot(56, 104, 4.5, INK) + line('M34 120c8 5 18 5 26 0', INK, 3)
   + line('M163 80v16', INK, 1.5) + dot(163, 104, 8, INK) + line('M155 100l-10-6M155 106l-11 2M156 110l-8 9M171 100l10-6M171 106l11 2M170 110l8 9', INK, 2);
+// Goblin Bros: dark green over brick, a big die over the door and games in the window.
+const d20 = (color, n) => shape('M50 3L91 27v46L50 97 9 73V27z', color) + shape('M50 3L91 27 76 66z', '#ffffff').replace('/>', ' opacity=".14"/>') + shape('M9 73l67-7 15 7-41 24z', INK).replace('/>', ' opacity=".25"/>')
+  + shape('M50 20L78 67H22z', '#ffffff').replace('/>', ' opacity=".16"/>') + line('M50 3v17M50 20L9 27M50 20l41 7M50 20L22 67M50 20l28 47M22 67h56M22 67L9 27M22 67L9 73M22 67l28 30M78 67L91 27M78 67l13 6M78 67L50 97', '#ffffff', 1.8).replace('/>', ' opacity=".55"/>') + words(n, 50, 60, 25, '#ffffff');
+const goblins = box(6, 26, 148, 132, '$brick', 1) + box(0, 18, 160, 10, '$linen', 1) + [22, 104].map((x) => pane(x, 40, 34, 26) + line(`M${x + 17} 40v26`, '$slate', 2)).join('') + `<g transform="translate(62 32) scale(.36)">${d20('$purple', 20)}</g>`
+  + box(4, 74, 152, 22, '$pine', 2) + words('GOBLIN BROS', 80, 91, 18, '$lamplight', 'letter-spacing="1"') + box(6, 96, 148, 62, '$go') + pane(16, 104, 44, 40) + pane(100, 104, 44, 40) + doorway(67, 102, 26, 56, '$wood-dark')
+  + [['$red', 18, 12], ['$blue', 31, 15], ['$gold', 47, 11]].map(([c, x, w]) => box(x, 126, w, 18, c, 1) + box(x + 2, 130, w - 4, 4, '$linen')).join('') + `<g transform="translate(102 121) scale(.23)">${d20('$crimson', 7)}</g><g transform="translate(120 121) scale(.23)">${d20('$blue', 12)}</g><g transform="translate(112 107) scale(.2)">${d20('$leaf', 3)}</g>`;
+// Poppy's: pale and sunny, with a poppy on the sign and toys in the window.
+const poppys = box(6, 26, 148, 132, '#f6dda3', 1) + box(0, 18, 160, 10, '#ffffff', 1) + [22, 104].map((x) => pane(x, 38, 34, 24) + line(`M${x + 17} 38v24`, '$orange', 2)).join('') + dot(80, 48, 17, '#ffffff') + `<g transform="translate(66 38) scale(.28)">${shape('M14 26c12-14 28-14 36-6 8-8 24-8 36 6-2 22-18 36-36 36S16 48 14 26z', '#ef8420') + dot(50, 46, 8, '#c75a12')}</g>`
+  + box(4, 70, 152, 24, '$blue-mid', 3) + words('POPPY’S', 80, 89, 20, '#ffffff', 'letter-spacing="3"') + awning(8, 94, 8, 18, '$orange', '#ffffff') + pane(16, 120, 42, 26) + pane(102, 120, 42, 26) + doorway(67, 114, 26, 44, '$red')
+  + [['$red', 18, 134], ['$blue-mid', 31, 134], ['$gold', 24, 122]].map(([c, x, y]) => box(x, y, 12, 12, c, 1)).join('') + dot(50, 139, 7, '$leaf') + line('M44 139h12', '#ffffff', 2) + dot(113, 128, 5, '#a4703f') + dot(127, 128, 5, '#a4703f') + dot(120, 136, 10, '#a4703f') + dot(117, 134, 1.6, INK) + dot(123, 134, 1.6, INK) + box(6, 150, 58, 8, '$blue-mid') + box(96, 150, 58, 8, '$blue-mid');
 // A small bird facing right: back, belly, head, and anything more.
 const bird = (back, belly, head, extra = '') => line('M44 78v14M56 78v14M38 93h10M50 93h10', '$wood-dark', 3.5) + shape('M32 58L4 66l4 10 32-4z', back) + oval(50, 62, 27, 19, back) + shape('M34 72c12 14 36 10 42-14-14 2-30 6-42 14z', belly) + dot(68, 40, 16, head) + shape('M82 36l15 6-15 5z', '$wood-dark') + dot(72, 37, 3, INK) + extra;
 // Two cars, nose at each end.
@@ -208,12 +219,31 @@ poppy: line('M50 54v42', '$leaf', 5) + shape('M50 94C36 84 28 74 22 76c4 12 14 2
   quail: bird('#75808c', '#c9b48c', '#3a3330', line('M58 44c4 10 16 12 22 4M56 32c6-6 16-6 22-1', '#ffffff', 3) + line('M68 25c0-8 4-14 12-13', INK, 4) + dot(82, 14, 5, INK) + line('M40 72l4 4M50 72l4 4M60 68l3 4', '$wood-dark', 2.5)),
   chicken: `<g transform="rotate(16 50 50)">${shape('M44 30c-18 14-24 40-14 52 8 8 28 8 36 0 10-12 2-38-12-52z', '#f3cf6a') + line('M42 84l-4 14M56 84l4 14', '$orange', 5) + dot(49, 20, 13, '#f3cf6a') + shape('M40 10c0-10 6-8 8-3 2-8 8-6 8 1 6-3 8 3 3 8z', '$red') + shape('M60 20l14 4-14 5z', '$orange') + dot(53, 18, 3.5, INK) + line('M30 46L16 62M68 46l14 14', '#e0b64c', 7)}</g>`,
   chest: box(8, 44, 84, 46, '#a4673a', 6) + shape('M8 48C8 14 92 14 92 48z', '#8a5230') + line('M24 24v66M76 24v66M8 48h84', '$gold', 6) + box(42, 42, 16, 20, '$gold', 4) + dot(50, 52, 3.5, INK),
+  // Who you meet at Goblin Bros.
+  goblin: shape('M26 42L2 26l20 32zM74 42l24-16-20 32z', '$leaf') + shape('M24 92c0-18 10-26 26-26s26 8 26 26z', '$wood') + oval(50, 46, 29, 27, '$leaf') + dot(39, 42, 7, '$lamplight') + dot(61, 42, 7, '$lamplight') + dot(40, 43, 3, INK) + dot(60, 43, 3, INK) + shape('M50 44l6 13H44z', '$pine') + line('M36 62c8 6 20 6 28 0', INK, 3) + shape('M40 63l3-7 4 8z', '#ffffff'),
+  slime: shape('M6 88c-2-34 14-70 44-70s46 36 44 70c-12 6-20-2-30 2s-18 4-28 0-20 4-30-2z', '#5fae5a') + shape('M22 58c2-16 10-26 20-30-6 10-10 18-12 32z', '#a5d99a') + dot(68, 70, 6, '#a5d99a') + dot(34, 76, 4, '#a5d99a') + oval(50, 60, 9, 6, INK) + words('♪', 84, 24, 26, INK),
+  ghost: shape('M18 94V44C18 0 82 0 82 44v50l-12-10-10 10-10-10-10 10-10-10z', '#e6ecf5') + line('M31 38a9 9 0 1 0 .1 0M61 38a9 9 0 1 0 .1 0M40 46h12M70 44l12-4M22 44l-4-2', '$blue', 3) + dot(31, 47, 3, INK) + dot(61, 47, 3, INK) + line('M41 64h10', INK, 3) + box(56, 66, 34, 24, '$crimson', 2) + box(60, 70, 26, 4, '$gold'),
+  skeleton: dot(50, 28, 22, '$linen') + box(38, 42, 24, 14, '$linen', 4) + dot(41, 28, 6, INK) + dot(59, 28, 6, INK) + shape('M50 34l4 7h-8z', INK) + line('M44 48v7M50 48v7M56 48v7', INK, 2) + line('M50 56v34M34 66h32M37 75h26M40 84h20M34 66L16 82', '$linen', 6) + line('M8 90l22-18', '$wood-mid', 4) + oval(82, 84, 16, 8, '$red') + shape('M66 84h32v12H66z', '$red') + oval(82, 84, 15, 6, '#ffffff'),
+  riddledoor: shape('M16 96V46C16 0 84 0 84 46v50z', '$slate') + shape('M23 96V48c0-36 54-36 54 0v48z', '$wood') + line('M41 24v72M59 24v72', '$wood-dark', 2.5) + dot(39, 46, 7, '$linen') + dot(61, 46, 7, '$linen') + dot(41, 46, 3.5, INK) + dot(63, 46, 3.5, INK) + line('M32 35l12 2M68 35l-12 2', '$wood-dark', 4) + dot(50, 62, 5, '$gold') + '<circle cx="50" cy="72" r="9" fill="none" stroke="#f7b93b" stroke-width="4"/>',
+  troll: shape('M10 96c0-30 14-42 40-42s40 12 40 42z', '#6d7f8f') + oval(50, 38, 30, 28, '#8ba0ae') + shape('M22 28C26 4 74 4 78 28 64 18 36 18 22 28z', '$pine') + dot(39, 34, 5, '#ffffff') + dot(61, 34, 5, '#ffffff') + dot(40, 35, 2.5, INK) + dot(60, 35, 2.5, INK) + oval(50, 44, 9, 7, '#6d7f8f') + line('M36 56h28', INK, 3) + shape('M40 56l3-8 4 8zM54 56l4-8 3 8z', '#ffffff') + box(56, 66, 28, 30, '$wood-mid', 2) + box(59, 71, 22, 22, '#ffffff') + line('M62 77h16M62 83h16M62 89h9', '$muted', 2),
+  dragon: shape('M4 96c4-14 20-20 46-20s42 6 46 20z', '$gold') + shape('M34 52C22 20 8 22 2 34c10 0 12 8 12 14 8-4 14 2 16 10z', '#8f2430') + shape('M22 82c-4-26 8-38 24-40 2-20 16-30 30-26 10 2 18 10 22 18-2 8-10 10-22 10-6 18 8 22 6 38z', '$crimson') + shape('M58 18L52 4l14 9zM70 15l0-13 9 13z', '$gold') + dot(76, 26, 5, '$lamplight') + dot(77, 26, 2.2, INK) + dot(94, 33, 1.8, INK) + shape('M48 50c-8 8-10 20-8 32h26c0-12-10-18-6-32z', '#f0b877') + line('M43 64h15M42 73h21', '$wood-mid', 2) + dot(16, 88, 4, '$gold-dark') + dot(40, 90, 4, '$gold-dark') + dot(72, 88, 4, '$gold-dark'),
+  wizard: shape('M16 96c4-34 18-44 34-44s30 10 34 44z', '$blue') + oval(50, 46, 19, 18, '#eebf97') + shape('M30 48c0 34 12 44 20 46 8-2 20-12 20-46-8 10-32 10-40 0z', '#f4f4f0') + shape('M20 36C36 28 44 14 54 0c4 14 12 28 26 36-18 6-42 6-60 0z', '$blue') + dot(48, 16, 3, '$gold') + line('M37 28a6 6 0 1 0 .1 0M59 28a6 6 0 1 0 .1 0M43 34h10', '$gold', 2.5) + line('M39 46h7M54 46h7', INK, 3) + line('M88 96V34', '$wood', 5) + dot(88, 28, 8, '$accent'),
+  // Poppy's toys, facing right, with their keys.
+  toyduck: line('M22 58H8M8 50v16', '$slate', 5) + oval(46, 66, 33, 24, '$gold') + dot(68, 36, 20, '$gold') + shape('M84 32l15 6-15 8z', '$orange') + dot(74, 32, 4, INK) + shape('M26 60c8 16 28 16 34 2z', '$gold-dark') + line('M36 88v8h12M56 88v8h12', '$orange', 6),
+  toyrobot: line('M24 60H8M8 52v16', '$slate', 5) + box(24, 44, 52, 40, '$blue-mid', 5) + box(32, 14, 40, 28, '$linen', 5) + dot(47, 27, 5, INK) + dot(63, 27, 5, INK) + line('M52 14V4', '$red', 4) + dot(52, 4, 4, '$red') + box(34, 52, 32, 16, '$gold', 3) + line('M40 60h4M50 60h4M60 60h2', '$red', 5) + box(28, 84, 18, 14, INK, 3) + box(56, 84, 18, 14, INK, 3) + line('M78 54l12 8', '$blue-mid', 8),
+  toycar: line('M12 62H3M3 54v16', '$slate', 5) + shape('M8 80V58c0-6 14-8 20-8l10-20c2-4 34-4 38 0l8 20c8 0 14 6 14 14v16z', '$red') + shape('M37 50l7-15h12v15zM61 35h11l6 15H61z', '$pane') + box(8, 66, 90, 5, '#ffffff') + dot(28, 84, 14, INK) + dot(76, 84, 14, INK) + dot(28, 84, 6, '$steel') + dot(76, 84, 6, '$steel') + dot(94, 60, 4, '$lamplight'),
+  toyfrog: line('M18 60H4M4 52v16', '$slate', 5) + oval(48, 68, 34, 23, '$leaf') + dot(66, 48, 21, '$leaf') + dot(60, 28, 10, '$leaf') + dot(78, 28, 10, '$leaf') + dot(61, 27, 6, '#ffffff') + dot(79, 27, 6, '#ffffff') + dot(63, 27, 3, INK) + dot(81, 27, 3, INK) + line('M66 54c8 3 14 1 18-4', INK, 3) + line('M18 70l12 22H8M70 84l6 10h12', '$pine', 8),
+  rockinghorse: line('M8 80c20 18 64 18 84 0', '$red', 8) + line('M32 60l-6 28M66 60l8 28', '$wood', 8) + shape('M20 42c18 4 28 4 40-4l8-24 8-6 2 10 16 14-6 10-14-4c-2 20-8 28-20 28H34c-10 0-14-10-14-24z', '$wood-light') + line('M22 44C8 42 8 58 10 66M66 14c-8 6-10 14-10 24', '$wood-dark', 7) + shape('M34 40h20l-3 14H37z', '$blue-mid') + dot(78, 22, 3, INK),
+  kite: shape('M86 50C70 14 34 18 18 42L2 28v44l16-14c16 24 52 28 68-8z', '$orange') + shape('M60 26c10 12 10 36 0 48 14-2 22-12 26-24-4-12-12-22-26-24z', '$red') + dot(72, 44, 6, '#ffffff') + dot(73, 44, 3, INK) + line('M28 40c6 6 6 14 0 20M42 34c8 10 8 22 0 32', '$linen', 5) + line('M84 56c8 14-4 22 6 38', INK, 2),
 
 };
 const T = { // taller or wider pictures: [width, height, drawing]
   bigcone: [100, 180, shape('M16 84h68L50 176z', '$wood-light') + line('M26 88l36 58M74 88l-36 58M44 88l24 40M56 88l-24 40', '$wood-mid', 3) + dot(32, 66, 25, '$pink') + dot(68, 66, 25, '$leaf') + dot(50, 36, 26, '$linen') + dot(50, 8, 8, '$red') + box(14, 80, 72, 9, '$wood-mid', 4)],
   popper: [100, 170, box(12, 0, 76, 18, '$red', 6) + words('POP', 50, 14, 13, '$lamplight') + box(16, 18, 68, 76, '$pane') + [[28, 82], [42, 78], [56, 82], [70, 80], [36, 68], [52, 66], [66, 70], [46, 90], [62, 92], [28, 92], [76, 90]].map(([x, y]) => dot(x, y, 9, '#fff3c4')).join('') + box(38, 22, 24, 18, '$steel', 4) + box(10, 92, 80, 42, '$red', 4) + box(22, 100, 56, 24, '$gold', 3) + line('M18 134v18M82 134v18', INK, 6) + dot(26, 154, 13, INK) + dot(26, 154, 8, '$gold') + dot(74, 154, 13, INK) + dot(74, 154, 8, '$gold')],
   gumballs: [100, 160, box(32, 6, 36, 12, '$red', 5) + dot(50, 50, 38, '$pane') + [[30, 62, '$red'], [44, 68, '$gold'], [58, 66, '$leaf'], [70, 60, '$blue-mid'], [36, 48, '$orange'], [52, 52, '$pink'], [64, 46, '$red'], [48, 78, '$purple'], [62, 78, '$gold'], [34, 76, '$leaf']].map(([x, y, c]) => dot(x, y, 8.5, c)).join('') + shape('M26 82h48l8 44H18z', '$red') + dot(50, 102, 9, '$steel') + line('M50 96v12', INK, 3) + box(42, 116, 16, 9, INK, 2) + box(44, 126, 12, 22, '$steel') + box(24, 146, 52, 11, '$red', 4)],
+  dragonmini: [100, 100, oval(50, 90, 40, 9, INK) + `<g transform="translate(8 0) scale(.84 .9)">${P.dragon}</g>`],
+  bigrobot: [100, 160, `<g transform="translate(0 2) scale(1 1.56)">${P.toyrobot}</g>`],
+  blocks: [100, 140, [[8, 96, '$red', 'A'], [52, 98, '$blue-mid', 'B'], [28, 54, '$gold', 'C'], [34, 12, '$go', 'D']].map(([x, y, c, l], i) => `<g transform="rotate(${[0, 0, -4, 7][i]} ${x + 20} ${y + 20})">${box(x, y, 42, 42, c, 4) + box(x + 5, y + 5, 32, 32, '$linen', 3) + words(l, x + 21, y + 31, 27, c)}</g>`).join('')],
   birdhouse: [100, 170, box(45, 86, 11, 78, '$wood') + oval(50, 164, 24, 6, '$wood-dark') + box(22, 40, 56, 52, '$blue-mid', 2) + shape('M10 46L50 6l40 40z', '$crimson') + dot(50, 60, 11, INK) + line('M50 78v8', '$wood-light', 5) + `<g transform="translate(58 58) scale(.34)">${P.goldfinch}</g>`],
   bed: [100, 230, box(4, 20, 92, 206, '$wood', 10) + box(10, 40, 80, 178, '$linen', 8) + box(20, 48, 60, 34, '#cfe4f7', 12) + shape('M10 100h80v110a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z', '$red') + box(10, 96, 80, 18, '#ff9a84') + dot(34, 150, 9, '$gold') + dot(66, 176, 9, '$gold')],
   chair: [100, 130, box(22, 6, 56, 74, '$wood-mid', 10) + box(32, 18, 36, 40, '#a86d33', 6) + box(16, 72, 68, 18, '$wood-light', 6) + line('M22 90v34M78 90v34', '$wood', 9)],
@@ -254,12 +284,16 @@ export function picture(id) {
   else if (kind === 'candy') out = [210, 150, candyshop];
   else if (kind === 'feed') out = [210, 160, feed];
   else if (kind === 'jokes') out = [210, 150, jokes];
+  else if (kind === 'goblins') out = [160, 158, goblins];
+  else if (kind === 'poppys') out = [160, 158, poppys];
+  else if (kind === 'd20') out = [100, 100, d20(DICE[a][1], b)];
   else if (kind === 'train') out = [640, 88, train];
   else if (kind === 'lamp-post') out = [60, 150, lamp];
   else if (kind === 'board') out = [100, 30, dot(24, 22, 7, '$linen') + dot(76, 22, 7, '$linen') + line('M5 7c4 5 8 6 14 6h62c6 0 10-1 14-6', '$red', 7)];
   else if (kind === 'boat') out = [140, 126, boats[a]];
   else if (kind === 'cup') out = [100, 100, cup(a, b)];
   else if (T[id]) out = T[id];
+  else if (id === 'goblinking') out = [100, 120, `<g transform="translate(0 20)">${P.goblin}</g>` + shape('M28 46V20l11 11L50 15l11 16 11-11v26z', '$gold') + dot(50, 37, 4, '$red')];
   else out = [100, 100, P[id]];
   return (owned[id] = out);
 }

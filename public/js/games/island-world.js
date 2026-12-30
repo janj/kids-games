@@ -24,12 +24,13 @@ const BUILDINGS = [
   { kind: 'depot', x: 28, y: 6, w: 7, h: 2 }, { kind: 'quickly', x: 16, y: 12, w: 4, h: 2 }, { kind: 'phoenix', x: 11, y: 43, w: 5, h: 2 },
   { kind: 'scoops', x: 14, y: 22, w: 4, h: 2 }, { kind: 'cinema', x: 36, y: 22, w: 5, h: 2 }, { kind: 'candy', x: 42, y: 22, w: 4, h: 2 },
   { kind: 'feed', x: 50, y: 19, w: 4, h: 2 }, { kind: 'jokes', x: 26, y: 31, w: 4, h: 2 },
+  { kind: 'goblins', x: 11, y: 37, w: 3, h: 2 }, { kind: 'poppys', x: 11, y: 22, w: 3, h: 2 },
   { kind: 'house', who: 'juniper', x: 36, y: 43, w: 3, h: 2 }, { kind: 'house', who: 'zuzu', x: 42, y: 43, w: 3, h: 2 },
   { kind: 'house', who: 'moss', x: 2, y: 22, w: 3, h: 2 }, { kind: 'house', who: 'biscuit', x: 51, y: 43, w: 3, h: 2 },
 ];
 // The grass between Washington and D is mostly lots waiting for a building.
 const TREES = [[26, 47, 'apple'], [31, 44, 'pear'], [40, 46, 'apple'], [18, 46, 'apple'], [12, 47], [45, 47, 'pear'], [53, 47], [3, 29, 'apple'],
-  [12, 38, 'pear'], [38, 37, 'apple'], [52, 37, 'pear'], [12, 12], [20, 28, 'pear'], [42, 29, 'apple'], [28, 22, 'pear'], [52, 23, 'apple'], [4, 12, 'apple'], [38, 19]];
+  [20, 38, 'pear'], [38, 37, 'apple'], [52, 37, 'pear'], [12, 12], [20, 28, 'pear'], [42, 29, 'apple'], [28, 22, 'pear'], [52, 23, 'apple'], [4, 12, 'apple'], [38, 19]];
 const REDWOODS = [[2, 32], [5, 31], [51, 29], [53, 32], [51, 32], [21, 7], [39, 7], [52, 7], [3, 38], [39, 32], [44, 38], [27, 12], [13, 32], [21, 44]];
 export const LAMPS = [[10, 11], [21, 14], [26, 8], [36, 8], [46, 8], [7, 21], [22, 21], [25, 21], [46, 21], [10, 24], [35, 24], [49, 24],
   [10, 33], [22, 33], [25, 33], [35, 33], [46, 33], [10, 42], [22, 42], [32, 42], [46, 42]];

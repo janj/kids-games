@@ -20,6 +20,8 @@ island first. The request behind the change was to start with a few real spots, 
 | Cravin's Candy | Mix candy to an exact weight, for three customers | `openCandy` in `island-counter.js` |
 | Rivertown Feed | Buy seed; birds come to your yard to be looked at | `openFeed` and `stepBirds` in `island-shops.js` |
 | Heebee Jeebee | Buy a joke, then try it on a neighbor | `openJokes` and `choosePrank` in `island-shops.js` |
+| Goblin Bros | Pick a hero and roll a 20-sided die through six rooms | `openGoblins` in `island-dice.js` |
+| Poppy's | Wind up toys so they stop at the edge of a table; buy toys for the house | `openPoppys` in `island-toys.js` |
 | Your house | Arrange furniture | `island-room.js` |
 
 Also there: the river and Turning Basin, a park with a pond, the Washington Street, D Street and foot bridges, lots waiting for more places, and four neighbors' houses.
@@ -32,17 +34,20 @@ Also there: the river and Turning Basin, a park with a pond, the Washington Stre
 - `island-menus.js`: talking, the shop, the bag and the book. `island-room.js`: the house.
 - `island-places.js`: Quickly and the depot. `island-show.js`: playing a show at the Phoenix, and its songs. `island-skate.js`: skate nights there.
 - `island-scoops.js`: Lala's. `island-counter.js`: the cinemas and Cravin's. `island-shops.js`: the feed store, birds and jokes.
+- `island-dice.js`: Goblin Bros. `island-quests.js`: its heroes, dice, creatures and jokes. `island-toys.js`: Poppy's.
 - `island-title.js`: the first page, new houses and backups. `island-ui.js`: buttons, dialogs and messages.
 - `island-draw.js`: paints the canvas. `island-art.js`: the pictures. `island-world.js`: the map.
 - `island-save.js`: saves and backup codes. `island.js`: starts it all, and listens for touches.
-- Tests: `play` (a whole visit), `town` (Quickly, the depot and band night), `shops` (Lala's, the cinemas, Cravin's, the feed store and Heebee Jeebee), `skate`, `days`, `saves`, `unit` (map and saves) and `small` (fits a phone).
+- Tests: `play` (a whole visit), `town` (Quickly, the depot and band night), `shops` (Lala's, the cinemas, Cravin's, the feed store and Heebee Jeebee), `dice` (Goblin Bros and Poppy's), `skate`, `days`, `saves`, `unit` (map and saves) and `small` (fits a phone).
 
 ## Choices to keep
 
 - **The address `/island/`, the `island-` file names, the save keys `island-1` and `island-2`, and the `ISLAND` tag on backup codes stay.**
   Changing them would lose people's saves, codes and bookmarks. Only the visible name is Petaluma.
 - **The first visit to the Phoenix is always the band**, until the `show` goal is reached. After that each visit is a coin toss.
-- **Band, skating, scoops, the cinemas and candy are paid separately, once a day each.** Playing again is free and for fun. A toppled cone isn't paid, so it can be tried again.
+- **Band, skating, scoops, the cinemas, candy, dice and toys are paid separately, once a day each.** Playing again is free and for fun. A toppled cone isn't paid, so it can be tried again.
+- **Every choice at Goblin Bros shows the number to roll**, with the hero's help already taken off, so picking one is a real decision. A 1 always fails and a 20 always works.
+- **At Poppy's the numbers are given** (squares a turn, squares on the table), so the turns can be worked out before winding.
 - **Birds are watched, not caught.** They aren't in `ITEMS`, can't be sold, and don't count toward the 42 finds. Seed is only used up in the daytime near home, so evening players don't waste it.
 - **Candy has no clock**, for anyone who doesn't like being rushed.
 - **A train trip is paid for on the way back**, so closing the game halfway costs nothing.
@@ -89,8 +94,8 @@ Also there: the river and Turning Basin, a park with a pond, the Washington Stre
     ~~~~~~~~HH~~~~~~~~~~~~~HH~~..,,,,,,,,,T,,,,,,,-##-BBBB,,
     .......-##-............--..,,,,,,,,,,,,,,,,,,,-##-BBBB,,
     --------##-----------------------##------------##-------
-    ,,BBB,,-##-,,,BBBB,,,,,--,,,T,,,-##-BBBBB,BBBB-##-,,,,,,
-    ,,BBB,,-##-,,,BBBB,,,,,--,,,,,,,-##-BBBBB,BBBB-##-,,T,,,
+    ,,BBB,,-##-BBBBBBB,,,,,--,,,T,,,-##-BBBBB,BBBB-##-,,,,,,
+    ,,BBB,,-##-BBBBBBB,,,,,--,,,,,,,-##-BBBBB,BBBB-##-,,T,,,
     --------##-----------------------##------------##-------
     ########################################################
     ########################################################
@@ -104,8 +109,8 @@ Also there: the river and Turning Basin, a park with a pond, the Washington Stre
     ########################################################
     ########################################################
     --------##-------------##--------##------------##-------
-    ,,,,,,,-##-,,,,BBBB,,,-##-,,,,,,-##-,,T,,,,,,,-##-,,T,,,
-    ,,,T,,,-##-,T,,BBBB,,,-##-,,,,,,-##-,,,,,,,,T,-##-,,,,,,
+    ,,,,,,,-##-BBB,BBBB,,,-##-,,,,,,-##-,,T,,,,,,,-##-,,T,,,
+    ,,,T,,,-##-BBB,BBBB,T,-##-,,,,,,-##-,,,,,,,,T,-##-,,,,,,
     --------##-------------##--------##------------##-------
     ########################################################
     ########################################################
@@ -164,6 +169,9 @@ All of these start in `island-data.js`.
 - **A neighbor:** an entry in `NEIGHBORS`, a `{ kind: 'house', who: 'their-id', ... }` in `BUILDINGS`, and their house colors in the `house` line of
   `picture()`. Without the colors the game throws an error. Animals drawn so far: cat, bear, rabbit, fox, frog, panda (and an owl, for Olive).
   **Also fix `newDay()` first**, see below.
+- **Someone to meet at Goblin Bros:** `MEETINGS`, or `LAST` for the last room, in `island-quests.js`: a picture, and a brave, a sneaky and a kind way, in that order. **A die:** `DICE`, there too.
+- **A wind-up toy:** `TOYS` in `island-toys.js`, and a picture facing right. Keep its table to between 2 and 9 turns; the key stops at 10.
+- **A toy for the house:** `FURNITURE` with a price and `gift: true`, which keeps it out of Olive's, and its id in `POPPYS`.
 - **A snack or candy:** `SNACKS` or `CANDIES`. **A bird:** `BIRDS`, and draw it with `bird()`. **A joke:** `PRANKS`, and a reaction from every neighbor in `LAUGHS`.
 - **A drink or topping:** `TEAS` or `TOPPINGS`. Ids can't contain `-` or `:`.
 - **A train stop:** `STOPS`. The railroad poster is for visiting every stop, so a new one makes it take longer.
@@ -201,6 +209,8 @@ All of these start in `island-data.js`.
 | Presents: an amp for 80% of the notes, a skateboard for 200 points | `finish` in `island-show.js`, the end of `island-skate.js` |
 | Scoops: swing, speed, how far off is too far, pay | `SWING`, `SPEED`, `HOLD`, `LEAN`, `PAY` in `island-scoops.js` |
 | Cinemas: seconds, cost of a wrong snack, tips; candy: customers and pay | `SHIFT`, `SLIP`, `TIP`, `BAGS`, `payFor` in `island-counter.js` |
+| Dice: rooms, hearts, pay, dice for a present | `ROOMS`, `HEARTS`, `PAY`, `DICE_FOR_GIFT` in `island-dice.js` |
+| Toys: turns a second, pay, stars for a present, how near earns what | `WINDING`, `PAY`, `STARS_FOR_GIFT`, `starsFor` in `island-toys.js` |
 | Seed and joke prices, birds in a sack, jokes and customers for a present | `SEED_PRICE`, `SEED_BIRDS`, `PRANK_PRICE`, `LAUGHS_FOR_GIFT`, `SNACKS_FOR_GIFT` in `island-data.js` |
 | How long birds stay, and how often they come | `left` and `nextBird` in `stepBirds`, `island-shops.js` |
 | Walking speed, with and without a drink | `follow(game.me, ...)` in `step`, `island-play.js` |
@@ -234,6 +244,8 @@ On a real iPad, with real players:
 - whether the band's notes are too easy or too hard, and whether taps feel on time
 - whether the bigger map (56 by 49 squares) runs smoothly and looks sharp enough; `k` in `paintGround` is its sharpness
 - whether stacking scoops, the snack counter and weighing candy are too easy or too hard
+- whether the dice adventure is too long, too easy or too hard, and whether the jokes land. In simulated games, always taking the best odds beats the last room about 58% of the time, and the worst odds about 20% (`dice` prints it)
+- whether letting go of the toys at the right moment is too easy or too hard
 - whether birds are easy to notice and tap
 
 ## Ideas

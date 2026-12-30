@@ -1,4 +1,5 @@
 import { BIRDS, FLOORS, FURNITURE, GOALS, ITEMS, NEIGHBORS, PRANKS, RENAMED, SHIRTS, SPECIES, STOPS, TEAS, TOPPINGS, WALLS } from './island-data.js';
+import { DICE } from './island-quests.js';
 import { load, save } from '../common.js';
 import { H, W } from './island-world.js';
 
@@ -73,6 +74,13 @@ export function clean(raw = {}) {
     birds: counts(r.birds, BIRDS),
     pranks: counts(r.pranks, PRANKS), // bought and not used yet
     laughs: [...new Set(list(r.laughs))].filter((l) => { const [who, joke, more] = String(l).split('-'); return Object.hasOwn(NEIGHBORS, who) && Object.hasOwn(PRANKS, joke ?? '') && more === undefined; }),
+    // The days of the last paid adventure at Goblin Bros and race at Poppy's, the best of each, and the dice won. The first die is everyone's.
+    quested: typeof r.quested === 'string' ? r.quested.slice(0, 10) : '',
+    questBest: whole(r.questBest, 6),
+    dice: Object.keys(DICE).filter((id, i) => !i || list(r.dice).includes(id)),
+    die: pick(r.die, Object.keys(DICE).filter((id, i) => !i || list(r.dice).includes(id))),
+    raced: typeof r.raced === 'string' ? r.raced.slice(0, 10) : '',
+    raceBest: whole(r.raceBest, 9),
     x: !moved && Number.isFinite(r.x) ? r.x : -1,
     y: !moved && Number.isFinite(r.y) ? r.y : -1,
   };

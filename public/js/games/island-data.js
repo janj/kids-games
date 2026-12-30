@@ -94,7 +94,14 @@ export const FURNITURE = {
   gumballs: thing('Gumball machine', 0, 1, 1, 1.6, { gift: true }),
   birdhouse: thing('Birdhouse', 0, 1, 1, 1.7, { gift: true }),
   chicken: thing('Rubber chicken', 0, 1, 1, 1, { gift: true, wall: true }),
+  dragonmini: thing('Painted dragon', 0, 1, 1, 1, { gift: true }),
+  bigrobot: thing('Giant wind-up robot', 0, 1, 1, 1.6, { gift: true }),
+  // Sold at Poppy's, so never at Olive's.
+  rockinghorse: thing('Rocking horse', 170, 1, 1, 1.1, { gift: true }),
+  blocks: thing('Block tower', 80, 1, 1, 1.4, { gift: true }),
+  kite: thing('Fish kite', 90, 1, 1, 1, { gift: true, wall: true }),
 };
+export const POPPYS = ['rockinghorse', 'blocks', 'kite'];
 export const WALLS = { cream: ['Cream walls', '#f6e7c6', 0], mint: ['Mint walls', '#bfe3cb', 120], sky: ['Sky walls', '#b7d9f2', 120], coral: ['Coral walls', '#f6b9a5', 120], night: ['Midnight walls', '#4a4b7c', 160] };
 export const FLOORS = { oak: ['Oak floor', '#c9925a', 0], birch: ['Birch floor', '#e3c795', 100], slate: ['Slate floor', '#8792a4', 120], moss: ['Moss floor', '#8bb56b', 140], plum: ['Plum floor', '#93628c', 140] };
 
@@ -200,6 +207,8 @@ export const GOALS = [
   ['candy', 'Weigh out candy at Cravin’s'],
   ['bird', 'Get seed at Rivertown Feed and watch a bird'],
   ['prank', 'Try a joke from Heebee Jeebee on a neighbor'],
+  ['quest', 'Play a dice adventure at Goblin Bros'],
+  ['toy', 'Test the wind-up toys at Poppy’s'],
 ];
 
 export function seasonOf(date) {

@@ -104,3 +104,23 @@
   #bar .corner { flex-direction: column; } /* clear of the title */
   .pair [data-how] { display: none; } /* no room; it's on the title page */
 }
+
+/* Goblin Bros and Poppy's. */
+.grid.heroes { grid-template-columns: repeat(3, 1fr); }
+.grid.dice { grid-template-columns: repeat(6, 1fr); }
+.quest { text-align: center; }
+.quest-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; }
+.quest .row { justify-content: center; }
+.pic.foe { width: 170px; height: 170px; margin: 0 auto; }
+.pic.foe svg, .pic.huge > .pic { width: 100%; height: 100%; }
+.pic.tumbling { transform: rotate(14deg); }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.ways .cell { justify-content: center; min-height: 92px; font-size: 18px; }
+.paper .bad { color: var(--alert); font-weight: 800; }
+.stage.table { margin-top: 12px; height: min(400px, 48vh); }
+@media (max-width: 560px) {
+  .ways { grid-template-columns: 1fr; }
+  .ways .cell { min-height: 60px; }
+  .grid.dice { grid-template-columns: repeat(3, 1fr); }
+  .pic.foe { width: 120px; height: 120px; }
+}

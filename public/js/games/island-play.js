@@ -5,6 +5,8 @@ import { FLOORS, FURNITURE, ITEMS, NEIGHBORS, WALLS, available, dayKey, isNight,
 import { RING, keepCam, paintGround, ringSize } from './island-draw.js';
 import { openShop, talk } from './island-menus.js';
 import { openCandy, openCinema } from './island-counter.js';
+import { openGoblins } from './island-dice.js';
+import { openPoppys } from './island-toys.js';
 import { openDepot, openQuickly } from './island-places.js';
 import { enterRoom } from './island-room.js';
 import { openScoops } from './island-scoops.js';
@@ -212,6 +214,8 @@ function enter(b) {
   if (b.kind === 'candy') { openCandy(); return; }
   if (b.kind === 'feed') { openFeed(); return; }
   if (b.kind === 'jokes') { openJokes(); return; }
+  if (b.kind === 'goblins') { openGoblins(); return; }
+  if (b.kind === 'poppys') { openPoppys(); return; }
   const n = game.neighbors.find((o) => o.id === b.who);
   toast(`${NEIGHBORS[b.who].name} is out for a walk.`, portrait(b.who));
   if (n && Math.hypot(n.x - game.me.x, n.y - game.me.y) < 3) { n.hold = 6; n.path = []; }

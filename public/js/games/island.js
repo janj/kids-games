@@ -7,6 +7,8 @@ import { openBag, openBook } from './island-menus.js';
 import { step, stopCast, stopNet, stroll, tapDown } from './island-play.js';
 import { room, roomDown, roomMove, roomUp } from './island-room.js';
 import { round, shift } from './island-counter.js';
+import { quest } from './island-dice.js';
+import { race } from './island-toys.js';
 import { cone } from './island-scoops.js';
 import { show } from './island-show.js';
 import { press, roll, skate } from './island-skate.js';
@@ -59,7 +61,7 @@ requestAnimationFrame(frame);
 // For play-testing on this Mac only; never on the real site.
 if (location.hostname === 'localhost') {
   window.island = {
-    get s() { return game.save; }, get world() { return game.world; }, get me() { return game.me; }, get fish() { return game.fish; }, get bugs() { return game.bugs; }, get birds() { return game.birds; }, get cone() { return cone; }, get shift() { return shift; }, get round() { return round; }, get neighbors() { return game.neighbors; },
+    get s() { return game.save; }, get world() { return game.world; }, get me() { return game.me; }, get fish() { return game.fish; }, get bugs() { return game.bugs; }, get birds() { return game.birds; }, get cone() { return cone; }, get shift() { return shift; }, get round() { return round; }, get quest() { return quest; }, get race() { return race; }, get neighbors() { return game.neighbors; },
     get casting() { return game.casting; }, get netting() { return game.netting; }, get train() { return game.train; }, get away() { return game.away; }, get show() { return show; }, get skate() { return skate; }, press, roll, get scene() { return game.scene; }, ringSize, RING, room, step,
     screen: (x, y) => [(x - game.cam.x) * game.unit + game.width / 2, (y - game.cam.y) * game.unit + game.height / 2],
   };

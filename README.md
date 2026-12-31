@@ -25,7 +25,7 @@ Start it in Claude Code with `/make-a-game`. Its `building.md` lists everything 
 - `js/scores.js` keeps players and the leaderboard; `js/players.js` is their buttons and dialogs. A game calls `started()`
   and `finished(board, score)`, and a page gets the buttons from `<div data-who>`.
 - `share/` holds the pictures link previews show, made by `node scripts/share.mjs`. Titles and descriptions are in each page's head.
-- `js/how.js` is the ? button: how this game works, in four short pages with something to try on each. `<button data-how="stack">` opens
+- `js/how.js` is the ? button: how this game works, in a few short pages with something to try on each. `<button data-how="stack">` opens
   `js/how/stack.js`; `js/how/home.js` is "How games are made", on the home page. `js/how/kit.js` has the pieces pages are made of, and
   `css/how.css` their styles. The demos use the games' own rules where they can, and the words quote real numbers, so **when a game's rules
   change, read its pages again**. A game asks `reading()` and listens for the `how` event, so that nothing moves meanwhile.

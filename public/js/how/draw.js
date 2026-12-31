@@ -1,5 +1,5 @@
 import { theme } from '../theme.js';
-import { button, canvas, choices, el, row, say, slider } from './kit.js';
+import { button, canvas, choices, el, row, say, slider, squares } from './kit.js';
 
 const COLORS = [['red', '#e4472e'], ['blue', '#2f8fdc'], ['green', '#3f9a4a'], ['purple', '#8a4fc9']];
 
@@ -81,6 +81,36 @@ function rainbow(box) {
   box.append(pad.node, slider('Turn the wheel by', { min: 0, max: 60, value: step, show: (v) => `${v}°` }, (v) => { step = v; draw(); }), note);
 }
 
+function pouring(box, life) {
+  const COLS = 11, MIDDLE = 38;
+  const drawing = ['...........', '..#######..', '..#.....#..', '..#.....#..', '..#.....#..', '..#######..', '...........'].join('');
+  let walls, wet, stop = () => {};
+  const note = say();
+  const start = () => { stop(); walls = [...drawing].map((c) => c === '#'); wet = new Set(); note.textContent = 'Pour some paint. Then tap a dark square to make a gap, and pour again.'; };
+  start();
+  const { board, draw } = squares(COLS, drawing.length, {
+    size: 44,
+    tap: (i) => { stop(); wet = new Set(); walls[i] = !walls[i]; draw(); },
+    paint: (cell, i) => { cell.style.backgroundColor = walls[i] ? theme('ink') : wet.has(i) ? COLORS[1][1] : '#ffffff'; cell.setAttribute('aria-label', `Row ${Math.floor(i / COLS) + 1}, column ${(i % COLS) + 1}, ${walls[i] ? 'line' : wet.has(i) ? 'paint' : 'paper'}`); },
+  });
+  const pour = () => {
+    stop();
+    walls[MIDDLE] = false;
+    wet = new Set([MIDDLE]);
+    let edge = [MIDDLE];
+    draw();
+    stop = life.every(120, () => {
+      edge = [...new Set(edge.flatMap((i) => [i % COLS ? i - 1 : -1, i % COLS < COLS - 1 ? i + 1 : -1, i - COLS, i + COLS]))].filter((i) => i >= 0 && i < walls.length && !walls[i] && !wet.has(i));
+      edge.forEach((i) => wet.add(i));
+      draw();
+      if (edge.length) return;
+      stop();
+      note.textContent = wet.has(0) ? 'It leaked! One gap is enough.' : `It stopped at the lines, after ${wet.size} squares.`;
+    });
+  };
+  box.append(board, note, row(button('Pour paint', pour), button('Start again', () => { start(); draw(); }, 'btn plain')));
+}
+
 export default {
   title: 'How Draw works',
   pages: [
@@ -109,6 +139,13 @@ export default {
       text: ['All the bright colors can sit around a wheel, from red through green and blue back to red. The rainbow brush turns the wheel 5 degrees for each new dot. A full turn is 360 degrees.'],
       demo: rainbow,
       word: ['Hue', 'where a color sits on the wheel. Red is 0, green is 120 and blue is 240.'],
+    },
+    {
+      title: 'How paint stays inside the lines',
+      text: ['On a coloring page, one tap fills a whole shape. The paint spreads from square to square, up, down, left and right, and stops at anything dark. It doesn’t know what a rocket is. It only knows where it can’t go.'],
+      demo: pouring,
+      more: 'Every coloring page is 1,000 squares wide and 1,000 tall. Draw works out all the shapes when you open the page, so a tap fills right away.',
+      word: ['Flood fill', 'spreading to every neighbor until there’s a wall in the way.'],
     },
   ],
 };

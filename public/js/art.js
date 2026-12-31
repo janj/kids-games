@@ -121,6 +121,9 @@ export const ART = {
   right: line('M38 18l32 32-32 32', '$ink', 13),
   turn: line('M80 34A36 36 0 1 0 86 56M84 12v24H60', '$ink', 11),
   drop: line('M50 12v50M26 42l24 24 24-24M20 88h60', '$ink', 11),
+  bucket: '<path d="M46 14l38 38-34 34c-4 4-8 4-12 0L12 60c-4-4-4-8 0-12z" fill="#fff" stroke="$ink" stroke-width="7" stroke-linejoin="round"/><path d="M12 54h70L50 86c-4 4-8 4-12 0L12 60z" fill="$blue-mid"/>'
+    + line('M30 8l22 24', '$ink', 7) + '<path d="M88 62c6 10 9 15 9 20a9 9 0 0 1-18 0c0-5 3-10 9-20z" fill="$blue-mid"/>',
+  coloring: '<path d="M8 14h84v72H8z" fill="#fff" stroke="$ink" stroke-width="7" stroke-linejoin="round"/><path d="M12 82l24-34 18 22 12-14 22 26z" fill="$leaf" stroke="$ink" stroke-width="5" stroke-linejoin="round"/><circle cx="66" cy="34" r="10" fill="#fff" stroke="$ink" stroke-width="5"/>',
   ask: line('M32 34c0-28 40-28 40-2 0 18-22 18-22 34', '$ink', 11) + '<circle cx="50" cy="86" r="7" fill="$ink"/>',
   again: line('M80 34A36 36 0 1 0 86 56M84 12v24H60', '#fff', 11),
   sound: '<path d="M10 36h18l24-20v68L28 64H10z" fill="$ink"/>' + line('M66 36c7 8 7 20 0 28M78 24c14 15 14 37 0 52', '$ink', 7),

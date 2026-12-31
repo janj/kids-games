@@ -4,7 +4,7 @@ import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const AT_ONCE = 4; // more browsers than this could upset the tests that watch the clock
-const ALL = ['how', 'how-phone', 'how-games', 'play', 'sudoku', 'eggsweeper', 'scores', 'stack', 'sturdy', 'saves', 'small', 'days', 'town', 'shops', 'dice', 'skate', 'unit', 'files', 'update']; // slowest first
+const ALL = ['how', 'how-phone', 'how-games', 'play', 'sudoku', 'eggsweeper', 'scores', 'stack', 'sturdy', 'saves', 'small', 'draw', 'days', 'town', 'shops', 'dice', 'skate', 'unit', 'files', 'update']; // slowest first
 const root = fileURLToPath(new URL('..', import.meta.url));
 const asked = process.argv.slice(2);
 const unknown = asked.filter((name) => ![...ALL, 'offline'].includes(name));

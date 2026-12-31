@@ -1,35 +1,58 @@
 # Draw
 
-Drawing paper with lines, a rainbow brush, an eraser and picture stamps. [README.md](../README.md) covers running, testing and publishing.
+Drawing paper with lines, a rainbow brush, an eraser and picture stamps, and twelve coloring pages with tap to fill. [README.md](../README.md) covers running, testing and publishing.
 
-All in `public/js/games/draw.js`, with `public/draw/index.html` and `public/css/draw.css`.
+Mostly in `public/js/games/draw.js`, with `public/draw/index.html` and `public/css/draw.css`. The coloring pages are in `draw-pages.js`, and
+`draw-fill.js` finds the shapes in them.
 
 ## How it works
 
 The picture is a list of things drawn (`ops`), measured from the middle of the paper. Undo and turning the iPad just draw the list again.
 Each finger has its own line (`active`), so two people can draw at once. The eraser is a white line, twice as wide.
 
+The picture button opens the coloring pages. A page is a square of 1000 x 1000 steps, scaled to fit, so paint keeps its place when the iPad turns.
+Its lines are on a second canvas on top (`#lines`), so nothing painted can cover them. When a page opens, `findShapes` numbers every closed
+shape, then grows each one under the lines around it, so no white shows at the edges. A fill (`op.k === 'fill'`) saves only a color and the
+place tapped. A tap on a line goes to the nearest shape.
+
 ## Choices to keep
 
 - **A new page can be undone**, so a stray tap doesn't lose a picture. That works until the page is closed: only the current picture is saved.
-- **One picture is kept**, on the device, under `drawing`. There is no gallery or export.
+- **One blank-paper picture is kept**, on the device, under `drawing`. Each coloring page keeps its own, under `coloring-<id>`, and `coloring` says
+  which page is open. There is no export.
+- **A fill covers what was painted in that shape before.** Details go on after it.
 
 ## Settings
 
 Colors are `COLORS`. Line widths are the `data-size` buttons in the page (6, 16 and 38). Stamp sizes go by those widths, so a new width needs a stamp size
-in the `pointerdown` code too. Stamps are `FRIENDS` in `public/js/art.js`.
+in the `pointerdown` code too. Fill uses the same colors. Stamps are `FRIENDS` in `public/js/art.js`.
+
+## Adding a coloring page
+
+Add it to `PAGES` in `draw-pages.js`: an id, a name and shapes in a 1000 x 1000 box, from back to front. Shapes are white and closed, and hide what is
+behind them, so paint can't leak. Loose lines (`L`) are for smiles and whiskers. Look at it in the page picker, then run `node scripts/test.mjs draw`,
+which counts its shapes and the ones too small to tap easily.
 
 ## Traps
 
+- Page ids are in saves, so don't change them. Moving the shapes of a published page can move paint someone put there.
+- The lines' color is in `INK` and in `drawLines`, which turns white see-through.
 - Saved drawings hold stamp names and colors. A stamp taken out of `FRIENDS` disappears from old drawings, unless its picture is still loaded
   at the top of `draw.js`, as `pear` is.
-- A very long drawing could fill the browser's storage. Saving then fails without a message.
-- **No test draws anything.** `tests/small.mjs` only checks that the page opens. Try changes by hand, or add a test.
+- Very long drawings could fill the browser's storage, which all the games share. Saving then fails without a message. Coloring pages round to whole
+  steps to stay small.
+- `tests/draw.mjs` tries fill, the brush, undo and saving. Stamps, the eraser and two fingers at once have no test.
 
 ## Not checked yet
 
 - How drawing feels on a real iPad, with one finger or several.
+- Coloring on a real iPad: how fast a page opens, and whether small shapes are easy to tap. It works in Safari on the iPad simulator.
+
+## Later
+
+- Pages made from a player's own words. It needs a server, because the site can't call other sites, plus a family code, a daily limit and a filter.
 
 ## How it works, for players
 
-The ? button opens `public/js/how/draw.js`. Its lines are drawn by its own copy of the curve in `strokeStep`. The words mention the eraser being twice as wide and the rainbow's 5 degrees.
+The ? button opens `public/js/how/draw.js`. Its lines are drawn by its own copy of the curve in `strokeStep`. The words mention the eraser being twice as wide, the rainbow's 5 degrees and
+a coloring page's 1,000 squares.

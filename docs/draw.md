@@ -1,8 +1,10 @@
 # Draw
 
-Drawing paper with lines, a rainbow brush, an eraser and picture stamps, and twelve coloring pages with tap to fill. [README.md](../README.md) covers running, testing and publishing.
+Drawing paper with lines, a rainbow brush, an eraser and picture stamps, and coloring pages with tap to fill, in two sections: twelve simple ones and ten detailed
+storybook ones. [README.md](../README.md) covers running, testing and publishing.
 
-Mostly in `public/js/games/draw.js`, with `public/draw/index.html` and `public/css/draw.css`. The coloring pages are in `draw-pages.js`, and
+Mostly in `public/js/games/draw.js`, with `public/draw/index.html` and `public/css/draw.css`. The coloring pages are in `draw-pages.js` and
+`draw-story.js`, drawn with the pieces in `draw-shapes.js`, and
 `draw-fill.js` finds the shapes in them.
 
 ## How it works
@@ -20,6 +22,7 @@ place tapped. A tap on a line goes to the nearest shape.
 - **A new page can be undone**, so a stray tap doesn't lose a picture. That works until the page is closed: only the current picture is saved.
 - **One blank-paper picture is kept**, on the device, under `drawing`. Each coloring page keeps its own, under `coloring-<id>`, and `coloring` says
   which page is open. There is no export.
+- **Every page is an original.** The site is public, so no characters, names or scenes from books, films or games.
 - **A fill covers what was painted in that shape before.** Details go on after it.
 
 ## Settings
@@ -29,8 +32,8 @@ in the `pointerdown` code too. Fill uses the same colors. Stamps are `FRIENDS` i
 
 ## Adding a coloring page
 
-Add it to `PAGES` in `draw-pages.js`: an id, a name and shapes in a 1000 x 1000 box, from back to front. Shapes are white and closed, and hide what is
-behind them, so paint can't leak. Loose lines (`L`) are for smiles and whiskers. Look at it in the page picker, then run `node scripts/test.mjs draw`,
+Add it to a list in `SECTIONS` in `draw-pages.js`, which are the tabs in the page picker: an id, a name and shapes in a 1000 x 1000 box, from back to front. Shapes are white and closed, and hide what is
+behind them, so paint can't leak. Loose lines (`L`) are for smiles and whiskers. Detailed pages use thinner lines (7, not 10), and `tube` draws scaly bodies. The desert and forest pages are drawn more naturally, with lines of 5. Look at it in the page picker, then run `node scripts/test.mjs draw`,
 which counts its shapes and the ones too small to tap easily.
 
 ## Traps
@@ -50,7 +53,8 @@ which counts its shapes and the ones too small to tap easily.
 
 ## Later
 
-- Pages made from a player's own words. It needs a server, because the site can't call other sites, plus a family code, a daily limit and a filter.
+- More coloring pages, a batch at a time, from the players' ideas: see Adding a coloring page. Making them live in the game was considered and dropped
+  (January 2027): it needs a server, an AI account and safeguards for children.
 
 ## How it works, for players
 

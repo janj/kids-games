@@ -1,6 +1,6 @@
 import { FRIENDS, loadImages, svg } from '../art.js';
 import { load, save, sounds } from '../common.js';
-import { PAGES, pageSvg } from './draw-pages.js';
+import { PAGES, SECTIONS, pageSvg } from './draw-pages.js';
 import { SIZE, findShapes, shapeAt } from './draw-fill.js';
 
 const PAPER = '#ffffff';
@@ -43,10 +43,11 @@ function smallCanvas(w, h) {
   node.height = h;
   return node;
 }
-// Loads a page and finds its shapes. Only the page in use is kept, because this takes a few megabytes.
-async function openSheet(id) {
+// Loads a page and, unless told not to, finds its shapes. Only the page in use is kept, because this takes a few megabytes.
+async function openSheet(id, shapes = true) {
   const img = new Image();
   await new Promise((resolve) => { img.onload = img.onerror = resolve; img.src = 'data:image/svg+xml,' + encodeURIComponent(pageSvg(id)); });
+  if (!shapes) return { img };
   const pad = smallCanvas(SIZE, SIZE);
   const g = pad.getContext('2d', { willReadFrequently: true });
   g.fillStyle = PAPER;
@@ -312,16 +313,25 @@ async function turnTo(id) {
 }
 
 let opened = 0; // the picker's pictures stop loading when it's closed or opened again
-async function openPicker() {
+async function openPicker(section = Math.max(0, SECTIONS.findIndex(([, pages]) => pages.some(([id]) => id === page)))) {
   const now = ++opened;
   saveNow();
   const box = document.createElement('div');
   box.className = 'paper';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Coloring pages');
-  box.innerHTML = '<button type="button" class="x" aria-label="Close">×</button><h2>Pick a page</h2><div class="pick"></div>';
+  box.innerHTML = '<button type="button" class="x" aria-label="Close">×</button><h2>Pick a page</h2><div class="tabs"></div><div class="pick"></div>';
   box.querySelector('.x').addEventListener('click', () => { picker.hidden = true; sounds.tap(); });
-  const pads = [[null, 'Blank paper'], ...PAGES].map(([id, name]) => {
+  SECTIONS.forEach(([name], i) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'tab';
+    tab.textContent = name;
+    press(tab, i === section);
+    tab.addEventListener('click', () => { sounds.tap(); openPicker(i); });
+    box.querySelector('.tabs').append(tab);
+  });
+  const pads = [...(section ? [] : [[null, 'Blank paper']]), ...SECTIONS[section][1]].map(([id, name]) => {
     const button = document.createElement('button');
     const pad = document.createElement('canvas');
     pad.width = pad.height = 300;
@@ -335,7 +345,7 @@ async function openPicker() {
   picker.replaceChildren(box);
   picker.hidden = false;
   for (const [id, pad] of pads) {
-    const from = id === page ? sheet : id && await openSheet(id);
+    const from = id === page ? sheet : id && await openSheet(id, opsFor(id).some((op) => op.k === 'fill'));
     if (now !== opened || picker.hidden) return;
     preview(id, pad, from);
   }

@@ -1,29 +1,9 @@
 // The coloring pages. Each is black lines in a 1000 x 1000 box, made of closed white shapes laid over each other from back to front.
 // A shape on top hides the lines behind it, so there are no gaps for paint to leak through.
-const INK = '#1f1b2e'; // drawLines in draw.js knows this color too
+import { C, E, G, INK, L, P, R, around, both, cloud, dot, eye, fish, flip, flower, star } from './draw-shapes.js';
+import { STORY } from './draw-story.js';
 
-const P = (d) => `<path d="${d}"/>`;
-const C = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
-const E = (x, y, rx, ry, turn = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${turn} ${x} ${y})"/>`;
-const R = (x, y, w, h, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
-// A loose line, such as a smile. It must not make a shape too small to tap.
-const L = (d, width = 9) => `<path d="${d}" fill="none" stroke-width="${width}"/>`;
-const dot = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}" stroke="none"/>`;
-const eye = (x, y, r = 14) => dot(x, y, r) + `<circle cx="${x - r * 0.3}" cy="${y - r * 0.35}" r="${r * 0.32}" stroke="none"/>`;
-const G = (move, inside) => `<g transform="${move}">${inside}</g>`;
-const flip = (inside) => G('translate(1000 0) scale(-1 1)', inside);
-const both = (inside) => inside + flip(inside);
-const around = (n, x, y, inside, start = 0) => Array.from({ length: n }, (_, i) => G(`translate(${x} ${y}) rotate(${start + i * 360 / n})`, inside)).join('');
-const star = (x, y, r, turn = 0) => P(Array.from({ length: 10 }, (_, i) => {
-  const a = (i * 36 - 90 + turn) * Math.PI / 180, far = i % 2 ? r * 0.48 : r;
-  return `${i ? 'L' : 'M'}${(x + Math.cos(a) * far).toFixed(1)} ${(y + Math.sin(a) * far).toFixed(1)}`;
-}).join('') + 'Z');
-const flower = (x, y, r) => around(5, x, y, E(0, -r * 0.62, r * 0.36, r * 0.46)) + C(x, y, r * 0.32);
-const cloud = (x, y, s) => G(`translate(${x} ${y}) scale(${s})`, P('M-90 40C-140 40-140-20-90-20C-85-75-10-85 10-45C50-75 95-40 80-5C130 0 125 40 85 40Z'));
-const fish = (x, y, s, turn = 0) => G(`translate(${x} ${y}) rotate(${turn}) scale(${s} ${Math.abs(s)})`,
-  P('M50 0L110-48C100-15 100 15 110 48Z') + P('M-80 0C-50-60 30-60 65 0C30 60-50 60-80 0Z') + P('M-5-44C20-20 20 20-5 44C15 42 32 32 45 22C52 8 52-8 45-22C32-34 15-42-5-44Z') + eye(-42, -10, 9));
-
-export const PAGES = [
+const FIRST = [
   ['dragon', 'Dragon on a skateboard',
     cloud(180, 170, 1) + cloud(850, 130, 0.8) + star(90, 420, 45, 10) + star(925, 690, 48, -12)
     + P('M0 850H1000V1000H0Z')
@@ -190,6 +170,10 @@ export const PAGES = [
     + E(500, 520, 32, 190) + C(500, 320, 46) + L('M470 430H530M468 490H532M468 550H532M471 610H529M482 660H518') + eye(484, 314, 8) + eye(516, 314, 8) + L('M484 337C494 346 506 346 516 337', 6)
     + flower(500, 890, 85) + flower(380, 950, 38) + flower(620, 950, 38)],
 ];
+
+// The page picker has a tab for each of these.
+export const SECTIONS = [['All sorts', FIRST], ['Storybook', STORY]];
+export const PAGES = SECTIONS.flatMap(([, pages]) => pages);
 
 // The lines as a picture: an <svg> for the page, and the same thing for a canvas to load.
 export const pageSvg = (id) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><g fill="#fff" stroke="${INK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${PAGES.find(([name]) => name === id)[2]}</g></svg>`;

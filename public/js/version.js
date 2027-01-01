@@ -1,2 +1,2 @@
 // Written by scripts/version.mjs. Don't edit it.
-export const VERSION = '2026-12-31-7971af0';
+export const VERSION = '2027-01-01-2ce79e1';

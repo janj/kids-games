@@ -1,7 +1,7 @@
 // Colors in a page: tap to fill, the brush, undo, and coming back to it. The drawing on blank paper is left alone.
 import { ok } from './check.mjs';
 import { open, wait } from './lib.mjs';
-import { PAGES } from '../public/js/games/draw-pages.js';
+import { PAGES, SECTIONS } from '../public/js/games/draw-pages.js';
 
 const b = await open(9421);
 const { run, click, shot, mouse, tap } = b;
@@ -19,7 +19,7 @@ try {
   ok('blank paper still draws', before.length > 20 && await color(500, 500) === BLUE);
 
   await click('Coloring pages'); await wait(1800); await shot('draw-picker');
-  ok('the picker has every page', await run("document.querySelectorAll('.pick button').length") === PAGES.length + 1);
+  ok('the picker has every page', await run("document.querySelectorAll('.pick button').length") === SECTIONS[0][1].length + 1 && await run("document.querySelectorAll('.tab').length") === SECTIONS.length);
   await click('Rocket in space'); await wait(700);
   // Lines behind a shape must stay hidden: the layer on top has as much ink as the page itself.
   const [ink, inked] = await run(`(async()=>{const {pageSvg}=await import('/js/games/draw-pages.js');const top=document.querySelector('#lines'),w=top.width,h=top.height;
@@ -53,6 +53,16 @@ try {
   ok('the drawing on blank paper is untouched', await run('localStorage.drawing') === before && await run("document.querySelector('#fill').hidden && document.querySelector('#lines').hidden"));
   await pick('Rocket in space');
   ok('each page keeps its own colors', await color(500, 440) === kept);
+
+  await click('Coloring pages'); await click('Storybook'); await wait(1500); await shot('draw-story');
+  ok('the second section has its own pages', await run("document.querySelectorAll('.pick button').length") === SECTIONS[1][1].length);
+  await click('Sea serpent and the little boat'); await wait(800);
+  await click('Purple'); await press(440, 300); await shot('draw-serpent');
+  ok('a detailed page fills too', await color(440, 300) === '138,79,201' && await color(840, 150) === WHITE);
+  await click('Coloring pages'); await wait(300);
+  ok('the picker opens at the section in use', await run("document.querySelector('.tab[aria-pressed=true]').textContent") === 'Storybook');
+  await click('Close');
+  ok('page ids are all different', new Set(PAGES.map(([id]) => id)).size === PAGES.length);
 
   // Every page is made of shapes a finger can hit.
   for (const [id, name] of PAGES) {

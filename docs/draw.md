@@ -1,11 +1,11 @@
 # Draw
 
-Drawing paper with lines, a rainbow brush, an eraser and picture stamps, and coloring pages with tap to fill, in two sections: twelve simple ones and ten detailed
-storybook ones. [README.md](../README.md) covers running, testing and publishing.
+Drawing paper with lines, a rainbow brush, an eraser and picture stamps, and coloring pages with tap to fill, in two sections: twelve simple ones and fifteen detailed
+storybook ones, five of which (three lion and two mushroom pages) are line art Jan brought in. [README.md](../README.md) covers running, testing and publishing.
 
 Mostly in `public/js/games/draw.js`, with `public/draw/index.html` and `public/css/draw.css`. The coloring pages are in `draw-pages.js` and
-`draw-story.js`, drawn with the pieces in `draw-shapes.js`, and
-`draw-fill.js` finds the shapes in them.
+`draw-story.js`, drawn with the pieces in `draw-shapes.js`, and `draw-fill.js` finds the shapes in them. Those five pages are in `draw-extra.js` as
+square 1,000 x 1,000 black-and-white PNGs embedded in an `<image>`; `pageSvg` returns either kind of art inside an `<svg>`, and Draw never needs to know which.
 
 ## How it works
 

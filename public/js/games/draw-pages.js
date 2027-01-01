@@ -2,6 +2,7 @@
 // A shape on top hides the lines behind it, so there are no gaps for paint to leak through.
 import { C, E, G, INK, L, P, R, around, both, cloud, dot, eye, fish, flip, flower, star } from './draw-shapes.js';
 import { STORY } from './draw-story.js';
+import { EXTRA } from './draw-extra.js';
 
 const FIRST = [
   ['dragon', 'Dragon on a skateboard',
@@ -172,8 +173,8 @@ const FIRST = [
 ];
 
 // The page picker has a tab for each of these.
-export const SECTIONS = [['All sorts', FIRST], ['Storybook', STORY]];
+export const SECTIONS = [['All sorts', FIRST], ['Storybook', [...EXTRA, ...STORY]]];
 export const PAGES = SECTIONS.flatMap(([, pages]) => pages);
 
-// The lines as a picture: an <svg> for the page, and the same thing for a canvas to load.
-export const pageSvg = (id) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><g fill="#fff" stroke="${INK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${PAGES.find(([name]) => name === id)[2]}</g></svg>`;
+// The lines as a picture: an <svg> for the page, and the same thing for a canvas to load. Pages that are a single <image> draw their own lines.
+export const pageSvg = (id) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">${(() => { const art = PAGES.find(([name]) => name === id)[2]; return art.startsWith('<image') ? art : `<g fill="#fff" stroke="${INK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${art}</g>`; })()}</svg>`;

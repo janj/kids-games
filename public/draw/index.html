@@ -43,7 +43,14 @@
   <button class="round" type="button" id="pages" aria-label="Coloring pages" data-art="coloring"></button>
   <button class="round" type="button" data-how="draw" aria-label="How this game works" data-art="ask"></button>
 </div>
-<div class="desk"><canvas id="paper" aria-label="Drawing paper"></canvas><canvas id="lines" aria-hidden="true" hidden></canvas></div>
+<div class="desk"><canvas id="paper" aria-label="Drawing paper"></canvas><canvas id="lines" aria-hidden="true" hidden></canvas>
+  <div class="zoom" id="zoom" role="toolbar" aria-label="Zoom" hidden>
+    <button class="round" type="button" id="whole" aria-label="Show the whole picture" data-art="whole"></button>
+    <button class="round" type="button" id="move" aria-label="Move the picture" data-art="move"></button>
+    <button class="round" type="button" id="farther" aria-label="Zoom out" data-art="farther"></button>
+    <button class="round" type="button" id="closer" aria-label="Zoom in" data-art="closer"></button>
+  </div>
+</div>
 <div class="stamps" id="stamps" hidden></div>
 <div class="paints" id="paints" role="toolbar" aria-label="Colors"></div>
 <div class="sheet" id="picker" hidden></div>

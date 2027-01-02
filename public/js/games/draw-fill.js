@@ -44,8 +44,10 @@ export function findShapes(pixels, size = SIZE) {
 }
 
 // The shape at a place, or 0 if there is none. Slivers can't be meant, so those give their nearest neighbor.
+// Zoomed in, much smaller shapes can be meant, so `least` says how many dots one needs.
 const SLIVER = 60;
-export function shapeAt({ map, shapes, isLine, size }, x, y) {
+export const SPECK = 12;
+export function shapeAt({ map, shapes, isLine, size }, x, y, least = SLIVER) {
   x = Math.round(x);
   y = Math.round(y);
   let best = 0, nearest = NEAR + 1;
@@ -54,7 +56,7 @@ export function shapeAt({ map, shapes, isLine, size }, x, y) {
       const far = Math.hypot(dx, dy), px = x + dx, py = y + dy;
       if (far >= nearest || px < 0 || py < 0 || px >= size || py >= size) continue;
       const i = py * size + px;
-      if (isLine[i] || shapes[map[i]].dots < SLIVER) continue;
+      if (isLine[i] || shapes[map[i]].dots < least) continue;
       best = map[i];
       nearest = far;
     }

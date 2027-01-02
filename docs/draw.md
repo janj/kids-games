@@ -5,7 +5,7 @@ storybook ones, five of which (three lion and two mushroom pages) are line art J
 
 Mostly in `public/js/games/draw.js`, with `public/draw/index.html` and `public/css/draw.css`. The coloring pages are in `draw-pages.js` and
 `draw-story.js`, drawn with the pieces in `draw-shapes.js`, and `draw-fill.js` finds the shapes in them. Those five pages are in `draw-extra.js` as
-square 1,000 x 1,000 black-and-white PNGs embedded in an `<image>`; `pageSvg` returns either kind of art inside an `<svg>`, and Draw never needs to know which.
+square 1,000 x 1,000 black-and-white PNGs embedded in an `<image>`; `pageSvg` returns either kind of art inside an `<svg>`. Draw only needs to know which (`sheet.dotty`) to keep the lines sharp when zoomed in.
 
 ## How it works
 
@@ -17,9 +17,25 @@ Its lines are on a second canvas on top (`#lines`), so nothing painted can cover
 shape, then grows each one under the lines around it, so no white shows at the edges. A fill (`op.k === 'fill'`) saves only a color and the
 place tapped. A tap on a line goes to the nearest shape.
 
+### Zooming
+
+Coloring pages zoom up to 6 times (`CLOSEST`): two fingers zoom and move, and four buttons beside the page (under it when the iPad is upright)
+show the whole picture, move it with one finger, zoom out and zoom in. A mouse wheel or trackpad moves the page too, and a trackpad pinch zooms it.
+Zoom is only the `view`: saves, previews in the picker and undo don't know about it, and a page always opens whole.
+
+- **Telling a pinch from two people.** A second finger makes a pinch if the first landed in the last quarter of a second (`JUST`), has moved less than
+  12 pixels (`HARDLY`), or is filling or stamping. Otherwise it draws its own line. So on coloring pages fills and stamps happen when the finger lifts,
+  and the start of a line is taken back when it turns out to be a pinch. A pinch ends anyone else's line.
+- **Drawing it.** While the view moves, `showMoving` moves pictures of the page; when it stops, `show` draws everything again at full sharpness.
+  The embedded line art gets its edges smoothed and sharpened in `drawLines`, but it is only 1,000 dots wide, so it stays a little bumpy.
+- **Finer tools.** Brushes and stamps keep their size on the screen, so they get finer on the page. Positions are then saved in tenths of a step.
+- **Smaller shapes.** Shapes under 60 dots normally can't be filled, and the lion pages have up to 1,900 of them. From 2 times closer, a tap reaches
+  shapes of 12 dots (`SPECK`). Such a fill saves that as `least`, so older fills still land where they did.
+
 ## Choices to keep
 
 - **A new page can be undone**, so a stray tap doesn't lose a picture. That works until the page is closed: only the current picture is saved.
+- **Blank paper doesn't zoom.** It has nothing tiny to hit, and two fingers there are always two people drawing.
 - **One blank-paper picture is kept**, on the device, under `drawing`. Each coloring page keeps its own, under `coloring-<id>`, and `coloring` says
   which page is open. There is no export.
 - **Every page is an original.** The site is public, so no characters, names or scenes from books, films or games.
@@ -44,12 +60,14 @@ which counts its shapes and the ones too small to tap easily.
   at the top of `draw.js`, as `pear` is.
 - Very long drawings could fill the browser's storage, which all the games share. Saving then fails without a message. Coloring pages round to whole
   steps to stay small.
-- `tests/draw.mjs` tries fill, the brush, undo and saving. Stamps, the eraser and two fingers at once have no test.
+- `tests/draw.mjs` tries fill, the brush, stamps, undo, saving, zooming and two people drawing at once. The eraser has no test.
+- `redraw` draws for the current `view`. Call `settle()` first if the page could still be moving.
 
 ## Not checked yet
 
 - How drawing feels on a real iPad, with one finger or several.
 - Coloring on a real iPad: how fast a page opens, and whether small shapes are easy to tap. It works in Safari on the iPad simulator.
+- Zooming on a real iPad: whether it moves smoothly, and whether a pinch is ever taken for a line, or a line for a pinch. It works in Safari on the iPad simulator.
 
 ## Later
 

@@ -118,7 +118,7 @@ export default {
       title: 'Your picture is a list',
       text: ['Draw doesn’t save a photo of your picture. It keeps a list of what you did: this color, this thickness, through these dots. To show the picture, it goes down the list and draws it all again, too fast to see.'],
       demo: listing,
-      more: 'That makes undo easy. It also means your picture stays sharp when you turn the iPad.',
+      more: 'That makes undo easy. It also means your picture stays sharp when you turn the iPad, or zoom in on a coloring page.',
       word: ['Undo', 'for an app, forgetting the last thing on the list and doing everything else over.'],
     },
     {
@@ -144,7 +144,7 @@ export default {
       title: 'How paint stays inside the lines',
       text: ['On a coloring page, one tap fills a whole shape. The paint spreads from square to square, up, down, left and right, and stops at anything dark. It doesn’t know what a rocket is. It only knows where it can’t go.'],
       demo: pouring,
-      more: 'Every coloring page is 1,000 squares wide and 1,000 tall. Draw works out all the shapes when you open the page, so a tap fills right away.',
+      more: 'Every coloring page is 1,000 squares wide and 1,000 tall. Draw works out all the shapes when you open the page, so a tap fills right away. Zooming in makes the page look bigger, but the squares stay the same.',
       word: ['Flood fill', 'spreading to every neighbor until there’s a wall in the way.'],
     },
   ],

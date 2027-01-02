@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Bloom</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Sow seeds around the meadow, loop back to your garden, and watch everything inside burst into flower before sunset.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kids’ Games">
+<meta property="og:url" content="https://kids-games.pagespots.app/bloom/">
+<meta property="og:title" content="Bloom: claim the meadow by sunset">
+<meta property="og:description" content="Sow seeds around the meadow, loop back to your garden, and watch everything inside burst into flower before sunset.">
+<meta property="og:image" content="https://kids-games.pagespots.app/share/bloom.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A hedgehog sowing a trail of seeds around a meadow of flowers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Games">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="icon" type="image/png" href="/icons/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/theme.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="/css/how.css">
+<link rel="stylesheet" href="/css/bloom.css">
+<script type="module" src="/js/how.js"></script>
+<script type="module" src="/js/players.js"></script>
+<script type="module" src="/js/games/bloom.js"></script>
+</head>
+<body class="bloom">
+<canvas id="field" aria-label="Drag to walk around the meadow"></canvas>
+<header class="bar">
+  <a class="round" href="/" aria-label="Back to games" data-art="home"></a>
+  <div class="tally" id="tally" hidden><span data-art="flower"></span><b id="count">0</b><i id="sun"><i></i></i><b id="clock"></b></div>
+  <div class="corner">
+    <button class="round" type="button" data-how="bloom" aria-label="How this game works" data-art="ask"></button>
+    <button class="round" id="sound" type="button" aria-label="Sound"></button>
+  </div>
+</header>
+<canvas id="map" width="224" height="224" aria-hidden="true" hidden></canvas>
+<div class="overlay" id="menu">
+  <div class="panel">
+    <div class="parade" id="parade"></div>
+    <h1 id="title">Bloom</h1>
+    <p id="result">Drag to walk. Sow a loop back to your garden, and everything inside it flowers. Don’t let anyone step on your seeds! Seed pods hold surprises.</p>
+    <ol class="standings" id="standings" hidden></ol>
+    <div class="levels" id="gardens" role="group" aria-label="Garden"></div>
+    <div class="levels" id="levels" role="group" aria-label="How hard"></div>
+    <button class="btn" id="play" type="button">Play</button>
+    <div data-who></div>
+  </div>
+</div>
+</body>
+</html>

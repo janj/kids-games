@@ -12,6 +12,9 @@ export const BOARDS = {
   'eggsweeper-easy': { game: 'Eggsweeper', name: 'Easy', unit: ['second', 'seconds'], low: true, note: 'Fastest time wins.' },
   'eggsweeper-medium': { game: 'Eggsweeper', name: 'Medium', unit: ['second', 'seconds'], low: true, note: 'Fastest time wins.' },
   'eggsweeper-hard': { game: 'Eggsweeper', name: 'Hard', unit: ['second', 'seconds'], low: true, note: 'Fastest time wins.' },
+  'bloom-gentle': { game: 'Bloom', name: 'Gentle', unit: ['point', 'points'] },
+  'bloom-normal': { game: 'Bloom', name: 'Normal', unit: ['point', 'points'] },
+  'bloom-wild': { game: 'Bloom', name: 'Wild', unit: ['point', 'points'] },
 };
 export const SHOWN = 10;
 export const MAX_PLAYERS = 6;

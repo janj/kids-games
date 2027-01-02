@@ -21,7 +21,7 @@ try {
   await run("window.clicks=0;document.querySelector('#sound').addEventListener('click',()=>clicks++);0"); const got = await twice('#sound'); await wait(100);
   ok('other buttons get both taps', got === 'false,false' && await run('clicks') === 2, `${got} ${await run('clicks')}`);
   await send('Emulation.setTouchEmulationEnabled', { enabled: false });
-  for (const page of ['/', '/island/', '/stack/', '/draw/', '/match/', '/catch/', '/sudoku/', '/eggsweeper/']) { await b.go(page);
+  for (const page of ['/', '/island/', '/stack/', '/draw/', '/match/', '/catch/', '/sudoku/', '/eggsweeper/', '/bloom/']) { await b.go(page);
     const loose = await run("[...document.querySelectorAll('body, body *')].filter(e=>/auto|scroll/.test(getComputedStyle(e).overflow)&&!/pan-|none/.test(getComputedStyle(e).touchAction)).map(e=>e.className||e.tagName).join()"); ok(`${page} has no scrolling area that can zoom`, loose === '', loose); }
 
   await b.go('/'); await click('Version'); const text = await run("document.querySelector('#problems').innerText");

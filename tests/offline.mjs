@@ -24,7 +24,7 @@ try {
   // Make every fetch fail inside the service worker too, by stopping the server.
   process.kill(Number(process.argv[2])); await wait(500);
   ok('the server is stopped', await fetch(base).then(() => false, () => true));
-  for (const [path, probe] of [['/', '.tile svg'], ['/draw/', '.paint'], ['/match/', '.card'], ['/catch/', '#parade svg'], ['/island/', '.slot-main'], ['/stack/', '#modes button'], ['/sudoku/', '.cell'], ['/eggsweeper/', '.cell']]) {
+  for (const [path, probe] of [['/', '.tile svg'], ['/draw/', '.paint'], ['/match/', '.card'], ['/catch/', '#parade svg'], ['/island/', '.slot-main'], ['/stack/', '#modes button'], ['/sudoku/', '.cell'], ['/eggsweeper/', '.cell'], ['/bloom/', '#parade svg']]) {
     await send('Page.navigate', { url: base + path }); await wait(1000);
     const count = await run(`document.querySelectorAll('${probe}').length`);
     ok(`${path} opens offline`, count > 0, `${count} pieces, ${await run('document.title')}`);

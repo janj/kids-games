@@ -110,6 +110,21 @@ export const ART = {
   broom: line('M86 12L52 50', '$wood', 9) + '<path d="M40 42l20 20-16 30C28 92 12 78 8 60z" fill="$gold-dark"/>' + line('M42 60L24 74M50 66L36 84', '$wood-dark', 4) + line('M40 42l20 20', '$ink', 8),
   flag: '<path d="M34 12l50 20-50 20z" fill="$red"/>' + line('M32 10v80M18 90h30', '$ink', 8),
   heart: '<path d="M50 90C20 68 8 52 8 34 8 12 38 6 50 28 62 6 92 12 92 34c0 18-12 34-42 56z" fill="$red"/>',
+  // Bloom's gardeners, all facing right, and the bulb they dig for.
+  hedgehog: '<path d="M8 74L14 58 6 50l13-7-3-13 15 1 3-14 13 8 10-11 8 13 12-3-1 14 8 8-6 28z" fill="$wood-dark"/><path d="M20 76c-2-24 14-40 34-38 12 2 18 10 20 20l20 10c2 4-2 9-8 9z" fill="$wood-light"/>'
+    + line('M26 54l8 5M36 42l6 8M30 66l9 1', '$wood-dark', 4) + '<circle cx="72" cy="60" r="4.5" fill="$ink"/><circle cx="94" cy="69" r="5" fill="$ink"/><path d="M28 76h14v10H28zM60 76h14v10H60z" fill="$wood"/>',
+  mole: '<path d="M10 82c-4-34 12-56 38-56 22 0 34 14 36 32l10 8c2 8-8 16-20 16z" fill="$trousers"/><path d="M58 82c0-12 8-20 22-20l14 4c2 8-8 16-20 16z" fill="#58708a"/><circle cx="93" cy="66" r="6" fill="$pink"/><circle cx="68" cy="50" r="3.5" fill="#fff"/>'
+    + '<path d="M18 80h22c4 0 6 12 0 12H16c-5 0-4-12 2-12zM56 80h22c5 0 7 12 0 12H54c-5 0-4-12 2-12z" fill="$pink"/>' + line('M24 86v6M32 86v6M62 86v6M70 86v6', '#b85f7e', 2.5),
+  toad: '<path d="M8 84c0-26 14-44 36-46 2-16 26-18 28-2 14 4 22 14 22 24s-10 14-20 14l6 10z" fill="$leaf"/><path d="M52 84c0-10 10-12 22-10l6 10z" fill="#a8c98a"/><circle cx="59" cy="34" r="10" fill="$gold"/><path d="M52 32h14v5H52z" fill="$ink"/>'
+    + line('M66 62c8 3 18 2 25-4', '$ink', 3.5) + '<circle cx="28" cy="62" r="5" fill="#2f6840"/><circle cx="42" cy="54" r="4" fill="#2f6840"/><circle cx="40" cy="70" r="4.5" fill="#2f6840"/><path d="M12 82h26v8H8z" fill="#2f6840"/>',
+  magpie: '<path d="M2 72l34-20 10 16-36 14z" fill="$blue"/><path d="M26 62c2-22 20-38 40-38 14 0 20 10 18 22-4 24-18 36-34 36-14 0-24-8-24-20z" fill="$ink"/><path d="M46 78c16 2 30-8 34-26-12-2-30 6-34 26z" fill="$linen"/><path d="M30 60c8-14 22-16 30-10-4 14-16 20-30 10z" fill="$blue-mid"/><path d="M82 32l16 8-15 6z" fill="$gold-dark"/><circle cx="72" cy="36" r="4" fill="#fff"/>'
+    + line('M48 82v10M60 80v12', '$wood-dark', 4),
+  rabbit: '<path d="M62 44C50 30 46 10 54 6c8-2 14 18 16 34zM70 42c-4-18 2-36 10-36s6 22 2 38z" fill="$linen"/><path d="M58 32c-4-8-6-16-3-20 4 2 8 12 9 20z" fill="$pink"/><path d="M10 84c-4-26 12-44 34-42 8-6 24-8 36 0 10 6 14 14 12 20s-10 8-18 8l4 16H18c-4 0-8 0-8-2z" fill="$linen"/><circle cx="14" cy="70" r="9" fill="#fff"/><circle cx="78" cy="52" r="4.5" fill="$ink"/><circle cx="93" cy="59" r="4" fill="$pink"/>'
+    + line('M30 86c0-14 10-20 22-18', '$plaster', 4),
+  pod: '<path d="M50 10c26 10 38 34 30 56-6 16-18 24-30 24s-24-8-30-24C12 44 24 20 50 10z" fill="$purple"/><path d="M50 10c10 24 10 56 0 80-10-24-10-56 0-80z" fill="#a98bdc"/><path d="M50 14c-8-2-16 0-22 6 8 6 18 4 22-6zM50 14c8-2 16 0 22 6-8 6-18 4-22-6z" fill="$leaf"/>'
+    + '<path d="M50 40l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="$gold"/>',
+  bulb: '<path d="M50 30c6 16 32 22 32 40 0 14-14 22-32 22s-32-8-32-22c0-18 26-24 32-40z" fill="$gold"/>' + line('M50 44c-4 16-12 24-10 42M50 44c4 16 12 24 10 42', '$gold-dark', 4)
+    + line('M50 34c0-10-4-18-12-24M50 34c0-12 6-18 14-20', '$leaf', 7),
   pencil: '<path d="M14 86l6-24 18 18z" fill="#f7d9b0"/><path d="M14 86l3-11 8 8z" fill="$ink"/><path d="M20 62l44-44 18 18-44 44z" fill="$gold"/><path d="M64 18l6-6c5-5 23 13 18 18l-6 6z" fill="$pink"/>',
   eraser: '<path d="M8 62l36-36 32 32-26 26H30z" fill="$pink"/><path d="M44 26l12-12c4-4 8-4 12 0l20 20c4 4 4 8 0 12L76 58z" fill="$blue"/>' + line('M22 90h62', '$ink', 5),
   home: '<path d="M50 10L8 48h12v40h22V62h16v26h22V48h12z" fill="$ink" stroke="$ink" stroke-width="5" stroke-linejoin="round"/>',

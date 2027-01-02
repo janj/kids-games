@@ -2,7 +2,7 @@
 import { ok } from './check.mjs';
 import { open, wait } from './lib.mjs';
 
-const PAGES = [['/', 'home', 6], ['/stack/', 'stack', 4], ['/draw/', 'draw', 5], ['/match/', 'match', 4], ['/catch/', 'catch', 4], ['/sudoku/', 'sudoku', 4], ['/eggsweeper/', 'eggsweeper', 4], ['/island/', 'petaluma', 4]];
+const PAGES = [['/', 'home', 6], ['/stack/', 'stack', 4], ['/draw/', 'draw', 5], ['/match/', 'match', 4], ['/catch/', 'catch', 4], ['/sudoku/', 'sudoku', 4], ['/eggsweeper/', 'eggsweeper', 4], ['/bloom/', 'bloom', 4], ['/island/', 'petaluma', 4]];
 export async function readAll(port, wide, high) {
   const b = await open(port, wide, high);
   const { run, click, shot, until } = b;

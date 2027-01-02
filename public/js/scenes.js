@@ -39,7 +39,16 @@ const yardCell = (c, r) => {
   return box(x, y, 52, 52, '$paper-bright') + (touching ? `<text x="${x + 26}" y="${y + 39}" font-size="38" text-anchor="middle" fill="${['$blue', '$go', '$danger', '$purple'][touching - 1]}">${touching}</text>` : '');
 };
 
+// Bloom's meadow: the hedgehog's garden, the seeds it has out, and the mole's corner.
+const blossom = (x, y, color, r = 4) => [0, 72, 144, 216, 288].map((a) => `<circle cx="${(x + Math.cos(a / 57.3) * r).toFixed(1)}" cy="${(y + Math.sin(a / 57.3) * r).toFixed(1)}" r="${r * 0.8}" fill="${color}"/>`).join('') + `<circle cx="${x}" cy="${y}" r="${r * 0.6}" fill="$linen"/>`;
+const bed = (squares, who) => squares.map(([c, r]) => box(c * 20, r * 20, 20.5, 20.5, `$bloom-${who}-bed`) + blossom(c * 20 + 10 + ((c * 7 + r * 3) % 5) - 2, r * 20 + 10 + ((c * 3 + r * 5) % 5) - 2, `$bloom-${who}`)).join('');
+const patch = (x, y, w, h) => Array.from({ length: w * h }, (_, i) => [x + (i % w), y + Math.floor(i / w)]);
+
 const SCENES = {
+  bloom: all('$bloom-grass') + Array.from({ length: 40 }, (_, i) => line(`M${(i * 73) % 410} ${(i * 47) % 225}l3-7l3 7l4-5`, '$bloom-tuft', 2)).join('')
+    + bed([...patch(-4, 3, 9, 14), ...patch(5, 5, 2, 12), ...patch(7, 7, 2, 10)], 'hedgehog') + bed([...patch(16, -6, 10, 9), ...patch(18, 3, 8, 2)], 'mole')
+    + [[9, 8], [10, 8], [11, 8], [12, 8], [13, 8], [14, 8], [14, 7], [14, 6], [14, 5], [13, 5], [12, 5]].map(([c, r]) => `<circle cx="${c * 20 + 10}" cy="${r * 20 + 10}" r="8" fill="$bloom-hedgehog-bed"/><circle cx="${c * 20 + 10}" cy="${r * 20 + 10}" r="4" fill="$bloom-hedgehog"/>`).join('')
+    + item('bulb', 232, 138, 34) + put(item('hedgehog', 0, 0, 104), 206, 82, 1).replace('scale(1)', 'scale(-1 1)') + item('mole', 342, 54, 74),
   eggsweeper: all('$ink') + `<g transform="translate(-16 -24)">${[...Array(8).keys()].flatMap((c) => [...Array(5).keys()].map((r) => yardCell(c, r))).join('')}</g>` + item('rotten', 200, 84, 150),
   sudoku: all('$ink') + `<g transform="translate(-24 -20)">${[...Array(10).keys()].flatMap((c) => [...Array(6).keys()].map((r) => sudokuCell(c, r))).join('')}${line('M150-50v400M300-50v400M450-50v400M-50 150h600', '$ink', 6)}</g>`,
   stack: all('$ink') + sky('stackdusk', [0, '$ridge-3'], [1, '$ridge-2'])

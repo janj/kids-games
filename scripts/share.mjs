@@ -13,7 +13,7 @@ try {
   await wait(200);
   await keep('home');
   // Each game's tile, filling the whole picture.
-  for (const name of ['island', 'stack', 'draw', 'match', 'catch', 'sudoku', 'eggsweeper']) {
+  for (const name of ['island', 'stack', 'draw', 'match', 'catch', 'sudoku', 'eggsweeper', 'bloom']) {
     await b.run(`(() => { document.querySelectorAll('.big').forEach((e) => e.remove());
       const tile = document.querySelector('.tile[href="/${name}/"]').cloneNode(true);
       tile.classList.add('big'); Object.assign(tile.style, { position: 'fixed', inset: '0', zIndex: 9, borderRadius: '0' });

@@ -1,13 +1,13 @@
 # Kids' games
 
-Seven web games for an iPad: **Petaluma**, **Stack**, **Draw**, **Match**, **Catch**, **Sudoku** and **Eggsweeper**. Plain HTML, CSS and JavaScript,
+Eight web games for an iPad: **Petaluma**, **Stack**, **Draw**, **Match**, **Catch**, **Sudoku**, **Eggsweeper** and **Bloom**. Plain HTML, CSS and JavaScript,
 no build step, nothing loaded from other sites. Made to be hosted on PageSpots.
 
 ## Each game's notes
 
 Read the one for the game you're working on. It says how the game works, what to keep, what breaks easily, and what's next.
 
-[Petaluma](docs/petaluma.md) · [Stack](docs/stack.md) · [Draw](docs/draw.md) · [Match](docs/match.md) · [Catch](docs/catch.md) · [Sudoku](docs/sudoku.md) · [Eggsweeper](docs/eggsweeper.md)
+[Petaluma](docs/petaluma.md) · [Stack](docs/stack.md) · [Draw](docs/draw.md) · [Match](docs/match.md) · [Catch](docs/catch.md) · [Sudoku](docs/sudoku.md) · [Eggsweeper](docs/eggsweeper.md) · [Bloom](docs/bloom.md)
 
 Keep them up to date with the game. They stay out of `public/`, because everything in there is published.
 
@@ -42,7 +42,7 @@ Start it in Claude Code with `/make-a-game`. Its `building.md` lists everything 
   is removed and added again, so back up Petaluma houses before doing that.
 - `public/sw.js` keeps a copy for offline play. Add any new file to its list.
 - `js/update.js` checks for a newer version when a page loads and whenever the app is opened again. The home page then reloads by itself;
-  a game shows an Update button, because Stack, Match, Catch and Eggsweeper don't save a game in progress. The version is in `js/version.js`,
+  a game shows an Update button, because Stack, Match, Catch, Eggsweeper and Bloom don't save a game in progress. The version is in `js/version.js`,
   written by `node scripts/version.mjs`, and shown in the bottom corner of the home page.
 
 ## Trying and testing
@@ -63,12 +63,10 @@ Run the tests (about half a minute; they need Google Chrome and Node 24, and sta
 
 1. If the look changed, run `node scripts/share.mjs` for new link previews (with `serve.py` running).
 2. Run `node scripts/version.mjs`, or iPads won't notice the update. The `files` test fails if it's forgotten.
-3. Run the tests, delete the old `kids-games.zip` (or removed files stay in it), then check and zip:
-
-        python3 ~/src/pagespots/scripts/check-site.py public
-        (cd public && zip -r -X ../kids-games.zip . -x '.*')
-
-4. Upload the zip on the site's page at https://pagespots.app.
+3. Run the tests.
+4. Run `scripts/publish.sh`. It checks and zips the site, and has PageSpots check the zip too. Nothing changes yet.
+5. Run `scripts/publish.sh --publish` to make it live. It needs a PageSpots access token in the macOS Keychain; the top of the script says how
+   to save one. Without a token, upload `kids-games.zip` on the site's page at https://pagespots.app.
 
 PageSpots keeps the last five versions, so an earlier one can be put back.
 

@@ -43,6 +43,17 @@
   --catch-glow: #f3a765;
   --catch-sun: #ffdc9a;
 
+  /* Bloom: the meadow, and each gardener's flowers and the ground under them */
+  --bloom-grass: #4d7458;
+  --bloom-tuft: #5d8666;
+  --bloom-edge: #223f3a;
+  --bloom-hedge: #2b5140;
+  --bloom-hedge-top: #3d6b4c;
+  --bloom-hedgehog: #ffc94d;  --bloom-hedgehog-bed: #a8742c;
+  --bloom-mole: #b79bea;      --bloom-mole-bed: #5d4a92;
+  --bloom-toad: #f58fb0;      --bloom-toad-bed: #9c4464;
+  --bloom-magpie: #a5dcf5;    --bloom-magpie-bed: #35739c;
+
   /* Things in the pictures */
   --wood-dark: #523626;
   --wood: #7d5130;

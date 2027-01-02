@@ -138,7 +138,7 @@ function tuning(box, life) {
 }
 
 function games(box, life, open) {
-  const GAMES = [['petaluma', 'Petaluma', 'boat'], ['stack', 'Stack', 'crystal'], ['draw', 'Draw', 'pencil'], ['match', 'Match', 'eggs'], ['catch', 'Catch', 'basket'], ['sudoku', 'Sudoku', 'bolt'], ['eggsweeper', 'Eggsweeper', 'rotten']];
+  const GAMES = [['petaluma', 'Petaluma', 'boat'], ['stack', 'Stack', 'crystal'], ['draw', 'Draw', 'pencil'], ['match', 'Match', 'eggs'], ['catch', 'Catch', 'basket'], ['sudoku', 'Sudoku', 'bolt'], ['eggsweeper', 'Eggsweeper', 'rotten'], ['bloom', 'Bloom', 'hedgehog']];
   box.append(el('div', { className: 'how-games' }, GAMES.map(([id, name, art]) => { const picture = el('span'); picture.innerHTML = svg(art); return el('button', { type: 'button', on: () => open(id) }, picture, name); })));
 }
 

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Stack</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Turn and drop the falling pieces to fill whole rows. Play it relaxed, or let it speed up and chase the leaderboard.">
+<meta name="description" content="Turn and drop the falling pieces to fill whole rows. Play it relaxed, or climb the levels as it speeds up.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kids’ Games">
 <meta property="og:url" content="https://kids-games.pagespots.app/stack/">
 <meta property="og:title" content="Stack: a falling-block game">
-<meta property="og:description" content="Turn and drop the falling pieces to fill whole rows. Play it relaxed, or let it speed up and chase the leaderboard.">
+<meta property="og:description" content="Turn and drop the falling pieces to fill whole rows. Play it relaxed, or climb the levels as it speeds up.">
 <meta property="og:image" content="https://kids-games.pagespots.app/share/stack.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,7 +39,7 @@
     <button class="round" type="button" data-how="stack" aria-label="How this game works" data-art="ask"></button>
   </div>
   <button class="slate" type="button" data-act="hold" aria-label="Keep this piece for later"><span>Keep</span><canvas id="held"></canvas></button>
-  <dl class="slate"><dt>Score</dt><dd id="score">0</dd><dt>Lines</dt><dd id="lines">0</dd><dt>Level</dt><dd id="level">1</dd></dl>
+  <dl class="slate"><dt>Score</dt><dd id="score">0</dd><dt>Lines</dt><dd id="lines">0</dd><dt>Level</dt><dd id="level">1</dd><dd id="togo" hidden></dd></dl>
   <div class="keys">
     <button class="round" type="button" data-act="left" aria-label="Move left" data-art="left"></button>
     <button class="round" type="button" data-act="right" aria-label="Move right" data-art="right"></button>
@@ -64,7 +64,13 @@
     <button class="btn" id="resume" type="button" hidden>Keep playing</button>
     <div class="modes" id="modes">
       <button type="button" data-mode="easy"><span data-art="boat"></span>Relaxed</button>
-      <button type="button" data-mode="fast"><span data-art="rocket"></span>Speeds up</button>
+      <button type="button" data-mode="fast"><span data-art="rocket"></span>Levels</button>
+    </div>
+    <div class="start-at" id="start-at">
+      <span>Start Levels at</span>
+      <button class="btn plain" id="slower" type="button" aria-label="Start slower">−</button>
+      <output id="from">1</output>
+      <button class="btn plain" id="faster" type="button" aria-label="Start faster">+</button>
     </div>
     <div data-who></div>
   </div>

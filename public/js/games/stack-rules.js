@@ -24,10 +24,12 @@ const AGAIN = 1.5; // times the points when one big clear (four rows, or a twist
 const NUDGES = [[0, 0], [-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1], [-2, 0], [2, 0]];
 const REST = 0.5; // seconds a landed piece can still be moved
 const FLASH = 0.24;
+const EACH = 10; // lines in a level
+export const FASTEST_START = 10; // the highest level a game can start at
 
-export function newGame(speedsUp, random = Math.random) {
+export function newGame(speedsUp, random = Math.random, from = 1) {
   const grid = Array.from({ length: ROWS + HIDDEN }, () => Array(COLS).fill(null));
-  const g = { grid, speedsUp, piece: null, next: [], held: null, mayHold: true, lines: 0, score: 0, level: 1, clearing: null, over: false, count: 0, bonus: null };
+  const g = { grid, speedsUp, piece: null, next: [], held: null, mayHold: true, lines: 0, score: 0, level: speedsUp ? from : 1, clearing: null, over: false, count: 0, bonus: null };
   let fall = 0, rest = 0, saves = 0;
   let justTurned = false, combo = 0, wasBig = false;
 
@@ -81,7 +83,7 @@ export function newGame(speedsUp, random = Math.random) {
     g.score += points;
     g.lines += rows;
     const was = g.level;
-    if (speedsUp) g.level = 1 + Math.floor(g.lines / 10);
+    if (speedsUp) g.level = from + Math.floor(g.lines / EACH);
     g.bonus = { rows, twist, again, combo, empty, points, level: g.level > was ? g.level : null };
   }
   function lock() {
@@ -124,6 +126,7 @@ export function newGame(speedsUp, random = Math.random) {
     g.mayHold = false;
     return true;
   };
+  g.toGo = () => EACH - (g.lines % EACH); // lines until the next level
   g.rowTime = () => (speedsUp ? Math.max(0.05, 0.8 * 0.83 ** (g.level - 1)) : 0.8);
   // Says what happened: 'lock', 'twist', 'clear', 'four', 'over' or nothing.
   g.step = (dt) => {

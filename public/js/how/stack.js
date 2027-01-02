@@ -134,7 +134,7 @@ export default {
       title: 'Clearing a row, and speeding up',
       text: ['The board is a list of rows, from top to bottom. When a row is full, the game takes it out of the list and puts an empty one in at the top. Everything above moves down by itself.'],
       demo: rows,
-      more: 'In “Speeds up”, each level takes 83% of the time of the one before. That feels gentle at first, and then it doesn’t.',
+      more: 'In “Levels”, every 10 lines is a new level, and each level takes 83% of the time of the one before. That feels gentle at first, and then it doesn’t.',
       word: ['List', 'things in order. A lot of programming is adding to lists, taking things out, and going through them one by one.'],
     },
   ],

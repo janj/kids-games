@@ -27,7 +27,7 @@ try {
   await b.go('/'); await run("localStorage.setItem('stack-best','900');localStorage.removeItem('scores');0"); await b.go('/');
   await click('Who’s playing?'); await add('Ada'); ok('first player is chosen', /Ada/.test(await text('[data-who]')));
   await click('Ada'); await click('Add a player'); await add('Bo'); await click('Bo'); await shot('who'); await click('Ada'); await wait(100); await shot('home');
-  await b.go('/stack/'); await click('Speeds up'); await lose(1234); ok('result shows place', /1,234 points.*Number 1 on/.test(await text('#result')), await text('#result')); await shot('over');
+  await b.go('/stack/'); await click('Levels'); await lose(1234); ok('result shows place', /1,234 points.*Number 1 on/.test(await text('#result')), await text('#result')); await shot('over');
   await click('Ada'); await click('Bo'); ok('forgot to switch: score moves', /Bo/.test(await text('[data-who]'))); await click('Scores'); await wait(250); ok('board names Bo', /1\s*B\s*Bo\s*1,234/.test(await text('.ranks')), JSON.stringify(await text('.ranks'))); await shot('board');
   await click('Add a name'); await click('Ada'); ok('old score gets a name', /A\s*Ada\s*900/.test(await text('.ranks'))); await click('Close');
   await click('Relaxed'); await lose(50); ok('relaxed has its own list', /Number 1 on/.test(await text('#result')));

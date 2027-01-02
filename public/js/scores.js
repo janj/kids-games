@@ -3,7 +3,7 @@ import { load, save } from './common.js';
 
 // Fewer is better where low is set. The ids are stored with the scores, so don't rename one.
 export const BOARDS = {
-  'stack-fast': { game: 'Stack', name: 'Speeds up', unit: ['point', 'points'], before: 'stack-best' },
+  'stack-fast': { game: 'Stack', name: 'Levels', unit: ['point', 'points'], before: 'stack-best' },
   'stack-relaxed': { game: 'Stack', name: 'Relaxed', unit: ['point', 'points'], before: 'stack-best-relaxed' },
   'catch-fast': { game: 'Catch', name: 'Fast', unit: ['caught', 'caught'], before: 'catch-best' },
   'match-3': { game: 'Match', name: '6 cards', unit: ['turn', 'turns'], low: true, note: 'Fewest turns wins.', before: 'match-best-3' },

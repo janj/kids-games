@@ -38,6 +38,9 @@ for (const n of [1, 4]) {
   { const g = slot(); g.grid[floor][0] = g.grid[floor - 1][0] = null; g.piece = { kind: 'tee', turn: 1, x: 3, y: floor - 2 }; g.rotate(); ok('twist without a row', g.drop() === 'twist' && g.bonus.points === 400 && g.lines === 0); }
   { const g = newGame(true); g.lines = 9; ok('says the new level', clear(g, 1, true).level === 2 && clear(g, 1, true).level === null); }
 }
+{ const g = newGame(true, Math.random, 5); const slow = newGame(true).rowTime(); ok('starts at a chosen level', g.level === 5 && g.rowTime() < slow && g.toGo() === 10);
+  const floor = ROWS + HIDDEN - 1; g.lines = 9; ok('counts down', g.toGo() === 1); g.grid[floor].fill('jay', 0, COLS - 1); g.piece = { kind: 'bar', turn: 1, x: COLS - 3, y: floor - 3 }; g.drop(); ok('goes up from there', g.level === 6 && g.bonus.level === 6 && g.toGo() === 10);
+  const r = newGame(false, Math.random, 5); ok('Relaxed ignores it', r.level === 1 && r.rowTime() === slow); }
 { const g = newGame(true); const a = g.piece.kind; ok('keep once per piece', g.hold() && !g.hold() && g.held === a); g.drop(); ok('keep swaps back', (g.clearing || g.hold()) && g.piece.kind === a); }
 { const g = newGame(true); let n = 0; while (!g.over && n++ < 500) g.drop(); ok('tall stack ends the game', g.over && n < 60, `${n} pieces`); }
 { // a simple player that looks for the flattest landing, to run whole games
@@ -84,4 +87,15 @@ try {
   // A nearly full grid with gaps: the kept piece coming in has no room.
   await run("(()=>{const g=stack.game;g.grid.forEach((r,y)=>r.forEach((_,x)=>{r[x]=y>1&&(x+y)%5?'jay':null}));g.grid[0].fill('jay');g.grid[1].fill('ell');g.mayHold=true;return 0})()"); await tap(...await at('[data-act=hold]')); await wait(900); await shot('stack-over');
   ok('ending shows the score', /points/.test(await run("document.querySelector('#result').textContent")), await run("document.querySelector('#title').textContent+' / '+document.querySelector('#result').textContent"));
+  ok('Relaxed has no countdown', await run("document.querySelector('#togo').hidden"));
+  for (let i = 0; i < 2; i++) await click('Start faster');
+  await b.go('/stack/'); ok('starting level is remembered', await run("document.querySelector('#from').textContent") === '3'); await shot('stack-levels-menu');
+  await click('Levels'); ok('Levels starts there', await run('stack.game.level') === 3 && await run("document.querySelector('#togo').textContent") === '10 lines to go');
+  await wait(300); await shot('stack-level-3');
+  await run("(()=>{const g=stack.game;g.lines=9;g.grid.forEach((r,y)=>{r.fill(null);if(y>17)r.fill(['zed','jay','ell'][y%3],0,9)});g.grid[17].fill('tee',0,4);g.grid[16].fill('ess',0,3);g.piece={kind:'bar',turn:1,x:7,y:4};return 0})()"); await wait(60);
+  ok('one line to go', await run("document.querySelector('#togo').textContent") === '1 line to go');
+  await tap(...await at('[data-act=drop]')); await wait(450); ok('next level on the page', await run("document.querySelector('#level').textContent") === '4'); await shot('stack-level-4');
+  for (const [w, h] of [[744, 1133], [1133, 680]]) { await b.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await wait(300); await shot(`stack-${w}-play`);
+    ok(`nothing overlaps at ${w} by ${h}`, await run("[...document.querySelectorAll('.side')].every(s=>{const r=[...s.children].map(c=>c.getBoundingClientRect());return r.every((a,i)=>a.bottom<=innerHeight&&(!i||a.top>=r[i-1].bottom))})")); }
+  await tap(...await at('#pause')); await wait(150); ok('no starting level while paused', await run("!document.querySelector('#start-at').offsetParent"));
 } finally { b.close(); }

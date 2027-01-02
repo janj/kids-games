@@ -93,6 +93,13 @@
   --piece-zed: #4fa583;
   --piece-jay: #cf4a35;
   --piece-ell: #8f78cf;
+  /* Behind them: a color for each level, dark enough for every piece to stand out */
+  --stack-1: #17293a;
+  --stack-2: #143a30;
+  --stack-3: #33224e;
+  --stack-4: #431c27;
+  --stack-5: #3b3014;
+  --stack-6: #0d3d4b;
 
   /* Petaluma */
   --river: #3d7480;

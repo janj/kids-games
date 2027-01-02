@@ -1,8 +1,8 @@
-import { sounds } from '../common.js';
+import { load, save, sounds } from '../common.js';
 import { remember } from '../errors.js';
 import { reading } from '../how.js';
 import { finished, standing, standingText, started } from '../scores.js';
-import { COLS, HIDDEN, KINDS, ROWS, cells, newGame } from './stack-rules.js';
+import { COLS, FASTEST_START, HIDDEN, KINDS, ROWS, cells, newGame } from './stack-rules.js';
 import { theme } from '../theme.js';
 
 const $ = (id) => document.getElementById(id);
@@ -56,6 +56,8 @@ function panels() {
   $('score').textContent = game.score.toLocaleString('en-US');
   $('lines').textContent = game.lines;
   $('level').textContent = game.speedsUp ? game.level : 'Relaxed';
+  $('togo').hidden = !game.speedsUp;
+  $('togo').textContent = `${game.toGo()} ${game.toGo() === 1 ? 'line' : 'lines'} to go`;
   const now = [game.count, game.held, game.mayHold].join();
   if (now === shown) return;
   shown = now;
@@ -63,11 +65,21 @@ function panels() {
   preview($('held'), game.held ? [game.held] : [], game.mayHold ? 1 : 0.4);
 }
 
+// Each level has its own color behind the pieces, and after the last they come around again.
+const GROUNDS = 6;
+const ground = () => `stack-${game ? ((game.level - 1) % GROUNDS) + 1 : 1}`;
 function draw() {
   const w = board.clientWidth, h = board.clientHeight;
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = theme('ink', 0.88);
+  ctx.fillStyle = theme(ground(), 0.88);
   ctx.beginPath(); ctx.roundRect(left - 6, top - 6, COLS * unit + 12, ROWS * unit + 12, 12); ctx.fill();
+  if (cheer?.level) { // a new level lights up the edge
+    ctx.globalAlpha = 1 - cheer.t / CHEER;
+    ctx.strokeStyle = theme('lamplight');
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.roundRect(left - 3, top - 3, COLS * unit + 6, ROWS * unit + 6, 10); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
   ctx.fillStyle = theme('ridge-1', 0.4);
   for (let y = 1; y < ROWS; y++) for (let x = 1; x < COLS; x++) ctx.fillRect(left + x * unit - 1, top + y * unit - 1, 2, 2);
   if (!game) return;
@@ -81,7 +93,7 @@ function draw() {
       const t = calm ? 0.5 : game.clearing.t;
       ctx.fillStyle = theme('lamplight');
       ctx.fillRect(left + (COLS * unit * t) / 2, top + (y - HIDDEN) * unit, COLS * unit * (1 - t), unit);
-      ctx.fillStyle = theme('ink');
+      ctx.fillStyle = theme(ground());
       ctx.fillRect(left, top + (y - HIDDEN) * unit, (COLS * unit * t) / 2, unit);
       ctx.fillRect(left + COLS * unit * (1 - t / 2), top + (y - HIDDEN) * unit, (COLS * unit * t) / 2, unit);
     }
@@ -108,7 +120,7 @@ function cheerFor(bonus, y) {
     combo > 1 && `Combo ${combo}`,
     level && `Level ${level}`,
   ].filter(Boolean);
-  return { words, points: `+${points.toLocaleString('en-US')}`, y, t: 0 };
+  return { words, points: `+${points.toLocaleString('en-US')}`, y, t: 0, level };
 }
 function drawCheer() {
   if (!cheer) return;
@@ -178,7 +190,7 @@ function run() {
 }
 function start(speedsUp) {
   started();
-  game = newGame(speedsUp);
+  game = newGame(speedsUp, Math.random, from);
   document.querySelector('[data-who]').dataset.board = boardId();
   paused = false;
   touch = null;
@@ -188,15 +200,25 @@ function start(speedsUp) {
   sounds.tap();
   run();
 }
+// The level that Levels starts at, remembered for next time.
+let from = 1;
+function startAt(level) {
+  from = Math.max(1, Math.min(FASTEST_START, Math.round(level) || 1));
+  $('from').textContent = from;
+  $('slower').disabled = from === 1;
+  $('faster').disabled = from === FASTEST_START;
+}
+startAt(load('stack-from', 1));
+for (const [id, by] of [['slower', -1], ['faster', 1]]) $(id).addEventListener('click', () => { startAt(from + by); save('stack-from', from); sounds.tap(); });
 const boardId = () => (game.speedsUp ? 'stack-fast' : 'stack-relaxed');
 function showResult() {
   $('title').textContent = standing()?.newBest ? 'New best!' : 'Stacked out';
-  $('result').textContent = `${game.score.toLocaleString('en-US')} points, ${game.lines} ${game.lines === 1 ? 'line' : 'lines'}. ${standingText()}`;
+  $('result').textContent = `${game.score.toLocaleString('en-US')} points, ${game.lines} ${game.lines === 1 ? 'line' : 'lines'}${game.speedsUp ? `, level ${game.level}` : ''}. ${standingText()}`;
 }
 function finish() {
   cheer = null;
   $('resume').hidden = true;
-  $('modes').hidden = false;
+  $('modes').hidden = $('start-at').hidden = false;
   $('menu').hidden = false;
   finished(boardId(), game.score);
   showResult();
@@ -212,7 +234,7 @@ function pause() {
   $('title').textContent = 'Paused';
   $('result').textContent = 'Your stack will wait.';
   $('resume').hidden = false;
-  $('modes').hidden = true;
+  $('modes').hidden = $('start-at').hidden = true;
   $('menu').hidden = false;
 }
 function resume() {
